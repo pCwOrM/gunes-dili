@@ -72,7 +72,7 @@ python -m pytest tests -q
 
 ## ☀️ Proje Manifestosu
 
-**Güneş Dili Ekosistemi**; Mustafa Kemal Atatürk'ün 1935 yılında başlattığı tarihsel **Güneş-Dil Teorisi**'ni, çağdaş **biçimsel diller teorisi (formal language theory)**, **hesaplamalı morfoloji**, **Mandelbrot fraktal geometrisi** ve **53 eşit parçalı harmonik ses sistemi (Holder koma çemberi)** ile birleştirerek matematiksel olarak kanıtlanabilir, deterministik ve evrensel bir sentetik dil motoruna dönüştüren açık kaynaklı bir monorepodur.
+**Güneş Dili Ekosistemi**; Mustafa Kemal Atatürk'ün 1935 yılında başlattığı tarihsel **Güneş-Dil Teorisi**'ni, çağdaş **biçimsel diller teorisi (formal language theory)**, **hesaplamalı morfoloji**, **Karmaşık Kuadratik Sınır Dinamiği (Procedural Boundary Dynamics)** ve **53 eşit parçalı harmonik ses sistemi (Holder koma çemberi)** ile birleştirerek matematiksel olarak kanıtlanabilir, deterministik ve evrensel bir sentetik dil motoruna dönüştüren açık kaynaklı bir monorepodur.
 
 > ### ⚡ Temel İlke ve Devrimsel Doğrulama:
 > **«Dilde %100 biçimbilimsel determinizm sağlamakta ve morfolojik belirsizliği (ambiguity) tamamen sıfırlamaktadır.»**
@@ -114,7 +114,7 @@ Güneş Dili Tokenizer'ı ve Motoru, dili salt bir sembol dizisi olarak değil; 
 * **53'lük Ses Çemberi Uyumu:** 53 morfolojik ek ailesi, Türk Musikisindeki 53 eşit tampere ses sistemindeki (Holder koması) rezonans aralıklarına karşılık gelir.
 * Fonetik rezonans (ünlü ve ünsüz harmonisi), bu faz açıları üzerinden denetlenir.
 
-### 3. Mandelbrot Fraktal Gömme Formülü
+### 3. Karmaşık Kuadratik Sınır Gömme Formülü (Procedural Boundary Dynamics)
 Kelimeler karmaşık sayılar düzleminde tekil koordinatlara ve faz yörüngelerine dönüştürülür:
 $$C = \text{MERKEZ} + r \times e^{i \cdot \theta}$$
 $$Z_{n+1} = Z_n^2 + C$$
@@ -194,7 +194,7 @@ Bu repoda kuramın dayandığı orijinal el yazması ve tarihi tahliller tam set
 
 `lab/index.html` dosyasını doğrudan herhangi bir web tarayıcısında açarak:
 * Türkçe $\to$ Güneş Dili çeviri motorunu çalıştırabilir,
-* Kelimelerin Mandelbrot fraktal koordinat haritasını inceleyebilir,
+* Kelimelerin karmaşık kuadratik sınır koordinat haritasını inceleyebilir,
 * Tersine ayrıştırıcı (reverse parser) ile Güneş Dili metinlerini çözümleyebilirsiniz.
 
 ---
@@ -206,7 +206,7 @@ Külliyatın tüm temel metinleri, WERR matematiksel modelleri, formülleri, şe
 | Belge Adı | PDF Dosyası | Boyut | İçerik ve Kapsam |
 | :--- | :--- | :--- | :--- |
 | **Güneş Dili Manifestosu** | [GUNES_DILI_MANIFESTOSU.pdf](docs/pdf/GUNES_DILI_MANIFESTOSU.pdf) | ~2.6 MB | Tüm külliyat manifestosu, telemetri deneyleri, 4 renkli terminal görseli ve T1-T5 kanıt defteri. |
-| **Logo Felsefesi ve Geometrisi** | [LOGO_FELSEFESI_VE_TEKNIK_ACIKLAMASI.pdf](docs/pdf/LOGO_FELSEFESI_VE_TEKNIK_ACIKLAMASI.pdf) | ~1.2 MB | 53 komalık rezonans çemberi, Ag güneş çekirdeği ve Mandelbrot fraktal spirali. |
+| **Logo Felsefesi ve Geometrisi** | [LOGO_FELSEFESI_VE_TEKNIK_ACIKLAMASI.pdf](docs/pdf/LOGO_FELSEFESI_VE_TEKNIK_ACIKLAMASI.pdf) | ~1.2 MB | 53 komalık rezonans çemberi, Ag güneş çekirdeği ve karmaşık kuadratik sınır spirali. |
 | **Teknik ve Akademik Rehber** | [TEKNIK_VE_AKADEMIK_REHBER.pdf](docs/pdf/TEKNIK_VE_AKADEMIK_REHBER.pdf) | ~340 KB | Chomsky Tip-3 düzenli gramer, 53 ek ailesinin tam tablosu ve DFA durum matrisi. |
 | **Halka Anlatım Rehberi** | [HALKA_ANLATIM_REHBERI.pdf](docs/pdf/HALKA_ANLATIM_REHBERI.pdf) | ~230 KB | Atatürk'ün 1935 sezgisi, müzik-dil rezonansı ve popüler bilim anlatımı. |
 
@@ -369,7 +369,7 @@ Güneş Dili, CERN Zenodo, arXiv ve GitHub üzerinde yayınlanan ve birbiriyle �
 
 | Makale / Sütun | Başlık / Katkı | En Son Sürüm DOI | Çatı / Konsept DOI | arXiv / Doğrulama Durumu | Birincil Depo |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Paper 1: MFNS** | Mandelbrot Fractal Neural Synthesis | [`10.5281/zenodo.22867037`](https://doi.org/10.5281/zenodo.22867037) | [`10.5281/zenodo.22774934`](https://doi.org/10.5281/zenodo.22774934) | Açık Bilim Önbaskısı (Revizyonda) | [`pCwOrM/fractal-neural-synthesis`](https://github.com/pCwOrM/fractal-neural-synthesis) |
+| **Paper 1: FNS (v4.0)** | Fractal Neural Synthesis (`arXiv:2611.32393 [cs.LG]`) | [`10.5281/zenodo.24495977`](https://doi.org/10.5281/zenodo.24495977) | [`10.5281/zenodo.22774934`](https://doi.org/10.5281/zenodo.22774934) | [`arXiv:2611.32393`](https://arxiv.org/abs/2611.32393) • SSRN 7659198 | [`pCwOrM/fractal-neural-synthesis`](https://github.com/pCwOrM/fractal-neural-synthesis) |
 | **Paper 2: OED** | Orbital Error Dynamics (OED v3) | [`10.5281/zenodo.22900465`](https://doi.org/10.5281/zenodo.22900465) | [`10.5281/zenodo.22896855`](https://doi.org/10.5281/zenodo.22896855) | [`arXiv:2609.30115`](https://arxiv.org/abs/2609.30115) • [HF Paper](https://huggingface.co/papers/2609.30115) | [`pCwOrM/fractal-neural-synthesis`](https://github.com/pCwOrM/fractal-neural-synthesis) |
 | **Paper 3: WerreduR** | Procedural Fractal Pedagogy (v4.0) | [`10.5281/zenodo.23128224`](https://doi.org/10.5281/zenodo.23128224) | [`10.5281/zenodo.22999420`](https://doi.org/10.5281/zenodo.22999420) | Hedef: Q1 AIED / CAEAI • [Canlı Simülatör](https://pcworm.github.io/WerreduR/) | [`jesmaat/WerreduR`](https://github.com/jesmaat/WerreduR) (Mirror: [`pCwOrM/WerreduR`](https://github.com/pCwOrM/WerreduR)) |
 | **Paper 4: BH Page** | Black Hole Page Curve & Quantum Gravity (v5) | [`10.5281/zenodo.23072120`](https://doi.org/10.5281/zenodo.23072120) | [`10.5281/zenodo.22961999`](https://doi.org/10.5281/zenodo.22961999) | CERN Record 22978460 • Stabilizer Kodları | [`pCwOrM/fractal-neural-synthesis`](https://github.com/pCwOrM/fractal-neural-synthesis) |
@@ -402,7 +402,7 @@ All monographs, formal Lean 4 specifications, and empirical datasets across the 
 
 | # | Pillar / Monograph | Core Contribution & Focus | 👑 Concept DOI (Always Latest) | 📌 Latest Version DOI | arXiv / SSRN / Hugging Face & Verification Status | Primary Repository |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **01** | **Paper 1: FNS** | Procedural Weight Derivation & Non-Linear Decision Boundaries (v3) | [**`10.5281/zenodo.22774934`**](https://doi.org/10.5281/zenodo.22774934) | [`10.5281/zenodo.22867037`](https://doi.org/10.5281/zenodo.22867037) | [**SSRN: 7659198**](https://papers.ssrn.com/abstract=7659198) *(Distributed)* • Multi-Seed Pareto & Manifold Parity | [`pCwOrM/fractal-neural-synthesis`](https://github.com/pCwOrM/fractal-neural-synthesis) |
+| **01** | **Paper 1: FNS** | Constant-Storage Procedural Weight Derivation via Complex Quadratic Boundary Dynamics (v4.0) | [**`10.5281/zenodo.22774934`**](https://doi.org/10.5281/zenodo.22774934) | [`10.5281/zenodo.24495977`](https://doi.org/10.5281/zenodo.24495977) | [`arXiv:2611.32393 [cs.LG]`](https://arxiv.org/abs/2611.32393) • [**SSRN: 7659198**](https://papers.ssrn.com/abstract=7659198) • 4 Apertures, 10-Fold CV (`10.7x–129x` Flash) | [`pCwOrM/fractal-neural-synthesis`](https://github.com/pCwOrM/fractal-neural-synthesis) |
 | **02** | **Paper 2: OED** | Orbital Error Dynamics, Ephemeral Parameter Resonance & CD4+ Gating (v1) | [**`10.5281/zenodo.22900464`**](https://doi.org/10.5281/zenodo.22900464) | [`10.5281/zenodo.22900465`](https://doi.org/10.5281/zenodo.22900465) | [`arXiv:2609.30115`](https://arxiv.org/abs/2609.30115) • [🤗 HF Paper](https://huggingface.co/papers/2609.30115) *(Verified)* • `TR 2026/016285` | [`pCwOrM/fractal-neural-synthesis`](https://github.com/pCwOrM/fractal-neural-synthesis) |
 | **03** | **Paper 3: WERR Map** | Universal Natural Language Decision Map & Real-Time Edge Triage (v2) | [**`10.5281/zenodo.22867425`**](https://doi.org/10.5281/zenodo.22867425) | [`10.5281/zenodo.22939253`](https://doi.org/10.5281/zenodo.22939253) | [`arXiv:2609.25498`](https://arxiv.org/abs/2609.25498) • [🤗 HF Paper](https://huggingface.co/papers/2609.25498) • [🤗 HF Dataset](https://huggingface.co/datasets/pCwOrM/werr_open_decisions) | [`pCwOrM/werr`](https://github.com/pCwOrM/werr) • [`pCwOrM/answerr`](https://github.com/pCwOrM/answerr) |
 | **04** | **Paper 4: Werracle** | Sub-Cent Intra-Block AI Reflex Oracles & Flash-Loan Circuit Breakers (v1) | [**`10.5281/zenodo.22942598`**](https://doi.org/10.5281/zenodo.22942598) | [`10.5281/zenodo.22942599`](https://doi.org/10.5281/zenodo.22942599) | [`arXiv:2609.30719`](https://arxiv.org/abs/2609.30719) • [**SSRN: 7626279**](https://papers.ssrn.com/abstract=7626279) • [🤗 HF Paper](https://huggingface.co/papers/2609.30719) | [`pCwOrM/werracle`](https://github.com/pCwOrM/werracle) • [`pCwOrM/werralem`](https://github.com/pCwOrM/werralem) |
