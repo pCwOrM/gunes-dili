@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Güneş Dili × 53-TET Riemann Zeta Sonification Visualizer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #03060f;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 14px 24px;
+      background: rgba(6, 11, 24, 0.95);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 {
+      font-size: 1.05rem;
+      color: #00f0ff;
+      letter-spacing: 0.4px;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    select, button {
+      background: rgba(15, 25, 45, 0.9);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      color: #e2e8f0;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    button.play-btn {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.3), rgba(52, 211, 153, 0.3));
+      border-color: #00f0ff;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    button:hover { box-shadow: 0 0 14px rgba(0, 240, 255, 0.45); }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 16px;
+      padding: 16px 24px;
+      align-items: stretch;
+    }
+    .stage {
+      background: rgba(7, 13, 28, 0.85);
+      border: 1px solid rgba(25, 55, 95, 0.8);
+      border-radius: 14px;
+      position: relative;
+      min-height: 480px;
+      overflow: hidden;
+    }
+    canvas { width: 100%; height: 100%; display: block; }
+    .sidebar {
+      background: rgba(7, 13, 28, 0.9);
+      border: 1px solid rgba(25, 55, 95, 0.8);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sec-title {
+      font-size: 0.78rem;
+      font-family: monospace;
+      color: #38bdf8;
+      letter-spacing: 0.8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 6px;
+    }
+    .prime-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: monospace;
+      font-size: 0.76rem;
+      margin-bottom: 6px;
+    }
+    .bar-bg {
+      flex: 1;
+      height: 12px;
+      background: rgba(15, 25, 45, 0.9);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; width: 10%; transition: width 0.05s linear; }
+    .meta-box {
+      font-family: monospace;
+      font-size: 0.74rem;
+      color: #94a3b8;
+      line-height: 1.55;
+      background: rgba(2, 6, 14, 0.7);
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    footer {
+      padding: 10px 24px;
+      background: rgba(6, 11, 24, 0.95);
+      border-top: 1px solid rgba(30, 58, 95, 0.7);
+      font-size: 0.76rem;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    a { color: #38bdf8; text-decoration: none; }
+    @media (max-width: 960px) {
+      main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>☀️ GÜNEŞ DİLİ × 53-TET RIEMANN ZETA SONIFICATION</h1>
+    <div class="controls">
+      <select id="track-select">
+        <option value="audio/hilbert_song_fixed.wav">hilbert_song_fixed.wav (53-TET + Hilbert Beat Revision)</option>
+        <option value="audio/the_song_phased_array.wav">the_song_phased_array.wav (16-Element Stereo Phased Array)</option>
+        <option value="audio/the_song_fragment.wav">the_song_fragment.wav (50-Prime Euler Chord)</option>
+        <option value="audio/hilbert_song.wav">hilbert_song.wav (Original @Renkasha Archive)</option>
+      </select>
+      <button class="play-btn" id="btn-play">▶ Play &amp; Visualize</button>
+      <span id="time-readout" style="font-family:monospace; font-size:0.8rem; color:#34d399;">00.00s</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage">
+      <canvas id="viz-canvas"></canvas>
+    </div>
+    <div class="sidebar">
+      <div class="sec-title">8 PRIME HARMONIC RESONATORS (Z₅₃)</div>
+      <div id="prime-bars"></div>
+
+      <div class="sec-title">RIEMANN ZERO &amp; 53-HÖLDER TELEMETRY</div>
+      <div class="meta-box">
+        <div><strong>Scale:</strong> f = 110 · 2^(k/53) Hz</div>
+        <div><strong>Zeros:</strong> γ₁=14.1347, γ₂=21.0220, γ₃=25.0109</div>
+        <div><strong>Revision:</strong> Two-zero beat Hilbert envelope (min 0.00 → max 1.00)</div>
+        <div><strong>Video:</strong> <a href="https://github.com/pCwOrM/gunes-dili/blob/main/community/renkasha_prime_sonification/audio/hilbert_song_fixed_showcase.mp4" target="_blank">Download 720p MP4 Showcase</a></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>Credit: <a href="https://x.com/Renkasha/status/2126839563662381091" target="_blank">@Renkasha</a> × <a href="https://github.com/pCwOrM/gunes-dili" target="_blank">@pCwOrM (Güneş Dili · WerrOzan · Zenodo 23273005)</a></span>
+    <span style="color:#34d399;">Open Science Advances Humanity Together</span>
+  </footer>
+
+  <audio id="audio-el" crossorigin="anonymous"></audio>
+
+  <script>
+    const primes = [2, 3, 5, 7, 11, 13, 17, 19];
+    const kRaw = primes.map(p => Math.round(53 * Math.log2(p / 2.0)));
+    const freqs = kRaw.map(k => 110.0 * Math.pow(2, k / 53));
+    const colors = ['#00f0ff', '#38bdf8', '#34d399', '#a3e635', '#fbbf24', '#f97316', '#ec4899', '#a855f7'];
+
+    const barsContainer = document.getElementById('prime-bars');
+    const barFills = primes.map((p, i) => {
+      const row = document.createElement('div');
+      row.className = 'prime-row';
+      row.innerHTML = `<span style="width:105px;">p=${p} (${freqs[i].toFixed(1)}Hz)</span><div class="bar-bg"><div class="bar-fill" style="background:${colors[i]}"></div></div>`;
+      barsContainer.appendChild(row);
+      return row.querySelector('.bar-fill');
+    });
+
+    const canvas = document.getElementById('viz-canvas');
+    const ctx = canvas.getContext('2d');
+    const audioEl = document.getElementById('audio-el');
+    const trackSelect = document.getElementById('track-select');
+    const btnPlay = document.getElementById('btn-play');
+    const timeReadout = document.getElementById('time-readout');
+
+    let audioCtx, analyser, source, timeData, freqData;
+
+    function resize() {
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = canvas.parentElement.clientHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function initAudio() {
+      if (audioCtx) return;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 2048;
+      source = audioCtx.createMediaElementSource(audioEl);
+      source.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      timeData = new Float32Array(analyser.fftSize);
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+    }
+
+    btnPlay.addEventListener('click', () => {
+      initAudio();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (!audioEl.src || !audioEl.src.endsWith(trackSelect.value)) {
+        audioEl.src = trackSelect.value;
+      }
+      if (audioEl.paused) {
+        audioEl.play();
+        btnPlay.textContent = '⏸ Pause';
+      } else {
+        audioEl.pause();
+        btnPlay.textContent = '▶ Play & Visualize';
+      }
+    });
+
+    trackSelect.addEventListener('change', () => {
+      const wasPlaying = !audioEl.paused;
+      audioEl.src = trackSelect.value;
+      if (wasPlaying) audioEl.play();
+    });
+
+    audioEl.addEventListener('ended', () => {
+      btnPlay.textContent = '▶ Play & Visualize';
+    });
+
+    function draw() {
+      requestAnimationFrame(draw);
+      const W = canvas.width, H = canvas.height;
+      const cx = W / 2, cy = H / 2;
+      const R = Math.min(W, H) * 0.34;
+
+      ctx.fillStyle = '#03060f';
+      ctx.fillRect(0, 0, W, H);
+
+      // 53-Comma Mandala Grid
+      for (let k = 0; k < 53; k++) {
+        const ang = -Math.PI / 2 + (2 * Math.PI * k) / 53;
+        ctx.strokeStyle = 'rgba(30, 58, 95, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(cx + R * 0.48 * Math.cos(ang), cy + R * 0.48 * Math.sin(ang));
+        ctx.lineTo(cx + R * Math.cos(ang), cy + R * Math.sin(ang));
+        ctx.stroke();
+      }
+
+      let energies = freqs.map(() => 0.15);
+      if (analyser && !audioEl.paused) {
+        analyser.getFloatTimeDomainData(timeData);
+        analyser.getByteFrequencyData(freqData);
+        const nyq = audioCtx.sampleRate / 2;
+        energies = freqs.map((f, i) => {
+          const bin = Math.round((f / nyq) * freqData.length);
+          const val = (freqData[Math.min(bin, freqData.length - 1)] || 0) / 255.0;
+          barFills[i].style.width = `${Math.max(5, val * 100)}%`;
+          return val;
+        });
+
+        // Circular oscilloscope
+        ctx.strokeStyle = '#00f0ff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        const step = Math.floor(timeData.length / 180);
+        for (let i = 0; i < 180; i++) {
+          const ang = -Math.PI / 2 + (2 * Math.PI * i) / 180;
+          const r = R * 0.38 + timeData[i * step] * R * 0.22;
+          const x = cx + r * Math.cos(ang);
+          const y = cy + r * Math.sin(ang);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+
+      // 8 Prime Nodes & Chords
+      const t = audioEl.currentTime || 0;
+      timeReadout.textContent = `${t.toFixed(2)}s`;
+      const pts = primes.map((p, i) => {
+        const ang = -Math.PI / 2 + (2 * Math.PI * ((kRaw[i] % 53) / 53)) + t * 0.08;
+        const rDyn = R + energies[i] * 24;
+        return { x: cx + rDyn * Math.cos(ang), y: cy + rDyn * Math.sin(ang), e: energies[i], c: colors[i], p };
+      });
+
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const alpha = Math.min(0.85, pts[i].e * pts[j].e * 1.4);
+          if (alpha > 0.08) {
+            ctx.strokeStyle = `rgba(0, 240, 255, ${alpha})`;
+            ctx.lineWidth = alpha > 0.4 ? 2 : 1;
+            ctx.beginPath();
+            ctx.moveTo(pts[i].x, pts[i].y);
+            ctx.lineTo(pts[j].x, pts[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      pts.forEach(pt => {
+        ctx.fillStyle = pt.c;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 6 + pt.e * 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '12px monospace';
+        ctx.fillText(`p=${pt.p}`, pt.x + 12, pt.y + 4);
+      });
+    }
+    draw();
+  </script>
+</body>
+</html>

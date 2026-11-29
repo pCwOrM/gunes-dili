@@ -30,7 +30,7 @@ For the full archived Grok dialogues—including the **educational** and **low-v
 
 ### Audio-Visual Showcase (`hilbert_song_fixed.wav`)
 * **720p Audio-Reactive MP4 Video (16s, H.264 + AAC):** [`audio/hilbert_song_fixed_showcase.mp4`](audio/hilbert_song_fixed_showcase.mp4) *(6.88 MB — renders the `Z₅₃` 53-Hölder Comma Mandala, circular audio oscilloscope, and live Riemann-zero Hilbert envelope)*
-* **Interactive Web Audio Visualizer (Local / HTML5):** [`visualizer.html`](visualizer.html) *(real-time Web Audio `AnalyserNode` across all 4 tracks)*
+* **Interactive Web Audio Visualizer (Live on GitHub Pages):** [`https://pcworm.github.io/gunes-dili/renkasha_visualizer/`](https://pcworm.github.io/gunes-dili/renkasha_visualizer/) *(real-time Web Audio `AnalyserNode` across all 4 tracks)*
 
 ---
 
