@@ -1,0 +1,39 @@
+# Community Showcase: Prime & Riemann Zero Sonification in 53-TET (`@Renkasha`)
+
+> **Credit & Attribution:** Independent community work by **Joshua aka J.A.H ([`@Renkasha`](https://x.com/Renkasha))**  
+> **Credited Source:** [`pcworm.github.io/gunes-dili/`](https://pcworm.github.io/gunes-dili/) (`@pCwOrM`)  
+> **Original X Thread:**  
+> 1. Root (Nov 26, 2026): [Stereo Phased Array Prime Sonification](https://x.com/Renkasha/status/2125984885303321044)  
+> 2. Follow-up (Nov 28, 2026): [Hilbert & Multi-Layer Audio Synthesis](https://x.com/Renkasha/status/2126479999742177681)  
+> 3. Attribution (Nov 29, 2026): [`"Need to credit @pCwOrM for the use of"` — Güneş Dili 53-Hölder Koma](https://x.com/Renkasha/status/2126839563662381091)
+
+---
+
+## Overview
+
+In late November 2026, independent researcher **Joshua aka J.A.H (`@Renkasha`)** built a series of mathematical audio-sonification experiments exploring the **Riemann Hypothesis** and **Prime Number Distribution** ("The Song of the Primes").  
+
+In the final stage of his experiment, `@Renkasha` bridged prime-logarithm frequencies and Riemann zeta zero modulations onto the **53-TET (53-Hölder Comma)** microtonal lattice documented in **Güneş Dili** (`f0 * 2**(k/53)`), and publicly credited `@pCwOrM` and the [Güneş Dili Portal](https://pcworm.github.io/gunes-dili/).
+
+---
+
+## Preserved Scripts & Artifacts (`scripts/`)
+
+| Script | Description | Source Share |
+| :--- | :--- | :--- |
+| [`the_song_fragment.py`](scripts/the_song_fragment.py) | 50-prime Euler-product chord ($\ln 2 = 110\text{ Hz}$) with amplitude-cancellation envelopes at the first 3 Riemann zeros (`14.134725`, `21.022040`, `25.010858`) | [Grok Share 1](https://grok.com/share/bGVnYWN5_f3debe75-378a-4caa-83ee-41e7d5d6e12d) |
+| [`the_song_phased_array.py`](scripts/the_song_phased_array.py) | 16-element linear stereo phased-array beamforming simulation sweeping `-60°` to `+60°` while Riemann zeros steer spatial nulls | [Grok Share 2](https://grok.com/share/bGVnYWN5_e09c45af-08a2-4977-8aed-c27ff977c935) |
+| [`hilbert_song_53tet.py`](scripts/hilbert_song_53tet.py) | Maps the first 8 primes onto the **53-Hölder Comma (`53-TET`)** scale (`k = round(53 * log2(p/2))`, `f0 * 2**(k/53)`) modulated by **Hilbert transform** envelopes driven by Riemann zeros | [Grok Share 3](https://grok.com/share/bGVnYWN5_a0bcb534-b7c1-4746-9593-fbf190a8a985) |
+
+For the full archived Grok dialogues—including the **educational** and **low-vision mathematician accessibility** applications and the holographic primon-gas notes—see [`grok_conversation_archive.md`](grok_conversation_archive.md).
+
+---
+
+## Open-Science Bridges Across the WERR Ecosystem
+
+* **Güneş Dili (53-Hölder Koma & Lean 4 Morphotactics):** [`pCwOrM/gunes-dili`](https://github.com/pCwOrM/gunes-dili) · Zenodo [`10.5281/zenodo.23273005`](https://doi.org/10.5281/zenodo.23273005)
+* **WerrOzan (53-Koma Turkish Maqam & Microtonal Synthesis Studio):** [`pCwOrM/WerrOzan`](https://github.com/pCwOrM/WerrOzan)
+* **Riemann Hypothesis Formal Replay Contributions (`Lean v4.36.0`):** [`pCwOrM/werr-lean-triage`](https://github.com/pCwOrM/werr-lean-triage) (`91` ported modules merged into `rohanarun/alpoge-rh-replay`)
+* **WerreduR (Accessibility & Adaptive STEM Pedagogy):** [`jesmaat/WerreduR`](https://github.com/jesmaat/WerreduR)
+
+*Open science advances humanity together.*

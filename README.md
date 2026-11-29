@@ -456,3 +456,12 @@ All monographs, formal Lean 4 specifications, and empirical datasets across the 
   * **NEAR Aurora Testnet (`Chain ID: 1313161555`) & Bare-Metal EVM Node (`Chain ID: 4242`):** Live `Werracle.sol` & `WerracleFeeHook.sol` deployments ([`radar.werracle.com`](https://radar.werracle.com)).
   * **Active Research Proposals:** Flashbots MEV Research ([`FRP #205`](https://github.com/flashbots/mev-research/pull/205) & [`PR #206`](https://github.com/flashbots/mev-research/pull/206)), Morpho DAO (`MIP-81` OEV Observatory), Uniswap v4 / Unichain Hook Grants.
 
+---
+
+## 🤝 Topluluk Kullanımları ve Açık Bilim Köprüleri (`community/`)
+
+* **53-TET (53 Hölder Koması) & Hilbert Zarfı ile Asal Sayı ve Riemann Sıfırları Sonifikasyonu — [`@Renkasha`](https://x.com/Renkasha):**  
+  Bağımsız araştırmacı **Joshua aka J.A.H (`@Renkasha`)**, Güneş Dili'nin **53-Hölder Koması (`f0 * 2**(k/53)`)** mikrotonal ölçeğini ve prosedürel faz yaklaşımını asal sayıların ve Riemann zeta sıfırlarının stereo faz dizili ve Hilbert dönüşümlü akustik sonifikasyonunda (`the_song_fragment.py`, `the_song_phased_array.py`, `hilbert_song_53tet.py`) kullanmış ve [`@pCwOrM`](https://x.com/Renkasha/status/2126839563662381091) hesabına atıfta bulunmuştur.  
+  → Tüm kodlar, atıf bağlantıları ve eğitim / görme engelli erişilebilirliği yol haritası notları için: **[`community/renkasha_prime_sonification/`](community/renkasha_prime_sonification/README.md)**
+
+
