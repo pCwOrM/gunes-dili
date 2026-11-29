@@ -19,11 +19,11 @@ In the final stage of his experiment, `@Renkasha` bridged prime-logarithm freque
 
 ## Preserved Scripts & Artifacts (`scripts/`)
 
-| Script | Description | Source Share |
-| :--- | :--- | :--- |
-| [`the_song_fragment.py`](scripts/the_song_fragment.py) | 50-prime Euler-product chord ($\ln 2 = 110\text{ Hz}$) with amplitude-cancellation envelopes at the first 3 Riemann zeros (`14.134725`, `21.022040`, `25.010858`) | [Grok Share 1](https://grok.com/share/bGVnYWN5_f3debe75-378a-4caa-83ee-41e7d5d6e12d) |
-| [`the_song_phased_array.py`](scripts/the_song_phased_array.py) | 16-element linear stereo phased-array beamforming simulation sweeping `-60°` to `+60°` while Riemann zeros steer spatial nulls | [Grok Share 2](https://grok.com/share/bGVnYWN5_e09c45af-08a2-4977-8aed-c27ff977c935) |
-| [`hilbert_song_53tet.py`](scripts/hilbert_song_53tet.py) | Maps the first 8 primes onto the **53-Hölder Comma (`53-TET`)** scale (`k = round(53 * log2(p/2))`, `f0 * 2**(k/53)`) modulated by **Hilbert transform** envelopes driven by Riemann zeros | [Grok Share 3](https://grok.com/share/bGVnYWN5_a0bcb534-b7c1-4746-9593-fbf190a8a985) |
+| Script | Generated Audio (`audio/`) | Description | Source Share |
+| :--- | :--- | :--- | :--- |
+| [`the_song_fragment.py`](scripts/the_song_fragment.py) | [`the_song_fragment.wav`](audio/the_song_fragment.wav) *(2.2 MB, Mono 44.1kHz)* | 50-prime Euler-product chord ($\ln 2 = 110\text{ Hz}$) with amplitude-cancellation envelopes at the first 3 Riemann zeros (`14.134725`, `21.022040`, `25.010858`) | [Grok Share 1](https://grok.com/share/bGVnYWN5_f3debe75-378a-4caa-83ee-41e7d5d6e12d) |
+| [`the_song_phased_array.py`](scripts/the_song_phased_array.py) | [`the_song_phased_array.wav`](audio/the_song_phased_array.wav) *(4.4 MB, Stereo 44.1kHz)* | 16-element linear stereo phased-array beamforming simulation sweeping `-60°` to `+60°` while Riemann zeros steer spatial nulls | [Grok Share 2](https://grok.com/share/bGVnYWN5_e09c45af-08a2-4977-8aed-c27ff977c935) |
+| [`hilbert_song_53tet.py`](scripts/hilbert_song_53tet.py) | [`hilbert_song.wav`](audio/hilbert_song.wav) *(1.5 MB, Mono 48kHz)* | Maps the first 8 primes onto the **53-Hölder Comma (`53-TET`)** scale (`k = round(53 * log2(p/2))`, `f0 * 2**(k/53)`) modulated by **Hilbert transform** envelopes driven by Riemann zeros | [Grok Share 3](https://grok.com/share/bGVnYWN5_a0bcb534-b7c1-4746-9593-fbf190a8a985) |
 
 For the full archived Grok dialogues—including the **educational** and **low-vision mathematician accessibility** applications and the holographic primon-gas notes—see [`grok_conversation_archive.md`](grok_conversation_archive.md).
 
