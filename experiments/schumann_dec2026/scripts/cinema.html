@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Schumann Resonance — 4-Act Makam Emotional Cinema</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #02040a; color: #f4f7ff;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  .scene-layer {
+    position: fixed; inset: 0; width: 1920px; height: 1080px;
+    overflow: hidden; opacity: 0; will-change: opacity, transform;
+  }
+  .scene-layer img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transform-origin: center center;
+  }
+  /* Subtle cinema letterbox + atmospheric gradient for razor-sharp typography */
+  #film-grade {
+    position: fixed; inset: 0; pointer-events: none; z-index: 5;
+    background:
+      linear-gradient(180deg, rgba(2,5,14,0.68) 0%, rgba(2,5,14,0.08) 26%, rgba(2,5,14,0.12) 64%, rgba(2,5,14,0.88) 100%),
+      radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 48%, rgba(1,3,10,0.62) 100%);
+  }
+  #flash-layer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 6;
+    background: radial-gradient(circle at 50% 35%, rgba(255, 220, 175, 0.55), rgba(255, 70, 90, 0.15) 55%, rgba(0,0,0,0) 80%);
+    mix-blend-mode: screen; opacity: 0;
+  }
+  #wave-canvas {
+    position: fixed; inset: 0; width: 1920px; height: 1080px;
+    pointer-events: none; z-index: 8;
+  }
+
+  /* Top Editorial Header */
+  #top-bar {
+    position: fixed; top: 34px; left: 54px; right: 54px; z-index: 12;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  #act-badge-wrap {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  #act-kicker {
+    font-size: 13px; letter-spacing: 4px; text-transform: uppercase;
+    font-weight: 700; color: #5ef2c8;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+  }
+  #makam-title {
+    font-size: 40px; font-weight: 800; letter-spacing: -0.6px; line-height: 1.08;
+    color: #ffffff; text-shadow: 0 4px 28px rgba(0,0,0,0.85);
+  }
+  #makam-ethos {
+    font-size: 18px; font-weight: 400; font-style: italic;
+    color: rgba(235, 242, 255, 0.90);
+    text-shadow: 0 2px 16px rgba(0,0,0,0.9);
+  }
+
+  /* Top-Right Compact Telemetry Pill */
+  #tel-card {
+    padding: 14px 20px; border-radius: 14px;
+    background: rgba(5, 10, 22, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(12px);
+    display: flex; flex-direction: column; gap: 8px;
+    min-width: 360px;
+  }
+  .tel-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase;
+    color: rgba(205, 224, 255, 0.80); font-variant-numeric: tabular-nums;
+  }
+  .tel-val {
+    font-weight: 700; color: #ffffff; font-size: 14px;
+  }
+  #spec-bar {
+    position: relative; height: 7px; border-radius: 999px;
+    background: linear-gradient(90deg, #4b0082 0%, #3b4cff 18%, #00d2ff 34%, #00f59b 48%, #ffe100 64%, #ff6a00 82%, #ff1e42 100%);
+  }
+  #spec-dot {
+    position: absolute; top: -4px; width: 6px; height: 15px; border-radius: 3px;
+    background: #fff; box-shadow: 0 0 12px #fff; transform: translateX(-50%);
+  }
+
+  /* Cinematic Story Subtitle (above sonogram dock) */
+  #story-caption {
+    position: fixed; left: 54px; right: 54px; bottom: 188px; z-index: 12;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  }
+  #cap-head {
+    font-size: 38px; font-weight: 800; letter-spacing: -0.6px;
+    color: #ffffff; text-shadow: 0 4px 30px rgba(0,0,0,0.95);
+    line-height: 1.12;
+  }
+  #cap-body {
+    font-size: 19px; font-weight: 400; color: rgba(235, 243, 255, 0.92);
+    text-shadow: 0 2px 18px rgba(0,0,0,0.95);
+    max-width: 1180px;
+  }
+
+  /* Bottom Real Tomsk SOS 70 Spectrogram Dock */
+  #sono-dock {
+    position: fixed; bottom: 26px; left: 54px; right: 54px; z-index: 12;
+    height: 138px; border-radius: 14px;
+    background: rgba(4, 8, 18, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(12px);
+    padding: 10px 16px 12px 16px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  #sono-top {
+    display: flex; justify-content: space-between;
+    font-size: 11.5px; letter-spacing: 1.8px; text-transform: uppercase;
+    color: rgba(195, 220, 255, 0.80); font-variant-numeric: tabular-nums;
+  }
+  #sono-box {
+    position: relative; flex: 1; border-radius: 7px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  #sono-box img {
+    width: 100%; height: 100%; object-fit: fill; display: block;
+    filter: contrast(1.08) saturate(1.15);
+  }
+  #sono-future {
+    position: absolute; top: 0; bottom: 0; right: 0;
+    background: rgba(2, 5, 14, 0.58);
+  }
+  #sono-cliff {
+    position: absolute; top: 0; bottom: 0; left: 51.4%;
+    border-left: 1px dashed rgba(255, 115, 145, 0.85);
+  }
+  #sono-cliff-lbl {
+    position: absolute; top: 3px; left: 52.0%;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px;
+    color: #ff92aa; background: rgba(10, 4, 14, 0.80);
+    padding: 1px 6px; border-radius: 4px;
+  }
+  #sono-line {
+    position: absolute; top: 0; bottom: 0; width: 3px;
+    background: #ffffff; box-shadow: 0 0 14px #fff, 0 0 24px #38f2b5;
+    transform: translateX(-50%);
+  }
+  #sono-ticks {
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: rgba(175, 200, 235, 0.72);
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+</head>
+<body>
+  <div class="scene-layer" id="sc0"><img src="./act1.jpg" id="im0" /></div>
+  <div class="scene-layer" id="sc1"><img src="./act2.jpg" id="im1" /></div>
+  <div class="scene-layer" id="sc2"><img src="./act3.jpg" id="im2" /></div>
+  <div class="scene-layer" id="sc3"><img src="./act4.jpg" id="im3" /></div>
+
+  <div id="film-grade"></div>
+  <div id="flash-layer"></div>
+  <canvas id="wave-canvas" width="1920" height="1080"></canvas>
+
+  <div id="top-bar">
+    <div id="act-badge-wrap">
+      <div id="act-kicker">ACT I · 53-TET RAST MAKAM</div>
+      <div id="makam-title">Serenity &amp; Cosmic Equilibrium</div>
+      <div id="makam-ethos">Classical Makam Ethos: peace, clarity, steady balance</div>
+    </div>
+    <div id="tel-card">
+      <div class="tel-row"><span>TOMSK SOS 70 TIME</span><span class="tel-val" id="ts-v">30.11.2026 00:00</span></div>
+      <div class="tel-row"><span>SUN LANGUAGE SPECTRUM</span><span class="tel-val" id="wl-v">512.0 nm</span></div>
+      <div id="spec-bar"><div id="spec-dot" style="left:40%"></div></div>
+      <div class="tel-row"><span>RIEMANN γ₁ / γ₂ LOCK</span><span class="tel-val" id="rz-v">14.13 · 21.02 Hz</span></div>
+    </div>
+  </div>
+
+  <div id="story-caption">
+    <div id="cap-head">Earth's Cavity Breathes at 7.83 Hz</div>
+    <div id="cap-body">Real 72-hour ELF telemetry (Nov 30 – Dec 2, 2026) translated into 53-TET Makam, Riemann-Zero Hilbert shimmer, and Sun Language wavelengths.</div>
+  </div>
+
+  <div id="sono-dock">
+    <div id="sono-top">
+      <span>REAL TOMSK SPACE OBSERVING SYSTEM 70 SONOGRAM (0 – 40 Hz)</span>
+      <span id="pow-v">ELF POWER: 0.0% · NOAA Kp 0–2 · F₀ = 7.83 Hz × 2⁵ (250.56 Hz)</span>
+    </div>
+    <div id="sono-box">
+      <img src="./sonogram_crop.png" />
+      <div id="sono-future" style="width:100%"></div>
+      <div id="sono-cliff"></div>
+      <div id="sono-cliff-lbl">DEC 1 · 13:00 TOMSK BLACKOUT (35+ HRS)</div>
+      <div id="sono-line" style="left:0%"></div>
+    </div>
+    <div id="sono-ticks">
+      <span>30.11 00:00</span>
+      <span>30.11 12:00 (Lightning Q-Bursts)</span>
+      <span>01.12 00:00</span>
+      <span>01.12 13:00 (Feed Cutoff)</span>
+      <span>02.12 00:00</span>
+      <span>02.12 18:00 Spike</span>
+      <span>02.12 24:00</span>
+    </div>
+  </div>
+
+<script>
+const ACTS = [
+  {
+    t0: 0.0, t1: 6.5,
+    kicker: 'ACT I · 53-TET RAST MAKAM',
+    title: 'Serenity & Cosmic Equilibrium',
+    ethos: 'Makam Ethos (Farabi / Ibn Sina): peace, spaciousness, steady balance',
+    capHead: 'Earth\'s Cavity Breathes at 7.83 Hz',
+    capBody: 'Nov 30, 2026 · Real Tomsk SOS 70 ELF telemetry sonified at 7.83 Hz × 2⁵ (250.56 Hz) with Riemann-Zero Hilbert shimmer.',
+    accent: '#48f5c8',
+    ken: (p) => `scale(${(1.02 + p * 0.09).toFixed(4)}) translate(${(-p * 18).toFixed(1)}px, ${(p * 8).toFixed(1)}px)`
+  },
+  {
+    t0: 6.5, t1: 14.0,
+    kicker: 'ACT II · 53-TET HİCAZ MAKAM',
+    title: 'Tension, Awe & Lightning Q-Bursts',
+    ethos: 'Makam Ethos: heightened intensity, awe, electric longing (augmented 2nd)',
+    capHead: 'Sprites Ignite the Ionosphere',
+    capBody: 'Nov 30 – Dec 1 · Blinding broadband lightning columns drive Sun Language spectrum into 620–710 nm crimson-gold.',
+    accent: '#ff785a',
+    ken: (p) => `scale(${(1.04 + p * 0.11).toFixed(4)}) translate(${(p * 20).toFixed(1)}px, ${(-p * 12).toFixed(1)}px)`
+  },
+  {
+    t0: 14.0, t1: 21.0,
+    kicker: 'ACT III · 53-TET HÜZZAM MAKAM',
+    title: 'Solitude, Silence & The 35-Hour Blackout',
+    ethos: 'Makam Ethos: quiet melancholy, stillness, suspended breath',
+    capHead: 'Dec 1, 13:00 · Tomsk SOS 70 Drops Flat',
+    capBody: 'Every dashboard mirroring Siberia goes dark for 35+ hours — sparking viral rumors that Earth\'s heartbeat stopped.',
+    accent: '#889cff',
+    ken: (p) => `scale(${(1.13 - p * 0.10).toFixed(4)}) translate(${(-p * 14).toFixed(1)}px, ${(p * 6).toFixed(1)}px)`
+  },
+  {
+    t0: 21.0, t1: 28.0,
+    kicker: 'ACT IV · 53-TET RAST RESOLUTION',
+    title: 'Tomsk Went Dark. Earth Never Stopped.',
+    ethos: 'Makam Ethos: return to reassurance, living warmth, scientific clarity',
+    capHead: 'Cumiana (Italy) & NOAA Kp 0–2 Stayed Alive',
+    capBody: 'Listen to the 7.83 Hz global heartbeat · 53-TET × Riemann γₖ × Sun Language (380–750 nm) · WERR Lab',
+    accent: '#38f5b8',
+    ken: (p) => `scale(${(1.03 + p * 0.08).toFixed(4)}) translate(${(p * 16).toFixed(1)}px, ${(-p * 10).toFixed(1)}px)`
+  }
+];
+
+function wlToHex(nm) {
+  let r = 0, g = 0, b = 0;
+  if (nm < 440) { r = -(nm - 440) / 60; g = 0.12; b = 1; }
+  else if (nm < 490) { r = 0.08; g = (nm - 440) / 50; b = 1; }
+  else if (nm < 510) { r = 0.08; g = 1; b = -(nm - 510) / 20; }
+  else if (nm < 580) { r = (nm - 510) / 70; g = 1; b = 0.1; }
+  else if (nm < 645) { r = 1; g = -(nm - 645) / 65; b = 0.08; }
+  else { r = 1; g = 0.12; b = 0.16; }
+  const h = (v) => Math.round(Math.max(0, Math.min(255, v * 255))).toString(16).padStart(2, '0');
+  return `#${h(r)}${h(g)}${h(b)}`;
+}
+
+let telemetry = null;
+const scEls = [0,1,2,3].map(i => document.getElementById('sc'+i));
+const imEls = [0,1,2,3].map(i => document.getElementById('im'+i));
+const flashEl = document.getElementById('flash-layer');
+const wCanvas = document.getElementById('wave-canvas');
+const ctx = wCanvas.getContext('2d');
+
+const elKicker = document.getElementById('act-kicker');
+const elMTitle = document.getElementById('makam-title');
+const elMEthos = document.getElementById('makam-ethos');
+const elCapH = document.getElementById('cap-head');
+const elCapB = document.getElementById('cap-body');
+const elTs = document.getElementById('ts-v');
+const elWl = document.getElementById('wl-v');
+const elDot = document.getElementById('spec-dot');
+const elPow = document.getElementById('pow-v');
+const elLine = document.getElementById('sono-line');
+const elFut = document.getElementById('sono-future');
+
+fetch('./telemetry.json').then(r => r.json()).then(data => {
+  telemetry = data;
+  window.__READY__ = true;
+  window.renderAt(0);
+});
+
+window.renderAt = function(frameIdx) {
+  const DUR = 28.0;
+  const FPS = 30.0;
+  const t = frameIdx / FPS;
+  const idx = Math.min(telemetry.frames.length - 1, Math.round((t / DUR) * (telemetry.frames.length - 1)));
+  const d = telemetry.frames[idx];
+  const u = Math.max(0, Math.min(1, t / 26.5));
+
+  // Cross-dissolve between the 4 photographic Makam acts (0.9s smooth dissolve)
+  const fade = 0.9;
+  let activeAct = 0;
+  for (let i = 0; i < 4; i++) {
+    const a = ACTS[i];
+    let op = 0;
+    if (i === 0) op = t < a.t1 - fade ? 1 : Math.max(0, (a.t1 + fade*0.3 - t) / (fade * 1.3));
+    else if (i === 3) op = t > a.t0 + fade ? 1 : Math.max(0, (t - (a.t0 - fade*0.3)) / (fade * 1.3));
+    else {
+      const inOp = Math.min(1, Math.max(0, (t - (a.t0 - fade*0.3)) / (fade * 1.3)));
+      const outOp = Math.min(1, Math.max(0, (a.t1 + fade*0.3 - t) / (fade * 1.3)));
+      op = Math.min(inOp, outOp);
+    }
+    scEls[i].style.opacity = op.toFixed(3);
+    const p = Math.max(0, Math.min(1, (t - a.t0) / (a.t1 - a.t0)));
+    imEls[i].style.transform = a.ken(p);
+    if (t >= a.t0 && t < a.t1) activeAct = i;
+  }
+  if (t >= 21.0) activeAct = 3;
+
+  const act = ACTS[activeAct];
+  const actP = Math.max(0, Math.min(1, (t - act.t0) / 0.7));
+  elKicker.textContent = act.kicker;
+  elKicker.style.color = act.accent;
+  elMTitle.textContent = act.title;
+  elMEthos.textContent = act.ethos;
+  elCapH.textContent = act.capHead;
+  elCapB.textContent = act.capBody;
+  document.getElementById('act-badge-wrap').style.opacity = (0.25 + 0.75 * actP).toFixed(3);
+  document.getElementById('story-caption').style.opacity = (0.25 + 0.75 * actP).toFixed(3);
+
+  // Subtle lightning flash in Act II driven by real white spikes
+  flashEl.style.opacity = activeAct === 1 ? Math.min(0.68, d.spike_s * 1.8).toFixed(3) : '0';
+
+  // Telemetry HUD
+  const hex = wlToHex(d.wl_nm_s);
+  elTs.textContent = d.ts;
+  elWl.textContent = `${d.wl_nm_s.toFixed(1)} nm`;
+  elWl.style.color = hex;
+  elDot.style.left = `${Math.max(0, Math.min(100, ((d.wl_nm_s - 380) / 370) * 100)).toFixed(2)}%`;
+  elPow.textContent = `ELF POWER: ${(d.energy_s * 100).toFixed(1)}% · NOAA Kp 0–2 · ${activeAct >= 2 ? 'CUMIANA ACTIVE' : 'TOMSK LIVE'}`;
+  elLine.style.left = `${(u * 100).toFixed(3)}%`;
+  elLine.style.boxShadow = `0 0 14px #fff, 0 0 24px ${act.accent}`;
+  elFut.style.width = `${((1 - u) * 100).toFixed(3)}%`;
+
+  // Draw Luminous Living Schumann × Riemann-Zero Oscilloscope Ribbon across mid-lower sky!
+  ctx.clearRect(0, 0, 1920, 1080);
+  const yBase = 640;
+  const xStart = 54, xEnd = 1866;
+  const isBO = activeAct === 2;
+  const hbPhase = (t * (7.83 / 8.0)) % 1.0;
+  const hb = Math.exp(-Math.pow((hbPhase - 0.08) / 0.036, 2)) + 0.65 * Math.exp(-Math.pow((hbPhase - 0.22) / 0.042, 2));
+
+  // Layer A: Main Schumann 5-mode harmonic wave
+  ctx.save();
+  ctx.beginPath();
+  for (let x = xStart; x <= xEnd; x += 4) {
+    const nx = (x - xStart) / (xEnd - xStart);
+    const win = Math.sin(nx * Math.PI);
+    let y = 0;
+    if (activeAct === 3) {
+      // Radiant 7.83 Hz Cumiana heartbeat wave!
+      const env = Math.exp(-Math.pow((nx - 0.5) / 0.28, 2));
+      y = (Math.sin(nx * 24 - t * 6.5) * 14 + Math.sin(nx * 52 + t * 11) * 7) * (0.4 + 1.4 * hb) * env;
+    } else if (isBO) {
+      // Whisper-thin trembling silence + faint emerald pulse
+      y = (Math.sin(nx * 18 - t * 3.0) * 4 + Math.sin(nx * 44 + t * 5.0) * 2) * (0.35 + 0.85 * hb) * win;
+    } else {
+      for (let k = 0; k < 5; k++) {
+        const amp = (12 + d.modes[k] * 48) * (activeAct === 1 ? (1.15 + d.spike_s * 1.4) : 0.85);
+        y += (amp / (k + 1.15)) * Math.sin(nx * (10 + k * 9) * Math.PI * 0.35 - t * (3.2 + k * 1.9));
+      }
+      y *= win;
+    }
+    if (x === xStart) ctx.moveTo(x, yBase + y);
+    else ctx.lineTo(x, yBase + y);
+  }
+  ctx.strokeStyle = act.accent;
+  ctx.lineWidth = activeAct === 1 ? 3.2 : 2.6;
+  ctx.shadowColor = act.accent;
+  ctx.shadowBlur = 18;
+  ctx.globalAlpha = isBO ? 0.72 : 0.92;
+  ctx.stroke();
+
+  // Layer B: Delicate Riemann-Zero Hilbert phase-shifted ghost harmonic
+  ctx.beginPath();
+  for (let x = xStart; x <= xEnd; x += 6) {
+    const nx = (x - xStart) / (xEnd - xStart);
+    const win = Math.sin(nx * Math.PI);
+    const y = win * (10 + d.energy_s * 34) * (isBO ? 0.22 : 0.65) *
+      (0.6 * Math.cos(nx * 14.1347 - t * 4.5) + 0.4 * Math.sin(nx * 21.0220 + t * 6.2));
+    if (x === xStart) ctx.moveTo(x, yBase + y);
+    else ctx.lineTo(x, yBase + y);
+  }
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 1.3;
+  ctx.shadowBlur = 10;
+  ctx.globalAlpha = isBO ? 0.28 : 0.50;
+  ctx.stroke();
+  ctx.restore();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Schumann Resonance 3D Cavity — 53-TET × Riemann × Sun Language</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #02040a; color: #eef4ff;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  #canvas-wrap {
+    position: fixed; inset: 0; width: 1920px; height: 1080px;
+  }
+  /* Subtle cinema vignette */
+  #vignette {
+    position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 42%, rgba(1,3,10,0.72) 100%);
+  }
+  /* Top-Left Telemetry HUD */
+  #hud-tl {
+    position: fixed; top: 34px; left: 48px; z-index: 10;
+    display: flex; flex-direction: column; gap: 8px;
+    max-width: 980px;
+  }
+  .kicker {
+    font-size: 13px; letter-spacing: 3.2px; text-transform: uppercase;
+    color: rgba(160, 210, 255, 0.82); font-weight: 600; white-space: nowrap;
+  }
+  #title-main {
+    font-size: 32px; font-weight: 700; letter-spacing: -0.4px;
+    color: #ffffff; text-shadow: 0 2px 24px rgba(80, 180, 255, 0.35);
+    line-height: 1.15; white-space: nowrap;
+  }
+  #meta-row {
+    display: flex; align-items: center; gap: 12px; margin-top: 4px; flex-wrap: nowrap;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(8, 16, 34, 0.72);
+    border: 1px solid rgba(130, 190, 255, 0.24);
+    backdrop-filter: blur(10px);
+    font-size: 13.5px; font-weight: 600; letter-spacing: 0.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #38f2b5; box-shadow: 0 0 12px #38f2b5;
+  }
+  /* Top-Right Photonic & Mode HUD */
+  #hud-tr {
+    position: fixed; top: 38px; right: 48px; z-index: 10;
+    width: 390px; padding: 16px 20px; border-radius: 16px;
+    background: rgba(6, 12, 26, 0.58);
+    border: 1px solid rgba(130, 190, 255, 0.18);
+    backdrop-filter: blur(12px);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .hud-label-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 12px; letter-spacing: 1.8px; text-transform: uppercase;
+    color: rgba(190, 215, 250, 0.72);
+  }
+  #wl-val {
+    font-size: 18px; font-weight: 700; letter-spacing: 0.5px;
+    font-variant-numeric: tabular-nums; color: #fff;
+  }
+  #spectrum-bar {
+    position: relative; height: 10px; border-radius: 999px;
+    background: linear-gradient(90deg,
+      #4b0082 0%, #3b4cff 18%, #00d2ff 34%, #00f59b 48%,
+      #ffe100 64%, #ff6a00 82%, #ff1e42 100%);
+    box-shadow: 0 0 16px rgba(0, 210, 255, 0.25);
+  }
+  #wl-cursor {
+    position: absolute; top: -4px; width: 6px; height: 18px;
+    border-radius: 3px; background: #fff;
+    box-shadow: 0 0 14px #fff, 0 0 6px #fff;
+    transform: translateX(-50%);
+  }
+  #modes-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+    padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .m-col {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .m-track {
+    width: 14px; height: 54px; border-radius: 7px;
+    background: rgba(255,255,255,0.07);
+    display: flex; align-items: flex-end; overflow: hidden;
+  }
+  .m-fill {
+    width: 100%; height: 20%; border-radius: 7px;
+    background: linear-gradient(180deg, #ffffff, #38f2b5);
+  }
+  .m-hz { font-size: 11px; font-weight: 700; color: #e8f2ff; font-variant-numeric: tabular-nums; }
+  .m-rz { font-size: 10px; color: rgba(155, 200, 255, 0.72); font-variant-numeric: tabular-nums; }
+
+  /* Center Dramatic Narrative Callout */
+  #center-callout {
+    position: fixed; left: 50%; top: 53%; transform: translate(-50%, -50%);
+    z-index: 12; text-align: center; pointer-events: none;
+    opacity: 0; max-width: 1180px; padding: 26px 46px; border-radius: 22px;
+    background: rgba(3, 7, 18, 0.70);
+    border: 1px solid rgba(110, 225, 255, 0.26);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65);
+  }
+  #callout-eyebrow {
+    font-size: 14px; letter-spacing: 4.5px; text-transform: uppercase;
+    color: #5ef2c8; font-weight: 700; margin-bottom: 10px;
+  }
+  #callout-title {
+    font-size: 48px; font-weight: 800; letter-spacing: -0.8px; line-height: 1.12;
+    color: #ffffff;
+  }
+  #callout-sub {
+    margin-top: 12px; font-size: 19px; font-weight: 400; color: rgba(220, 236, 255, 0.92);
+  }
+
+  /* Bottom Real Tomsk SOS 70 Sonogram Glass Ribbon */
+  #sono-dock {
+    position: fixed; bottom: 28px; left: 48px; right: 48px; z-index: 10;
+    height: 162px; border-radius: 16px;
+    background: rgba(4, 9, 20, 0.72);
+    border: 1px solid rgba(130, 190, 255, 0.22);
+    backdrop-filter: blur(12px);
+    padding: 12px 18px 14px 18px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  #sono-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; letter-spacing: 1.8px; text-transform: uppercase;
+    color: rgba(185, 215, 255, 0.8);
+  }
+  #sono-img-wrap {
+    position: relative; flex: 1; border-radius: 8px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  #sono-img {
+    width: 100%; height: 100%; object-fit: fill; display: block;
+    filter: contrast(1.08) saturate(1.12);
+  }
+  #sono-dim-future {
+    position: absolute; top: 0; bottom: 0; right: 0;
+    background: rgba(2, 5, 14, 0.56); pointer-events: none;
+  }
+  #sono-scanline {
+    position: absolute; top: 0; bottom: 0; width: 3px;
+    background: #ffffff;
+    box-shadow: 0 0 14px #fff, 0 0 28px #38f2b5;
+    transform: translateX(-50%);
+  }
+  #sono-cliff-mark {
+    position: absolute; top: 0; bottom: 0; left: 51.4%; width: 1px;
+    border-left: 1px dashed rgba(255, 110, 140, 0.85);
+  }
+  #sono-cliff-tag {
+    position: absolute; top: 4px; left: 51.9%;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.2px;
+    color: #ff8aa0; background: rgba(12, 4, 14, 0.78);
+    padding: 2px 7px; border-radius: 4px;
+  }
+  #sono-axis {
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: rgba(165, 195, 235, 0.72);
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <div id="vignette"></div>
+
+  <div id="hud-tl">
+    <div class="kicker">TOMSK SOS 70 REAL ELF TELEMETRY · 53-TET × RIEMANN γₖ × SUN LANGUAGE</div>
+    <div id="title-main">Earth-Ionosphere Cavity &amp; The Dec 1 Blackout</div>
+    <div id="meta-row">
+      <div class="pill"><span class="dot" id="status-dot"></span><span id="ts-label">30.11.2026 00:00 (Tomsk)</span></div>
+      <div class="pill" id="makam-pill">RAST · CAVITY LOCK</div>
+      <div class="pill">F₀ = 7.83 Hz × 2⁵ (250.56 Hz)</div>
+    </div>
+  </div>
+
+  <div id="hud-tr">
+    <div class="hud-label-row">
+      <span>Gunes Dili (Sun Language) Spectrum</span>
+      <span id="wl-val">520.0 nm</span>
+    </div>
+    <div id="spectrum-bar"><div id="wl-cursor" style="left:45%"></div></div>
+    <div id="modes-grid">
+      <div class="m-col"><div class="m-track"><div class="m-fill" id="mf0"></div></div><div class="m-hz">7.83</div><div class="m-rz">f₁</div></div>
+      <div class="m-col"><div class="m-track"><div class="m-fill" id="mf1"></div></div><div class="m-hz">14.3</div><div class="m-rz">γ₁ 14.1</div></div>
+      <div class="m-col"><div class="m-track"><div class="m-fill" id="mf2"></div></div><div class="m-hz">20.8</div><div class="m-rz">γ₂ 21.0</div></div>
+      <div class="m-col"><div class="m-track"><div class="m-fill" id="mf3"></div></div><div class="m-hz">27.3</div><div class="m-rz">γ₃ 25.0</div></div>
+      <div class="m-col"><div class="m-track"><div class="m-fill" id="mf4"></div></div><div class="m-hz">33.8</div><div class="m-rz">γ₅ 32.9</div></div>
+    </div>
+  </div>
+
+  <div id="center-callout">
+    <div id="callout-eyebrow">SINGLE-STATION OUTAGE VS. PLANETARY PHYSICS</div>
+    <div id="callout-title">Tomsk Went Dark. Earth Never Stopped.</div>
+    <div id="callout-sub">Cumiana (Italy) &amp; NOAA SWPC (Kp 0–2) stayed active · 7.83 Hz global heartbeat persists</div>
+  </div>
+
+  <div id="sono-dock">
+    <div id="sono-head">
+      <span>REAL TOMSK SPACE OBSERVING SYSTEM 70 SONOGRAM (0 – 40 Hz · 72 HOURS)</span>
+      <span id="energy-readout">ELF POWER: 0.00 · NOAA Kp 0–2</span>
+    </div>
+    <div id="sono-img-wrap">
+      <img id="sono-img" src="./sonogram_crop.png" />
+      <div id="sono-dim-future" style="width:100%"></div>
+      <div id="sono-cliff-mark"></div>
+      <div id="sono-cliff-tag">DEC 1 · 13:00 TOMSK BLACKOUT (35+ HRS)</div>
+      <div id="sono-scanline" style="left:0%"></div>
+    </div>
+    <div id="sono-axis">
+      <span>30.11.2026 00:00</span>
+      <span>30.11 12:00 (Lightning Q-Bursts)</span>
+      <span>01.12.2026 00:00</span>
+      <span>01.12 13:00 (Feed Cutoff)</span>
+      <span>02.12.2026 00:00</span>
+      <span>02.12 18:00 Spike</span>
+      <span>02.12 24:00</span>
+    </div>
+  </div>
+
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+// Wavelength (380-750 nm) -> RGB (0..1)
+function wlToRGB(nm) {
+  let r = 0, g = 0, b = 0;
+  if (nm < 440) { r = -(nm - 440) / 60; g = 0; b = 1; }
+  else if (nm < 490) { r = 0; g = (nm - 440) / 50; b = 1; }
+  else if (nm < 510) { r = 0; g = 1; b = -(nm - 510) / 20; }
+  else if (nm < 580) { r = (nm - 510) / 70; g = 1; b = 0; }
+  else if (nm < 645) { r = 1; g = -(nm - 645) / 65; b = 0; }
+  else { r = 1; g = 0; b = 0; }
+  // Lift deep violet slightly for cinematic bloom readability
+  r = Math.max(0.08, Math.min(1, r));
+  g = Math.max(0.06, Math.min(1, g));
+  b = Math.max(0.10, Math.min(1, b));
+  return new THREE.Color(r, g, b);
+}
+
+const telemetry = await (await fetch('./telemetry.json')).json();
+
+const W = 1920, H = 1080;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H);
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.getElementById('canvas-wrap').appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x02040a);
+
+const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 100);
+camera.position.set(0, 1.4, 8.8);
+camera.lookAt(0, -0.25, 0);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.62, 0.48, 0.28);
+composer.addPass(bloomPass);
+
+// Main hero group (lifted slightly above bottom sonogram dock)
+const hero = new THREE.Group();
+hero.position.set(0, 0.42, 0);
+scene.add(hero);
+
+// 1. EARTH INNER CORE (Glowing Geodesic Grid + Heartbeat Plasma)
+const earthGeo = new THREE.IcosahedronGeometry(1.42, 5);
+const earthUniforms = {
+  uTime: { value: 0 },
+  uColor: { value: new THREE.Color(0x18e0b8) },
+  uHeartbeat: { value: 0 },
+  uBlackout: { value: 0 },
+};
+const earthMat = new THREE.ShaderMaterial({
+  uniforms: earthUniforms,
+  vertexShader: `
+    varying vec3 vNormal;
+    varying vec3 vPos;
+    void main() {
+      vNormal = normalize(normalMatrix * normal);
+      vPos = position;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform float uTime;
+    uniform vec3 uColor;
+    uniform float uHeartbeat;
+    uniform float uBlackout;
+    varying vec3 vNormal;
+    varying vec3 vPos;
+    void main() {
+      vec3 n = normalize(vPos);
+      float lat = abs(sin(n.y * 18.0));
+      float lon = abs(sin(atan(n.z, n.x) * 18.0));
+      float grid = smoothstep(0.94, 0.99, max(lat, lon));
+      float fresnel = pow(1.0 - max(dot(vNormal, vec3(0.0, 0.0, 1.0)), 0.0), 2.4);
+      vec3 baseDark = vec3(0.02, 0.05, 0.12);
+      vec3 hbCol = vec3(0.10, 0.98, 0.72);
+      vec3 rimCol = mix(uColor, hbCol, uBlackout * 0.75);
+      vec3 col = baseDark + rimCol * (grid * 0.35 + fresnel * (0.95 + uHeartbeat * 1.15));
+      col += hbCol * (uHeartbeat * 0.45 * (0.3 + 0.7 * fresnel));
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `
+});
+const earthMesh = new THREE.Mesh(earthGeo, earthMat);
+hero.add(earthMesh);
+
+// 2. TRANSLUCENT IONOSPHERE CAVITY SHELL (Spherical-Harmonic Wave Displacement Shader!)
+const ionoGeo = new THREE.SphereGeometry(2.22, 96, 96);
+const ionoUniforms = {
+  uTime: { value: 0 },
+  uM0: { value: 0.3 }, uM1: { value: 0.3 }, uM2: { value: 0.2 }, uM3: { value: 0.1 }, uM4: { value: 0.1 },
+  uSpike: { value: 0.0 },
+  uBlackout: { value: 0.0 },
+  uPhotonic: { value: new THREE.Color(0x00d2ff) },
+};
+const ionoMat = new THREE.ShaderMaterial({
+  uniforms: ionoUniforms,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  side: THREE.DoubleSide,
+  vertexShader: `
+    uniform float uTime;
+    uniform float uM0, uM1, uM2, uM3, uM4, uSpike, uBlackout;
+    varying vec3 vNormal;
+    varying float vWave;
+    void main() {
+      vec3 n = normalize(position);
+      float theta = acos(clamp(n.y, -1.0, 1.0));
+      float phi = atan(n.z, n.x);
+      // 5 Schumann cavity standing spherical harmonics!
+      float w1 = uM0 * sin(2.0 * theta + uTime * 2.4) * cos(1.0 * phi - uTime * 1.1);
+      float w2 = uM1 * sin(4.0 * theta - uTime * 3.6) * cos(2.0 * phi + uTime * 1.6);
+      float w3 = uM2 * sin(6.0 * theta + uTime * 5.0) * cos(3.0 * phi - uTime * 2.1);
+      float w4 = uM3 * sin(8.0 * theta - uTime * 6.4) * cos(4.0 * phi + uTime * 2.6);
+      float w5 = uM4 * sin(10.0 * theta + uTime * 8.0) * cos(5.0 * phi - uTime * 3.2);
+      float disp = (0.34 * (w1 + 0.8*w2 + 0.65*w3 + 0.5*w4 + 0.4*w5) + uSpike * 0.25 * sin(14.0*theta + uTime*12.0)) * (1.0 - 0.72 * uBlackout);
+      vWave = disp;
+      vec3 newPos = position + normal * disp;
+      vNormal = normalize(normalMatrix * normal);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(newPos, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform vec3 uPhotonic;
+    uniform float uSpike, uBlackout;
+    varying vec3 vNormal;
+    varying float vWave;
+    void main() {
+      float fresnel = pow(1.0 - abs(dot(vNormal, vec3(0.0, 0.0, 1.0))), 2.1);
+      float bands = 0.5 + 0.5 * sin(vWave * 28.0);
+      vec3 col = mix(uPhotonic, vec3(1.0, 0.96, 0.85), clamp(uSpike * 1.8, 0.0, 0.85));
+      float alpha = fresnel * (0.28 + 0.42 * bands + uSpike * 0.45) * (1.0 - 0.65 * uBlackout);
+      gl_FragColor = vec4(col * (0.9 + bands * 0.7), clamp(alpha, 0.04, 0.92));
+    }
+  `
+});
+const ionoMesh = new THREE.Mesh(ionoGeo, ionoMat);
+hero.add(ionoMesh);
+
+// 3. FIVE NESTED LUMINOUS RIEMANN-ZERO / SCHUMANN HARMONIC RINGS
+const rings = [];
+const ringRadii = [2.65, 3.02, 3.38, 3.74, 4.10];
+const ringTilts = [
+  [0.25, 0.1, 0.0],
+  [-0.42, 0.35, 0.15],
+  [0.62, -0.28, -0.2],
+  [-0.22, -0.55, 0.35],
+  [0.85, 0.45, -0.15],
+];
+for (let k = 0; k < 5; k++) {
+  const geo = new THREE.TorusGeometry(ringRadii[k], 0.016, 16, 180);
+  const mat = new THREE.MeshBasicMaterial({
+    color: 0x38f2b5,
+    transparent: true,
+    opacity: 0.55,
+    blending: THREE.AdditiveBlending,
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.rotation.set(ringTilts[k][0], ringTilts[k][1], ringTilts[k][2]);
+  hero.add(mesh);
+  rings.push(mesh);
+}
+
+// 4. 3,500 GPU ENERGY PARTICLES (Cavity Plasma + Background Deep Space Stars)
+const P_COUNT = 3500;
+const pPos = new Float32Array(P_COUNT * 3);
+const pBaseR = new Float32Array(P_COUNT);
+const pTheta = new Float32Array(P_COUNT);
+const pPhi = new Float32Array(P_COUNT);
+const pSpeed = new Float32Array(P_COUNT);
+
+// Deterministic seeded PRNG
+let seed = 20261201;
+function rand() {
+  seed = (seed * 1664525 + 1013904223) >>> 0;
+  return seed / 4294967296;
+}
+for (let i = 0; i < P_COUNT; i++) {
+  const isStar = i >= 2600;
+  const r = isStar ? (10.0 + rand() * 18.0) : (2.25 + rand() * 2.55);
+  const th = Math.acos(2.0 * rand() - 1.0);
+  const ph = rand() * Math.PI * 2.0;
+  pBaseR[i] = r; pTheta[i] = th; pPhi[i] = ph;
+  pSpeed[i] = isStar ? (0.015 + rand() * 0.02) : (0.18 + rand() * 0.55);
+  pPos[i*3]   = r * Math.sin(th) * Math.cos(ph);
+  pPos[i*3+1] = r * Math.cos(th);
+  pPos[i*3+2] = r * Math.sin(th) * Math.sin(ph);
+}
+// Soft round bokeh glow texture for particles (zero boxy squares!)
+const sprCanvas = document.createElement('canvas');
+sprCanvas.width = 64; sprCanvas.height = 64;
+const sctx = sprCanvas.getContext('2d');
+const grd = sctx.createRadialGradient(32, 32, 2, 32, 32, 30);
+grd.addColorStop(0.0, 'rgba(255,255,255,1.0)');
+grd.addColorStop(0.35, 'rgba(255,255,255,0.65)');
+grd.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+sctx.fillStyle = grd; sctx.fillRect(0, 0, 64, 64);
+const sprTex = new THREE.CanvasTexture(sprCanvas);
+
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({
+  size: 0.13,
+  map: sprTex,
+  color: 0x6ce8ff,
+  transparent: true,
+  opacity: 0.88,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
+});
+const particles = new THREE.Points(pGeo, pMat);
+hero.add(particles);
+
+// DOM handles
+const elTs = document.getElementById('ts-label');
+const elMakam = document.getElementById('makam-pill');
+const elDot = document.getElementById('status-dot');
+const elWlVal = document.getElementById('wl-val');
+const elWlCur = document.getElementById('wl-cursor');
+const elEnergy = document.getElementById('energy-readout');
+const elScan = document.getElementById('sono-scanline');
+const elFuture = document.getElementById('sono-dim-future');
+const elCallout = document.getElementById('center-callout');
+const elCEye = document.getElementById('callout-eyebrow');
+const elCTitle = document.getElementById('callout-title');
+const elCSub = document.getElementById('callout-sub');
+const mFills = [0,1,2,3,4].map(i => document.getElementById('mf' + i));
+
+// Deterministic Frame Renderer (Called by Playwright for frame 0..899!)
+window.renderAt = function(frameIdx) {
+  const d = telemetry.frames[Math.min(frameIdx, telemetry.frames.length - 1)];
+  const t = d.t;
+  const u = d.u;
+  const energy = d.energy_s;
+  const spike = d.spike_s;
+  const wl = d.wl_nm_s;
+  const isBO = d.is_blackout ? 1.0 : 0.0;
+
+  // Smooth blackout envelope around Dec 1 13:00 (t ~ 14.35s)
+  const boEnv = Math.max(0, Math.min(1, (t - 14.1) / 0.9)) * (t < 26.5 ? 1.0 : Math.max(0, 1.0 - (t - 26.5) / 1.5));
+  // Cumiana 7.83 Hz / 8 heartbeat pulse
+  const hbPhase = (t * (7.83 / 8.0)) % 1.0;
+  const hb = (Math.exp(-Math.pow((hbPhase - 0.08) / 0.038, 2)) + 0.65 * Math.exp(-Math.pow((hbPhase - 0.22) / 0.045, 2))) * (0.15 + 0.85 * boEnv);
+
+  const photonic = wlToRGB(wl);
+
+  // Update 3D Camera Choreography (Cinematic Orbit + Zoom)
+  const camAngle = t * 0.22 - 0.6;
+  let camRadius = 8.4 - Math.sin(Math.min(1, t / 12.0) * Math.PI * 0.5) * 1.45;
+  if (t > 14.0) {
+    // Pull back dramatically into deep space during blackout & outro!
+    camRadius += Math.min(2.4, (t - 14.0) * 0.18);
+  }
+  const camY = 1.25 + 0.65 * Math.sin(t * 0.28) + (t > 26.0 ? (t - 26.0) * 0.25 : 0);
+  camera.position.set(Math.sin(camAngle) * camRadius, camY, Math.cos(camAngle) * camRadius);
+  camera.lookAt(0, 0.28, 0);
+
+  // Update Earth & Ionosphere uniforms
+  earthUniforms.uTime.value = t;
+  earthUniforms.uColor.value.copy(photonic);
+  earthUniforms.uHeartbeat.value = hb;
+  earthUniforms.uBlackout.value = boEnv;
+  earthMesh.rotation.y = t * 0.14;
+
+  ionoUniforms.uTime.value = t;
+  ionoUniforms.uM0.value = d.modes[0];
+  ionoUniforms.uM1.value = d.modes[1];
+  ionoUniforms.uM2.value = d.modes[2];
+  ionoUniforms.uM3.value = d.modes[3];
+  ionoUniforms.uM4.value = d.modes[4];
+  ionoUniforms.uSpike.value = spike;
+  ionoUniforms.uBlackout.value = boEnv;
+  ionoUniforms.uPhotonic.value.copy(photonic);
+  ionoMesh.rotation.y = -t * 0.09;
+
+  // Update 5 Harmonic Rings
+  for (let k = 0; k < 5; k++) {
+    const mk = d.modes[k];
+    const rMesh = rings[k];
+    rMesh.rotation.z = ringTilts[k][2] + t * (0.18 + k * 0.07) * (k % 2 === 0 ? 1 : -1);
+    const sc = 1.0 + mk * 0.12 + spike * 0.08 + (k === 0 ? hb * 0.06 : 0);
+    rMesh.scale.setScalar(sc);
+    const ringCol = k === 0 && boEnv > 0.4 ? new THREE.Color(0x28f5be) : photonic.clone().lerp(new THREE.Color(0xffffff), mk * 0.45);
+    rMesh.material.color.copy(ringCol);
+    rMesh.material.opacity = (k === 0 ? (0.35 + hb * 0.55) : (0.14 + mk * 0.72 * (1.0 - 0.65 * boEnv)));
+  }
+
+  // Update Particles (Burst outward on lightning spikes!)
+  const posAttr = pGeo.attributes.position;
+  for (let i = 0; i < 2600; i++) {
+    const burst = 1.0 + spike * 0.48 * (1.0 - boEnv) + energy * 0.18;
+    const r = pBaseR[i] * burst;
+    const ph = pPhi[i] + t * pSpeed[i] * (0.35 + 0.65 * (1.0 - boEnv));
+    const th = pTheta[i] + 0.08 * Math.sin(t * 1.1 + i * 0.01);
+    posAttr.array[i*3]   = r * Math.sin(th) * Math.cos(ph);
+    posAttr.array[i*3+1] = r * Math.cos(th);
+    posAttr.array[i*3+2] = r * Math.sin(th) * Math.sin(ph);
+  }
+  posAttr.needsUpdate = true;
+  pMat.color.copy(photonic.clone().lerp(new THREE.Color(0x70f8d8), boEnv * 0.65));
+  pMat.size = 0.12 + spike * 0.09;
+
+  // Dynamic Bloom (richly colored, never clipped whiteout)
+  bloomPass.strength = 0.56 + spike * 0.42 + hb * 0.22 - boEnv * 0.12;
+
+  // Update HUD
+  elTs.textContent = d.ts;
+  elMakam.textContent = d.makam;
+  const hex = '#' + photonic.getHexString();
+  elDot.style.background = boEnv > 0.5 ? '#28f5be' : hex;
+  elDot.style.boxShadow = `0 0 12px ${boEnv > 0.5 ? '#28f5be' : hex}`;
+  elWlVal.textContent = `${wl.toFixed(1)} nm`;
+  elWlVal.style.color = hex;
+  const wlPct = Math.max(0, Math.min(100, ((wl - 380) / 370) * 100));
+  elWlCur.style.left = `${wlPct}%`;
+  elEnergy.textContent = `ELF POWER: ${(energy * 100).toFixed(1)}% · NOAA Kp 0–2 · ${boEnv > 0.5 ? 'CUMIANA ACTIVE' : 'TOMSK LIVE'}`;
+
+  for (let k = 0; k < 5; k++) {
+    const pct = Math.max(8, Math.min(100, d.modes[k] * 145 + (k === 0 ? hb * 35 : 0)));
+    mFills[k].style.height = `${pct}%`;
+    mFills[k].style.background = `linear-gradient(180deg, #ffffff, ${k === 0 && boEnv > 0.5 ? '#28f5be' : hex})`;
+  }
+
+  // Scanline on real Tomsk sonogram
+  elScan.style.left = `${(u * 100).toFixed(3)}%`;
+  elScan.style.boxShadow = `0 0 14px #fff, 0 0 26px ${hex}`;
+  elFuture.style.width = `${((1 - u) * 100).toFixed(3)}%`;
+
+  // Dramatic Center Narrative Callouts
+  let cOp = 0;
+  if (t >= 14.8 && t <= 22.0) {
+    cOp = Math.min(1, (t - 14.8) / 0.8) * Math.min(1, (22.0 - t) / 0.9);
+    elCEye.textContent = 'SINGLE-STATION SENSOR OUTAGE VS. PLANETARY PHYSICS';
+    elCTitle.textContent = 'Tomsk Went Dark. Earth Never Stopped.';
+    elCSub.textContent = '35+ hr Tomsk SOS 70 feed drop · Cumiana (Italy) & NOAA Kp 0–2 stayed active · Listen to the 7.83 Hz pulse';
+  } else if (t >= 26.2) {
+    cOp = Math.min(1, (t - 26.2) / 0.8);
+    elCEye.textContent = 'REAL TOMSK SOS 70 SONOGRAM · NOV 30 – DEC 2, 2026';
+    elCTitle.textContent = '53-TET × Riemann γₖ × Sun Language';
+    elCSub.textContent = '7.83 Hz × 2⁵ (250.56 Hz) · Hilbert Harmonic Shimmer · 380–750 nm Photonic Cavity · WERR Lab';
+  }
+  elCallout.style.opacity = cOp.toFixed(3);
+
+  composer.render();
+};
+
+window.__READY__ = true;
+window.renderAt(0);
+</script>
+</body>
+</html>
