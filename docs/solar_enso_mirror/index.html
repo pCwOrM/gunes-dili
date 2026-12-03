@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Güneş Dili × WERR — Coronal Hole ↔ El Niño (ENSO) 3D Spherical Harmonic Mirror Observatory</title>
+  <meta name="description" content="Real NASA SDO AIA 193A Coronal Hole vs. NOAA 5km SST Super El Nino (Dec 2026) Spherical Harmonic Y_l^m Mirror Symmetry & 76-Year Leamon Solar Terminator Test in 3D WebGL + 48 kHz 53-TET Makam Stereo." />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #02050d; color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #webgl-root {
+      position: fixed; inset: 0; z-index: 1;
+    }
+    /* Top HUD */
+    .hud-top {
+      position: fixed; top: 18px; left: 24px; right: 24px; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      background: rgba(5, 10, 22, 0.80); backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 240, 255, 0.28); border-radius: 14px;
+      padding: 12px 20px; box-shadow: 0 12px 36px rgba(0,0,0,0.65);
+    }
+    .brand-col h1 {
+      font-size: 1.05rem; font-weight: 800; letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #fbbf24 0%, #00f0ff 52%, #34d399 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand-col .sub {
+      font-size: 0.72rem; color: #94a3b8; margin-top: 2px; font-family: monospace;
+    }
+    .act-pill {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 3px;
+      padding: 6px 14px; border-radius: 10px;
+      background: rgba(0, 240, 255, 0.10); border: 1px solid rgba(0, 240, 255, 0.45);
+      transition: all 0.35s ease;
+    }
+    .act-pill .act-title {
+      font-size: 0.84rem; font-weight: 800; color: #00f0ff; letter-spacing: 0.5px;
+    }
+    .act-pill .act-ethos {
+      font-size: 0.68rem; color: #cbd5e1; font-family: monospace;
+    }
+
+    /* Sphere Floating Labels */
+    .sphere-label {
+      position: fixed; top: 104px; z-index: 8; pointer-events: none;
+      background: rgba(5, 10, 22, 0.72); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;
+      padding: 8px 14px; font-family: monospace;
+    }
+    .sphere-label.left { left: 28px; border-left: 3px solid #f97316; }
+    .sphere-label.right { right: 28px; border-right: 3px solid #00f0ff; text-align: right; }
+    .sphere-label .sl-head { font-size: 0.78rem; font-weight: 700; color: #f8fafc; }
+    .sphere-label .sl-sub { font-size: 0.66rem; color: #94a3b8; margin-top: 2px; }
+
+    /* Center Verdict / Caption Overlay */
+    .center-caption {
+      position: fixed; top: 106px; left: 50%; transform: translateX(-50%); z-index: 9;
+      pointer-events: none; text-align: center; max-width: 540px;
+      background: rgba(4, 9, 20, 0.76); backdrop-filter: blur(10px);
+      border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 999px;
+      padding: 7px 20px; font-size: 0.78rem; color: #fde68a; font-weight: 600;
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.14);
+    }
+
+    /* Bottom Telemetry & Controls Dock */
+    .hud-bottom {
+      position: fixed; bottom: 16px; left: 24px; right: 24px; z-index: 10;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .telemetry-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    .t-card {
+      background: rgba(5, 10, 22, 0.84); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px;
+      padding: 11px 15px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .t-card.highlight { border-color: rgba(251, 191, 36, 0.45); }
+    .t-head {
+      font-size: 0.66rem; font-family: monospace; text-transform: uppercase;
+      letter-spacing: 0.8px; color: #94a3b8; display: flex; justify-content: space-between;
+    }
+    .t-vals {
+      font-size: 0.84rem; font-weight: 700; color: #f8fafc; font-family: monospace;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline;
+    }
+    .t-note { font-size: 0.68rem; color: #94a3b8; line-height: 1.35; }
+    .c-cyan { color: #00f0ff; }
+    .c-gold { color: #fbbf24; }
+    .c-red  { color: #f87171; }
+    .c-grn  { color: #34d399; }
+    .c-vio  { color: #c084fc; }
+
+    /* Interactive Controls Row (hidden during headless video capture ?record=1) */
+    .ctrl-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      background: rgba(5, 10, 22, 0.88); border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 10px; padding: 8px 16px; font-size: 0.76rem;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    button.btn-primary {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.28), rgba(52, 211, 153, 0.28));
+      border: 1px solid #00f0ff; color: #ffffff; font-weight: 700;
+      padding: 6px 14px; border-radius: 8px; cursor: pointer; font-size: 0.78rem;
+    }
+    button.btn-sec {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255,255,255,0.2);
+      color: #e2e8f0; padding: 5px 11px; border-radius: 7px; cursor: pointer; font-size: 0.74rem;
+    }
+    button.btn-sec.active {
+      background: rgba(168, 85, 247, 0.28); border-color: #c084fc; color: #f5f3ff;
+    }
+    .progress-wrap {
+      display: flex; align-items: center; gap: 8px; flex: 1; min-width: 180px;
+    }
+    input[type="range"] { accent-color: #00f0ff; cursor: pointer; }
+    .footer-credit {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.67rem; font-family: monospace; color: #64748b; padding: 0 4px;
+    }
+    .footer-credit a { color: #38bdf8; text-decoration: none; }
+    .recording-mode .ctrl-bar { display: none !important; }
+    .recording-mode .footer-credit { font-size: 0.78rem; color: #cbd5e1; }
+    .recording-mode .hud-top { top: 22px; left: 32px; right: 32px; padding: 14px 24px; }
+    .recording-mode .brand-col h1 { font-size: 1.32rem; }
+    .recording-mode .brand-col .sub { font-size: 0.84rem; }
+    .recording-mode .act-pill .act-title { font-size: 1.02rem; }
+    .recording-mode .act-pill .act-ethos { font-size: 0.78rem; }
+    .recording-mode .t-head { font-size: 0.76rem; }
+    .recording-mode .t-vals { font-size: 0.98rem; }
+    .recording-mode .t-note { font-size: 0.78rem; }
+    .recording-mode .hud-bottom { bottom: 20px; left: 32px; right: 32px; }
+    @media (max-width: 980px) {
+      .telemetry-grid { grid-template-columns: 1fr; }
+      .sphere-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="webgl-root"></div>
+
+  <!-- Top Banner -->
+  <div class="hud-top">
+    <div class="brand-col">
+      <h1>☀️ GÜNEŞ DİLİ × WERR · CORONAL HOLE ↔ EL NIÑO (ENSO) MIRROR OBSERVATORY</h1>
+      <div class="sub">Real NASA SDO AIA 193Å + NOAA SWPC CH 15 (03 Dec 2026) ⇄ NOAA CRW 5km SST ΔT (02 Dec 2026) · 53-TET &amp; 90° Hilbert Stereo</div>
+    </div>
+    <div class="act-pill" id="act-pill">
+      <div class="act-title" id="act-title">ACT I · RAST MAKAMI (Serenity &amp; Baseline)</div>
+      <div class="act-ethos" id="act-ethos">Sun p-mode 216.3 Hz ⇄ Earth 7.83×2⁵ Hz · 480 nm Cyan</div>
+    </div>
+  </div>
+
+  <!-- Floating Sphere Telemetry Tags -->
+  <div class="sphere-label left">
+    <div class="sl-head" style="color:#fbbf24;">SOLAR DISK · SDO AIA 193Å + SWPC CH 15</div>
+    <div class="sl-sub">03 Dec 2026 · Coronal Hole Area: 4.57% · SSN: 67.0 · Kp: 2.33</div>
+  </div>
+  <div class="center-caption" id="center-caption">
+    Act I (Rast): Baseline solar p-mode and Earth 7.83 Hz cavity resonance in 53-TET
+  </div>
+  <div class="sphere-label right">
+    <div class="sl-head" style="color:#00f0ff;">EARTH SST ANOMALY · NOAA CRW 5km v3.1</div>
+    <div class="sl-sub" id="earth-sub">02 Dec 2026 · Niño 3.4: +2.96 °C (Peak +4.50 °C) · ONI: +2.51 °C</div>
+  </div>
+
+  <!-- Bottom Telemetry Cards & Interactive Controls -->
+  <div class="hud-bottom">
+    <div class="telemetry-grid">
+      <div class="t-card">
+        <div class="t-head">
+          <span>1. LIVE SATELLITE SNAPSHOT (DEC 2–3, 2026)</span>
+          <span class="c-gold">380–750 nm</span>
+        </div>
+        <div class="t-vals">
+          <span>CH 15: <span class="c-gold">4.57%</span></span>
+          <span>Niño 3.4: <span class="c-red">+2.96 °C</span></span>
+          <span>Peak: <span class="c-red">+4.50 °C</span></span>
+        </div>
+        <div class="t-note">Super El Niño crimson tongue (+4.5 °C) faces trans-equatorial southern coronal hole CH 15 (-4 polarity).</div>
+      </div>
+
+      <div class="t-card highlight">
+        <div class="t-head">
+          <span>2. SPHERICAL HARMONIC Y_ℓᵐ MIRROR TEST (ℓ=1..8)</span>
+          <span class="c-vio">1,000 SO(3) Nulls</span>
+        </div>
+        <div class="t-vals">
+          <span>N–S Mirror: <span class="c-grn">+0.446</span> <span style="font-size:0.72rem;color:#34d399;">(p&lt;0.001)</span></span>
+          <span>Direct: <span class="c-cyan">+0.256</span></span>
+          <span>Full Parity: <span class="c-red">+0.087</span></span>
+        </div>
+        <div class="t-note">Shared low-ℓ equatorial geometry aligns on N–S reflection; full antipodal parity (+0.087) rejects a literal 1:1 mirror.</div>
+      </div>
+
+      <div class="t-card">
+        <div class="t-head">
+          <span>3. 76-YEAR HALE TERMINATORS (1950–2026 · N=921m)</span>
+          <span class="c-cyan">Leamon 2021/23</span>
+        </div>
+        <div class="t-vals">
+          <span>6/6 Drops: <span class="c-grn">−2.30 °C</span></span>
+          <span>Hilbert PLV: <span class="c-gold">0.133</span></span>
+          <span>Lag: <span class="c-cyan">+23m (r=+0.20)</span></span>
+        </div>
+        <div class="t-note">Not locked month-to-month, yet 6 of 6 Hale solar terminators coincide with rapid El Niño → La Niña drops (up to −3.88 °C).</div>
+      </div>
+    </div>
+
+    <div class="ctrl-bar" id="ctrl-bar">
+      <div class="ctrl-group">
+        <button class="btn-primary" id="btn-play">▶ Play 32s 53-TET Stereo</button>
+        <button class="btn-sec" id="btn-mirror">🪞 Toggle N–S Mirror Flip</button>
+        <label style="font-family:monospace;color:#94a3b8;">
+          Y_ℓᵐ Deform: <input type="range" id="slider-deform" min="0" max="100" value="55" style="width:78px;vertical-align:middle;" />
+        </label>
+      </div>
+      <div class="progress-wrap">
+        <span id="time-txt" style="font-family:monospace;color:#00f0ff;min-width:92px;">00.00 / 32.00s</span>
+        <input type="range" id="scrubber" min="0" max="32" step="0.05" value="0" style="flex:1;" />
+      </div>
+    </div>
+
+    <div class="footer-credit">
+      <span>Sparked by <a href="https://x.com/Voltardark/status/2128485519663243565" target="_blank">@Voltardark</a> · Built by <a href="https://github.com/pCwOrM/gunes-dili" target="_blank">@pCwOrM (Güneş Dili · WERR Lab · Zenodo 23273005)</a> · Data: NASA SDO, NOAA SWPC &amp; CRW</span>
+      <span id="footer-timer" style="color:#34d399;">t = 00.00s / 32.00s · Open Science Stays Humble &amp; Verifiable</span>
+    </div>
+  </div>
+
+  <audio id="audio-el" src="audio/solar_enso_mirror_53tet.wav" preload="auto"></audio>
+  <script src="js/three.min.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const IS_RECORD = params.get('record') === '1';
+    if (IS_RECORD) document.body.classList.add('recording-mode');
+
+    // =========================================================================
+    // THREE.JS DUAL-SPHERE 3D WEBGL SCENE
+    // =========================================================================
+    const container = document.getElementById('webgl-root');
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x02050d, 0.018);
+
+    const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 200);
+    camera.position.set(0, 1.35, 11.4);
+    camera.lookAt(0, -0.25, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(IS_RECORD ? 1 : Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x02050d, 1);
+    container.appendChild(renderer.domElement);
+
+    // Lighting
+    scene.add(new THREE.AmbientLight(0xffffff, 0.78));
+    const sunLight = new THREE.PointLight(0xffb347, 2.2, 40);
+    sunLight.position.set(-3.8, 0.8, 4.5);
+    scene.add(sunLight);
+    const earthLight = new THREE.DirectionalLight(0x60d8ff, 1.15);
+    earthLight.position.set(4.5, 2.5, 6.0);
+    scene.add(earthLight);
+
+    // 1. Deep Starfield (1,800 stars)
+    const starGeo = new THREE.BufferGeometry();
+    const starPos = new Float32Array(1800 * 3);
+    const starCol = new Float32Array(1800 * 3);
+    let seed = 20261203;
+    function rand() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    for (let i = 0; i < 1800; i++) {
+      const r = 24 + rand() * 55;
+      const th = rand() * Math.PI * 2;
+      const ph = Math.acos(2 * rand() - 1);
+      starPos[i*3]   = r * Math.sin(ph) * Math.cos(th);
+      starPos[i*3+1] = r * Math.cos(ph);
+      starPos[i*3+2] = r * Math.sin(ph) * Math.sin(th) - 8;
+      const b = 0.45 + rand() * 0.55;
+      starCol[i*3]   = b * (0.85 + 0.15 * rand());
+      starCol[i*3+1] = b * (0.90 + 0.10 * rand());
+      starCol[i*3+2] = b;
+    }
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+    const starField = new THREE.Points(starGeo, new THREE.PointsMaterial({ size: 0.11, vertexColors: true, transparent: true, opacity: 0.78 }));
+    scene.add(starField);
+
+    // Texture Loader (real NASA SDO AIA 193A + NOAA CRW 2 Dec 2026 SST Anomaly)
+    const texLoader = new THREE.TextureLoader();
+    let texturesReady = 0;
+    const sunTex = texLoader.load('assets/sun_aia193_clean.jpg', () => { texturesReady++; });
+    const earthTex = texLoader.load('assets/earth_ssta_clean.png', () => { texturesReady++; });
+    window.areTexturesReady = () => texturesReady >= 2;
+
+    // 2. LEFT SPHERE: THE SUN (NASA SDO AIA 193A + Y_l^m Coronal Shell)
+    const sunGroup = new THREE.Group();
+    sunGroup.position.set(-3.35, 0.15, 0);
+    scene.add(sunGroup);
+
+    const sunCore = new THREE.Mesh(
+      new THREE.SphereGeometry(1.72, 64, 48),
+      new THREE.MeshStandardMaterial({ map: sunTex, emissive: new THREE.Color(0x4a1d06), emissiveIntensity: 0.55, roughness: 0.65 })
+    );
+    sunGroup.add(sunCore);
+
+    // Deformable Y_l^m Coronal Wireframe Shell
+    const sunShellGeo = new THREE.SphereGeometry(1.94, 44, 30);
+    const sunShellBase = new Float32Array(sunShellGeo.attributes.position.array);
+    const sunShellMat = new THREE.MeshBasicMaterial({ color: 0xf97316, wireframe: true, transparent: true, opacity: 0.24 });
+    const sunShell = new THREE.Mesh(sunShellGeo, sunShellMat);
+    sunGroup.add(sunShell);
+
+    // Equatorial Coronal Hole Belt Ring
+    const sunBelt = new THREE.Mesh(
+      new THREE.TorusGeometry(2.04, 0.025, 12, 96),
+      new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.75 })
+    );
+    sunBelt.rotation.x = Math.PI / 2 + 0.14;
+    sunGroup.add(sunBelt);
+
+    // 3. RIGHT SPHERE: THE EARTH (NOAA CRW 2 Dec 2026 SST ΔT + Niño 3.4 Belt + Mirror Ghost)
+    const earthGroup = new THREE.Group();
+    earthGroup.position.set(3.35, 0.15, 0);
+    scene.add(earthGroup);
+
+    const earthCore = new THREE.Mesh(
+      new THREE.SphereGeometry(1.72, 64, 48),
+      new THREE.MeshStandardMaterial({ map: earthTex, emissive: new THREE.Color(0x061b2e), emissiveIntensity: 0.32, roughness: 0.55 })
+    );
+    earthGroup.add(earthCore);
+
+    const earthShellGeo = new THREE.SphereGeometry(1.94, 44, 30);
+    const earthShellBase = new Float32Array(earthShellGeo.attributes.position.array);
+    const earthShellMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, wireframe: true, transparent: true, opacity: 0.24 });
+    const earthShell = new THREE.Mesh(earthShellGeo, earthShellMat);
+    earthGroup.add(earthShell);
+
+    // Pacific Niño 3.4 Equatorial Belt (5°N–5°S)
+    const ninoBelt = new THREE.Mesh(
+      new THREE.TorusGeometry(2.04, 0.028, 12, 96),
+      new THREE.MeshBasicMaterial({ color: 0xf87171, transparent: true, opacity: 0.80 })
+    );
+    ninoBelt.rotation.x = Math.PI / 2;
+    earthGroup.add(ninoBelt);
+
+    // Mirror-Parity Ghost Ring (lights up in Act III or when user toggles N-S Mirror Flip)
+    const mirrorGhost = new THREE.Mesh(
+      new THREE.TorusGeometry(2.22, 0.022, 12, 96),
+      new THREE.MeshBasicMaterial({ color: 0xc084fc, transparent: true, opacity: 0.0 })
+    );
+    mirrorGhost.rotation.x = Math.PI / 2 - 0.14;
+    earthGroup.add(mirrorGhost);
+
+    // 4. CENTER BRIDGE: 4,000 GÜNEŞ DİLİ PHOTONIC ALFVÉN PLASMA PARTICLES (380–750 nm)
+    const P_COUNT = 4000;
+    const pGeo = new THREE.BufferGeometry();
+    const pPos = new Float32Array(P_COUNT * 3);
+    const pCol = new Float32Array(P_COUNT * 3);
+    const pPhase = new Float32Array(P_COUNT);
+    const pLane = new Float32Array(P_COUNT);
+    const pSpeed = new Float32Array(P_COUNT);
+    for (let i = 0; i < P_COUNT; i++) {
+      pPhase[i] = rand();
+      pLane[i] = (rand() - 0.5) * 2.0; // -1..+1 arc spread
+      pSpeed[i] = 0.12 + rand() * 0.22;
+    }
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+    const pMat = new THREE.PointsMaterial({
+      size: 0.055, vertexColors: true, transparent: true, opacity: 0.88,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    const plasmaBridge = new THREE.Points(pGeo, pMat);
+    scene.add(plasmaBridge);
+
+    // 5. FIVE RIEMANN-ZERO HARMONIC RINGS AROUND THE COUPLING AXIS
+    const riemannZeros = [14.1347, 21.0220, 25.0109, 30.4249, 32.9351];
+    const riemannRings = riemannZeros.map((z, idx) => {
+      const r = 1.05 + idx * 0.34;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(r, 0.012, 10, 96),
+        new THREE.MeshBasicMaterial({ color: idx % 2 === 0 ? 0x00f0ff : 0xfbbf24, transparent: true, opacity: 0.35 })
+      );
+      ring.position.set(0, 0.15, 0);
+      ring.rotation.y = Math.PI / 2;
+      scene.add(ring);
+      return ring;
+    });
+
+    // =========================================================================
+    // ACT METADATA (Farabi & Ibn Sina Makam Emotional Ethos)
+    // =========================================================================
+    const ACTS = [
+      {
+        t0: 0, t1: 8,
+        title: 'ACT I · RAST MAKAMI (Serenity & Cosmic Baseline)',
+        ethos: 'Sun p-mode 216.3 Hz ⇄ Earth 7.83×2⁵ Hz · 480 nm Turquoise',
+        caption: 'Act I (Rast): Baseline solar p-mode and Earth 7.83 Hz Schumann cavity in 53-TET',
+        color: '#00f0ff',
+        rgb: [0.0, 0.92, 1.0],
+        rgb2: [0.20, 0.83, 0.60]
+      },
+      {
+        t0: 8, t1: 16,
+        title: 'ACT II · HİCAZ MAKAMI (Awe & Thermal Gradient ΔT)',
+        ethos: 'Super El Niño (+2.96°C / Peak +4.50°C) ↔ CH 15 (4.57%) · 640 nm Crimson-Gold',
+        caption: 'Act II (Hicaz): Extreme +4.50 °C Pacific ΔT meets Solar Cycle 25 Coronal Hole CH 15',
+        color: '#f97316',
+        rgb: [0.98, 0.45, 0.09],
+        rgb2: [0.99, 0.75, 0.14]
+      },
+      {
+        t0: 16, t1: 24,
+        title: 'ACT III · HÜZZAM MAKAMI (Deep Inquiry & Mirror Test)',
+        ethos: 'N–S Mirror r=+0.446 (p<0.001) · Full Parity r=+0.087 · 6/6 Terminators −2.30°C',
+        caption: 'Act III (Hüzzam): Testing N–S mirror flip & 6 Leamon Hale terminators (−2.30 °C mean drop)',
+        color: '#c084fc',
+        rgb: [0.75, 0.52, 0.99],
+        rgb2: [0.98, 0.75, 0.14]
+      },
+      {
+        t0: 24, t1: 32.5,
+        title: 'ACT IV · HÜSEYNÎ → RAST (Dignity, Clarity & Verdict)',
+        ethos: 'Not a literal 1:1 mirror (PLV 0.133) · Real 22-yr Hale Terminator Coupling · 535 nm',
+        caption: 'Act IV (Hüseyni → Rast): Open science stays humble — event-locked rhythm, not a literal mirror',
+        color: '#34d399',
+        rgb: [0.20, 0.83, 0.60],
+        rgb2: [0.0, 0.92, 1.0]
+      }
+    ];
+
+    const actPill = document.getElementById('act-pill');
+    const actTitleEl = document.getElementById('act-title');
+    const actEthosEl = document.getElementById('act-ethos');
+    const captionEl = document.getElementById('center-caption');
+    const timeTxtEl = document.getElementById('time-txt');
+    const footerTimerEl = document.getElementById('footer-timer');
+    const scrubber = document.getElementById('scrubber');
+    const sliderDeform = document.getElementById('slider-deform');
+    const btnPlay = document.getElementById('btn-play');
+    const btnMirror = document.getElementById('btn-mirror');
+    const audioEl = document.getElementById('audio-el');
+
+    let userMirrorFlip = false;
+    let deformStrength = 0.55;
+    let simTime = 0;
+    let isPlaying = false;
+
+    btnMirror.addEventListener('click', () => {
+      userMirrorFlip = !userMirrorFlip;
+      btnMirror.classList.toggle('active', userMirrorFlip);
+    });
+    sliderDeform.addEventListener('input', (e) => {
+      deformStrength = parseFloat(e.target.value) / 100.0;
+    });
+    btnPlay.addEventListener('click', () => {
+      if (audioEl.paused) {
+        audioEl.play();
+        isPlaying = true;
+        btnPlay.textContent = '⏸ Pause 53-TET Stereo';
+      } else {
+        audioEl.pause();
+        isPlaying = false;
+        btnPlay.textContent = '▶ Play 32s 53-TET Stereo';
+      }
+    });
+    scrubber.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      simTime = val;
+      if (!isNaN(audioEl.duration)) audioEl.currentTime = val;
+      updateScene(simTime);
+    });
+    audioEl.addEventListener('ended', () => {
+      isPlaying = false;
+      btnPlay.textContent = '▶ Play 32s 53-TET Stereo';
+    });
+
+    // Helper: deform spherical harmonic shell smoothly (l=2, 3, 4 equatorial modes)
+    function deformShell(geo, baseArr, tSec, amp, phaseOffset) {
+      const pos = geo.attributes.position.array;
+      for (let i = 0; i < pos.length; i += 3) {
+        const bx = baseArr[i], by = baseArr[i+1], bz = baseArr[i+2];
+        const r0 = Math.sqrt(bx*bx + by*by + bz*bz) || 1;
+        const theta = Math.acos(Math.max(-1, Math.min(1, by / r0)));
+        const phi = Math.atan2(bz, bx);
+        // Zonal & sectoral real spherical harmonic superposition Y_2^0 + Y_3^2 + Y_4^1
+        const p2 = 0.5 * (3 * Math.cos(theta) * Math.cos(theta) - 1);
+        const y32 = Math.sin(theta) * Math.sin(theta) * Math.cos(theta) * Math.cos(2 * phi + tSec * 0.9 + phaseOffset);
+        const y41 = Math.sin(theta) * Math.cos(theta) * Math.sin(phi - tSec * 1.3);
+        const dr = 1.0 + amp * (0.09 * p2 * Math.sin(tSec * 1.4 + phaseOffset) + 0.14 * y32 + 0.08 * y41);
+        pos[i]   = bx * dr;
+        pos[i+1] = by * dr;
+        pos[i+2] = bz * dr;
+      }
+      geo.attributes.position.needsUpdate = true;
+    }
+
+    function updateScene(tSec) {
+      const act = ACTS.find(a => tSec >= a.t0 && tSec < a.t1) || ACTS[3];
+
+      // Update HUD
+      actTitleEl.textContent = act.title;
+      actTitleEl.style.color = act.color;
+      actEthosEl.textContent = act.ethos;
+      actPill.style.borderColor = act.color;
+      captionEl.textContent = act.caption;
+      captionEl.style.borderColor = act.color;
+      const tStr = tSec.toFixed(2).padStart(5, '0');
+      timeTxtEl.textContent = `${tStr} / 32.00s`;
+      footerTimerEl.textContent = `t = ${tStr}s / 32.00s · Open Science Stays Humble & Verifiable`;
+      if (!IS_RECORD) scrubber.value = tSec;
+
+      // Smooth cinematic camera orbit (subtle 3D parallax)
+      const camAng = Math.sin(tSec * 0.22) * 0.24;
+      const camZoom = (tSec >= 16 && tSec < 24) ? 10.6 : 11.4;
+      camera.position.set(Math.sin(camAng) * camZoom, 1.15 + Math.cos(tSec * 0.3) * 0.35, Math.cos(camAng) * camZoom);
+      camera.lookAt(0, -0.15, 0);
+
+      // Rotate Sun & Earth (Earth faces Pacific Super El Niño tongue forward!)
+      sunCore.rotation.y = -Math.PI * 0.5 + tSec * 0.24;
+      sunShell.rotation.y = tSec * 0.18;
+
+      // Mirror flip in Act III (smoothly flips Earth North-South during 17.5..22.5s or user toggle)
+      let flipFactor = 0.0;
+      if (userMirrorFlip) {
+        flipFactor = 1.0;
+      } else if (tSec >= 16.5 && tSec <= 23.5) {
+        const u = (tSec - 16.5) / 7.0;
+        flipFactor = Math.sin(u * Math.PI); // smoothly goes 0 -> 1 -> 0
+      }
+      earthCore.rotation.y = -Math.PI * 0.42 + tSec * 0.24;
+      earthCore.rotation.x = flipFactor * Math.PI;
+      earthShell.rotation.y = tSec * 0.16;
+      earthShell.rotation.x = flipFactor * Math.PI;
+      mirrorGhost.material.opacity = flipFactor * 0.85;
+      mirrorGhost.rotation.z = tSec * 0.6;
+
+      // Deform Y_l^m shells dynamically
+      const actBoost = (tSec >= 8 && tSec < 24) ? 1.35 : 0.85;
+      deformShell(sunShellGeo, sunShellBase, tSec, deformStrength * actBoost, 0.0);
+      deformShell(earthShellGeo, earthShellBase, tSec, deformStrength * actBoost, 1.57);
+
+      // Update shell colors to match Güneş Dili photonic ethos
+      const c1 = new THREE.Color(act.rgb[0], act.rgb[1], act.rgb[2]);
+      const c2 = new THREE.Color(act.rgb2[0], act.rgb2[1], act.rgb2[2]);
+      sunShellMat.color.copy(c1);
+      earthShellMat.color.copy(c2);
+
+      // Update 4,000 Alfvén / Güneş Dili plasma bridge particles
+      const pa = pGeo.attributes.position.array;
+      const ca = pGeo.attributes.color.array;
+      for (let i = 0; i < P_COUNT; i++) {
+        const u = (pPhase[i] + tSec * pSpeed[i]) % 1.0; // 0 (Sun) -> 1 (Earth)
+        const x = -3.35 + u * 6.70;
+        const arch = Math.sin(u * Math.PI);
+        const swirlAng = u * 6.283 + tSec * 1.4 + pLane[i] * 3.14;
+        const rad = 0.25 + arch * (1.25 + 0.55 * Math.abs(pLane[i]));
+        pa[i*3]   = x;
+        pa[i*3+1] = 0.15 + rad * Math.sin(swirlAng) * 0.72;
+        pa[i*3+2] = rad * Math.cos(swirlAng) * 0.72;
+
+        // Color blend from Sun-act color to Earth-act color with Hilbert shimmer
+        const mix = u;
+        const sh = 0.65 + 0.35 * Math.sin(tSec * 3.2 + i * 0.07);
+        ca[i*3]   = (act.rgb[0] * (1 - mix) + act.rgb2[0] * mix) * sh;
+        ca[i*3+1] = (act.rgb[1] * (1 - mix) + act.rgb2[1] * mix) * sh;
+        ca[i*3+2] = (act.rgb[2] * (1 - mix) + act.rgb2[2] * mix) * sh;
+      }
+      pGeo.attributes.position.needsUpdate = true;
+      pGeo.attributes.color.needsUpdate = true;
+
+      // Precess 5 Riemann-Zero Harmonic Rings
+      riemannRings.forEach((ring, idx) => {
+        ring.rotation.x = tSec * (0.25 + idx * 0.08);
+        ring.rotation.z = tSec * (0.15 - idx * 0.05);
+        const s = 1.0 + 0.06 * Math.sin(tSec * (riemannZeros[idx] / 12.0));
+        ring.scale.set(s, s, s);
+        ring.material.opacity = (tSec >= 16 && tSec < 24) ? 0.58 : 0.28;
+      });
+
+      starField.rotation.y = tSec * 0.015;
+      renderer.render(scene, camera);
+    }
+
+    // Deterministic hook for Playwright 1080p MP4 capture
+    window.setSceneTime = function(tSec) {
+      updateScene(tSec);
+    };
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      if (IS_RECORD) updateScene(simTime);
+    });
+
+    if (!IS_RECORD) {
+      let lastTs = performance.now();
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const dt = Math.min(0.05, (now - lastTs) / 1000.0);
+        lastTs = now;
+        if (isPlaying && !audioEl.paused) {
+          simTime = audioEl.currentTime;
+        } else {
+          simTime = (simTime + dt) % 32.0;
+        }
+        updateScene(simTime);
+      }
+      requestAnimationFrame(animate);
+    } else {
+      updateScene(0);
+    }
+  </script>
+</body>
+</html>

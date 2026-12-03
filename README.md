@@ -462,7 +462,11 @@ All monographs, formal Lean 4 specifications, and empirical datasets across the 
 
 * **53-TET (53 Hölder Koması) & Hilbert Zarfı ile Asal Sayı ve Riemann Sıfırları Sonifikasyonu — [`@Renkasha`](https://x.com/Renkasha):**  
   Bağımsız araştırmacı **Joshua aka J.A.H (`@Renkasha`)**, Güneş Dili'nin **53-Hölder Koması (`f0 * 2**(k/53)`)** mikrotonal ölçeğini ve prosedürel faz yaklaşımını asal sayıların ve Riemann zeta sıfırlarının stereo faz dizili ve Hilbert dönüşümlü akustik sonifikasyonunda (`the_song_fragment.py`, `the_song_phased_array.py`, `hilbert_song_53tet.py`) kullanmış ve [`@pCwOrM`](https://x.com/Renkasha/status/2126839563662381091) hesabına atıfta bulunmuştur.  
-  → Tüm kodlar, atıf bağlantıları ve eğitim / görme engelli erişilebilirliği yol haritası notları için: **[`community/renkasha_prime_sonification/`](community/renkasha_prime_sonification/README.md)**
+  → Tüm kodlar, atıf bağlantıları ve eğitim / görme engelli erişilebilirliği yol haritası notları için: **[`community/renkasha_prime_sonification/`](community/renkasha_prime_sonification/README.md)** · Canlı Görselleştirici: **[`renkasha_visualizer`](https://pcworm.github.io/gunes-dili/renkasha_visualizer/)**
+
+* **Koronal Delik ↔ El Niño (ENSO) Küresel Harmonik ($Y_\ell^m$) Ayna Testi & 76 Yıllık Hale Sonlandırıcı Analizi — [`@Voltardark`](https://x.com/Voltardark):**  
+  **Robert Dumont (`@Voltardark`)**'un koronal delik ↔ El Niño ayna gradyanı sorusu üzerine gerçek **NASA SDO AIA 193Å**, **NOAA SWPC (`CH 15`, 3 Aralık 2026)** ve **NOAA CRW 5km SST (`+2.96 °C`, 2 Aralık 2026)** verileriyle kurulan 3D WebGL Çift-Küre Gözlemevi, `1.000` $\mathrm{SO}(3)$ rastgele döndürme testi, 76 yıllık Leamon güneş döngüsü sonlandırıcı analizi ve 4 perdelik **Farabi/İbn Sina makam duygu eşlemli (`Rast → Hicaz → Hüzzam → Hüseyni/Rast`)** `53-TET + 90° Hilbert` stereo ses motoru.  
+  → Tüm veri, Python betikleri ve 1080p video: **[`community/voltardark_solar_enso_mirror/`](community/voltardark_solar_enso_mirror/README.md)** · Canlı 3D WebGL Gözlemevi: **[`solar_enso_mirror`](https://pcworm.github.io/gunes-dili/solar_enso_mirror/)**
 * **Deneysel Çalışma: 1–3 Aralık 2026 Schumann Rezonansı Sonifikasyonu (53-TET × Riemann $\gamma_k$ × Güneş Dili `380–750 nm`):**  
   Tomsk `SOS 70` 72 saatlik ELF sonogramının sayısallaştırılmış verisi üzerinden üretilen 4 perdeli makam belgeseli ve gerçek zamanlı 3D WebGL iyonosfer simülasyonu: **[`experiments/schumann_dec2026/`](experiments/schumann_dec2026/README.md)** (`videos/`, `scripts/` ve X bağlantıları).
 
