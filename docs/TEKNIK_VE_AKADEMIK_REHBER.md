@@ -50,13 +50,13 @@ Ekler tam olarak $2$ karakter uzunluğunda ($K\ddot{U}$) olduğu için kelimenin
 
 ---
 
-## 3. Polar Fraktal Gömme Modeli (MFNS)
+## 3. Polar Fraktal Gömme Modeli (FNS / Karmaşık Kuadratik Sınır)
 
-Her biçimbirim (morpheme), karmaşık sayılar düzleminde (Mandelbrot uzayı) kutupsal koordinatlarla bir $C$ parametresine eşlenir:
+Her biçimbirim (morpheme), karmaşık sayılar düzleminde (Karmaşık Kuadratik Sınır uzayı, $\partial \mathcal{M}$) kutupsal koordinatlarla bir $C$ parametresine eşlenir:
 
 $$C = \text{MERKEZ} + r \cdot e^{i \cdot \theta}$$
 
-* **Odak Merkezi:** $\text{MERKEZ} = -0.7453 + 0.1127i$ (Mandelbrot Seahorse Valley eşiği)
+* **Odak Merkezi:** $\text{MERKEZ} = -0.7453 + 0.1127i$ (Karmaşık Kuadratik Sınır — Seahorse Valley eşiği)
 * **Işıma Yarıçapı ($r$):** Kökten uzaklık mertebesi:
   $$r = (0.05 + 0.095 \times \text{Slot}_{\text{sıra}}) \times \text{Ölçek}$$
 * **Rezonans Faz Açısı ($\theta$):** İşlev ailesinin kutupsal fazı:
@@ -124,13 +124,13 @@ Güneş Dili külliyatı, salt dilbilimsel bir teori olmanın ötesinde çok dis
 
 ## 7. Akademik Kaynakça ve Külliyat İntisabı
 
-Güneş Dili mimarisi, WERR Açık Bilim Külliyatı ve TÜRKPATENT tescilli buluşları üzerine inşa edilmiştir:
+Güneş Dili mimarisi, WERR Açık Bilim Külliyatı (`WERR-STD-2026-REV3` + v4.0 Sabit-Depolamalı $O(1)$ / 24-Bayt standardı) ve TÜRKPATENT tescilli buluşları üzerine inşa edilmiştir:
 
-1. **Dağlı, V.** (2026). *Zero-Storage Procedural Neural Synthesis via Boundary Dynamics: Formal Verification in Lean 4 and Bare-Metal Gauntlet Validation*. arXiv:2609.33066 [cs.LG] / CERN Zenodo: [10.5281/zenodo.22867037](https://doi.org/10.5281/zenodo.22867037).
-2. **Dağlı, V.** (2026). *Orbital Error Dynamics: Self-Organized Criticality, Ephemeral Parameter Resonance, and Non-Linear Biological Ontologies in Zero-Storage Neural Synthesis*. arXiv:2609.30115 [cs.NE] / CERN Zenodo: [10.5281/zenodo.22900465](https://doi.org/10.5281/zenodo.22900465).
-3. **Dağlı, V., Dağlı, B., Dağlı, D.** (2026). *Werracle: Sub-Cent Intra-Block AI Reflex Oracles and Flash-Loan Circuit Breakers for EVM Smart Contracts*. arXiv:2609.30719 [cs.CR] / CERN Zenodo: [10.5281/zenodo.24732862](https://doi.org/10.5281/zenodo.24732862).
-4. **Dağlı, D., Dağlı, V., Dağlı, Z.** (2026). *Bio-Synthetic Neuromorphic Interfacing: Integration of a Zero-Memory Fractal Decision Engine with the Whole-Brain Drosophila melanogaster Connectome*. arXiv submit/8161759 [cs.NE] / CERN Zenodo: [10.5281/zenodo.23072929](https://doi.org/10.5281/zenodo.23072929).
-5. **Dağlı, V., Dağlı, D.** (2026). *Machine-Checked Computational Group Theory in Lean 4: Operational Schreier-Sims Stabilizer Chains, BSGS Sifting, and Backtrack Ordered Partitions*. arXiv:2609.38492 [cs.LO] / CERN Zenodo: [10.5281/zenodo.23045504](https://doi.org/10.5281/zenodo.23045504).
-6. **TÜRKPATENT TR 2026/016285:** *Yörüngesel Hata Dinamikleri ve Sıfır Bellekli Fraktal Sinirsel Sentez Yöntemi* (Rüçhan: 22 Eylül 2026).
-7. **TÜRKPATENT TR 2026/016633:** *Biyo-Sentetik Nöromorfik Arayüzleme: Tüm-Beyin Drosophila melanogaster Connectome ve Sıfır-Bellekli Fraktal Karar Motoru Entegrasyonu* (Rüçhan: 27 Eylül 2026).
-8. **Dağlı, V., Dağlı, B., Dağlı, D., Salar, S., Dağlı, Z.** (2026). *Güneş Dili: Deterministic Morpho-Semantic Tokenization, Machine-Checked Lean 4 Verification, and Bio-Synthetic Neural Resonance in the WERR Corpus*. CERN Zenodo: [10.5281/zenodo.23273006](https://doi.org/10.5281/zenodo.23273006) (Çatı/Concept: [10.5281/zenodo.23273005](https://doi.org/10.5281/zenodo.23273005)), ITouch Systems & Toros Science High School (`zenodo_package/`).
+1. **Dagli, V., Dagli, Z., Dagli, D.** (2026). *Constant-Storage Procedural Neural Synthesis via Complex Quadratic Boundary Dynamics: Formal Verification in Lean 4 and Bare-Metal Gauntlet Validation (Version 3)*. CERN Zenodo: [10.5281/zenodo.24856848](https://doi.org/10.5281/zenodo.24856848) (FNS v4.0 Çatı Yayını: arXiv:2611.32393).
+2. **Dagli, V., Dagli, Z., Dagli, D.** (2026). *Orbital Error Dynamics (OED v4.0): Self-Organized Criticality, Ephemeral Parameter Resonance, and Non-Linear Biological Ontologies in Constant-Storage Procedural Neural Synthesis*. CERN Zenodo Concept DOI: [10.5281/zenodo.22900464](https://doi.org/10.5281/zenodo.22900464).
+3. **Dagli, V., Dagli, B., Dagli, D.** (2026). *Werracle v2.0: Sub-Cent Intra-Block AI Reflex Oracles and Flash-Loan Circuit Breakers for EVM Smart Contracts*. CERN Zenodo: [10.5281/zenodo.24732862](https://doi.org/10.5281/zenodo.24732862).
+4. **Dagli, D., Dagli, V., Dagli, Z.** (2026). *Bio-Synthetic Neuromorphic Interfacing: Integration of a Constant-Storage Procedural Boundary Decision Engine with the Whole-Brain Drosophila melanogaster Connectome*. CERN Zenodo: [10.5281/zenodo.23072929](https://doi.org/10.5281/zenodo.23072929).
+5. **Dagli, V., Dagli, D.** (2026). *Machine-Checked Computational Group Theory in Lean 4: Operational Schreier-Sims Stabilizer Chains, BSGS Sifting, and Backtrack Ordered Partitions (GAP Phase 3 v0.3.0)*. CERN Zenodo: [10.5281/zenodo.24448459](https://doi.org/10.5281/zenodo.24448459).
+6. **TÜRKPATENT TR 2026/016285:** *Yörüngesel Hata Dinamikleri ve Sıfır Bellekli Fraktal Sinirsel Sentez Yöntemi* (Rüçhan: 22 Eylül 2026 — tescilli başvuru başlığı).
+7. **TÜRKPATENT TR 2026/016633:** *Biyo-Sentetik Nöromorfik Arayüzleme: Tüm-Beyin Drosophila melanogaster Connectome ve Sıfır-Bellekli Fraktal Karar Motoru Entegrasyonu* (Rüçhan: 27 Eylül 2026 — tescilli başvuru başlığı).
+8. **Dagli, V., Dagli, B., Dagli, D., Salar, S., Dagli, Z.** (2026). *Güneş Dili: Deterministic Morpho-Semantic Tokenization, Machine-Checked Lean 4 Verification, and Bio-Synthetic Neural Resonance in the WERR Corpus*. CERN Zenodo: [10.5281/zenodo.24663045](https://doi.org/10.5281/zenodo.24663045) (Çatı/Concept: [10.5281/zenodo.23273005](https://doi.org/10.5281/zenodo.23273005)), ITouch Systems (Çukurova Üniversitesi Teknokent), Anadolu University, Mersin University & Toros University (`zenodo_package/`).
