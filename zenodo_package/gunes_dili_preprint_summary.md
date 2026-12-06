@@ -7,9 +7,9 @@
 ### Künye & Yazarlar (Authors & Affiliations)
 - **Volkan Dağlı** (*Sorumlu Yazar & WERR Çekirdek Mimarı*, Anadolu University & ITouch Systems, Çukurova Üniversitesi Teknokent, Türkiye — ORCID: 0009-0000-1587-8703, E-posta: `ask@answerr.me`)
 - **Bekirhan Dağlı** (ITouch Systems, Çukurova Üniversitesi Teknokent, Türkiye)
-- **Dağhan Dağlı** (Toros Science High School, MEV (Toros University), Türkiye — ORCID: 0009-0003-2492-8313)
+- **Dağhan Dağlı** (Toros University, Türkiye — ORCID: 0009-0003-2492-8313)
 - **Semih Salar** (ITouch Systems, Çukurova Üniversitesi Teknokent, Türkiye)
-- **Zerrin Dağlı** (Mersin University & Yusuf Kalkavan Anatolian High School, Türkiye — ORCID: 0000-0001-9490-6425)
+- **Zerrin Dağlı** (Mersin University, Türkiye — ORCID: 0000-0001-9490-6425)
 
 *Resmi Zenodo Yayını:* [https://zenodo.org/records/23273006](https://zenodo.org/records/23273006)  
 *Kalıcı Sürüm DOI:* [10.5281/zenodo.23273006](https://doi.org/10.5281/zenodo.23273006) | *Çatı (Concept) DOI:* [10.5281/zenodo.23273005](https://doi.org/10.5281/zenodo.23273005)  

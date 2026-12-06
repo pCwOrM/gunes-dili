@@ -53,7 +53,7 @@ Sıralama WERR külliyatı ve akademik protokol standartlarına uygundur:
 
 3. **3. Yazar:**
    * **Family name:** `Dağlı` | **Given names:** `Dağhan`
-   * **Affiliation:** `Toros Science High School, Mersin Education Foundation (Toros University), Türkiye`
+   * **Affiliation:** `Toros University, Türkiye`
    * **ORCID:** `0009-0003-2492-8313`
 
 4. **4. Yazar:**
@@ -62,7 +62,7 @@ Sıralama WERR külliyatı ve akademik protokol standartlarına uygundur:
 
 5. **5. Yazar:**
    * **Family name:** `Dağlı` | **Given names:** `Zerrin`
-   * **Affiliation:** `Mersin University & Yusuf Kalkavan Anatolian High School, Türkiye`
+   * **Affiliation:** `Mersin University, Türkiye`
    * **ORCID:** `0000-0001-9490-6425`
 
 ---
