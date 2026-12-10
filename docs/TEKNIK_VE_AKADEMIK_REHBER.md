@@ -124,7 +124,7 @@ Güneş Dili külliyatı, salt dilbilimsel bir teori olmanın ötesinde çok dis
 
 ## 7. Akademik Kaynakça ve Külliyat İntisabı
 
-Güneş Dili mimarisi, WERR Açık Bilim Külliyatı (`WERR-STD-2026-REV4.1` — 22 Eser, 20 Zenodo, 9 arXiv, 793 Lean 4 Teoremi/Lemması `0 sorry`) ve TÜRKPATENT tescilli buluşları üzerine inşa edilmiştir:
+Güneş Dili mimarisi, WERR Açık Bilim Külliyatı (`WERR-STD-2026-REV4.1` — 22 Eser, 20 Zenodo, 9 arXiv, 865 Özgün Lean 4 Teoremi/Lemması `0 sorry`, + 1.578 harici aksiyomsuz referans = 2.443 aranabilir) ve TÜRKPATENT tescilli buluşları üzerine inşa edilmiştir:
 
 1. **Dagli, V., Dagli, Z., Dagli, D.** (2026). *Constant-Storage Procedural Neural Synthesis via Complex Quadratic Boundary Dynamics: Formal Verification in Lean 4 and Bare-Metal Gauntlet Validation (Version 3)*. [`arXiv:2609.33066v2 [cs.LG]`](https://arxiv.org/abs/2609.33066) / CERN Zenodo: [10.5281/zenodo.24856848](https://doi.org/10.5281/zenodo.24856848) (FNS v4.0 Çatı Yayını: `arXiv:2611.32393`).
 2. **Dagli, V., Dagli, Z., Dagli, D.** (2026). *Orbital Error Dynamics (OED v4.0.1): Self-Organized Boundary Surfing, Heavy-Tailed Stochastic Escape, and Adaptive Gradient Gating in Constant-Storage Procedural Neural Synthesis*. [`arXiv:2609.30115v3 [cs.NE]`](https://arxiv.org/abs/2609.30115) / CERN Zenodo: [10.5281/zenodo.24899614](https://doi.org/10.5281/zenodo.24899614).
