@@ -169,7 +169,7 @@
       let items = filter === "all" ? REFS : REFS.filter(r => r.cat === filter);
       if (q) {
         items = items.filter(r =>
-          `${r.authors} ${r.title} ${r.venue} ${r.note} ${r.year} ${r.key}`.toLowerCase().includes(q)
+          `${r.authors} ${r.title} ${r.venue} ${r.note} ${r.year} ${r.key} ${r.url}`.toLowerCase().includes(q)
         );
       }
       if (!items.length) {
