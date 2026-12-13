@@ -4,7 +4,7 @@
 
 ---
 
-## 1. Zenodo v2.0 ("New Version" under Record `23273006` / Concept `10.5281/zenodo.23273005`)
+## 1. Zenodo v2.0 — PUBLISHED (`10.5281/zenodo.25154049` under Concept `10.5281/zenodo.23273005`)
 
 ### Files to Upload (All Verified & SHA-256 Sealed in `SHA256SUMS.txt`)
 1. **`zenodo_package/Sun_Language_v2_WERR_Preprint.pdf`** *(Main camera-ready A4 Preprint with 4 300-DPI figures & 24 audited citations)*
@@ -40,4 +40,4 @@
 1. Withdraw the stuck v1.0 submission (`submit/8248674`).
 2. Upload **`zenodo_package/arxiv_sun_language_v2_source.tar.gz`** (contains `.tex`, `references.bib`, and all 4 300-DPI figures).
 3. Recommended primary category: **`cs.FL` (Formal Languages and Automata Theory)** or **`cs.LO` (Logic in Computer Science)**, cross-list **`cs.CL` (Computation and Language)**.
-4. Add the new live Zenodo v2.0 DOI in the arXiv `Comments` field (`73 machine-checked Lean 4.21.0 theorems, 0 sorry, 0 custom axioms; CI-verified code & Zenodo v2.0 DOI: 10.5281/zenodo.<NEW_ID>`).
+4. Add the new live Zenodo v2.0 DOI in the arXiv `Comments` field (`73 machine-checked Lean 4.21.0 theorems, 0 sorry, 0 custom axioms; CI-verified code & Zenodo v2.0 DOI: 10.5281/zenodo.25154049`).

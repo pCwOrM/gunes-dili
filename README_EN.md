@@ -8,6 +8,7 @@
 
 [![CI](https://github.com/pCwOrM/gunes-dili/actions/workflows/ci.yml/badge.svg)](https://github.com/pCwOrM/gunes-dili/actions/workflows/ci.yml)
 [![Lean 4 v4.21.0](https://img.shields.io/badge/Lean%204.21.0-73%20Theorems%20%7C%200%20sorry-blue.svg)](proofs/SunLanguage.lean)
+[![Zenodo v2.0 DOI](https://img.shields.io/badge/Zenodo%20v2.0%20DOI-10.5281%2Fzenodo.25154049-blue.svg)](https://doi.org/10.5281/zenodo.25154049)
 [![Zenodo Concept DOI](https://img.shields.io/badge/Zenodo%20Concept%20DOI-10.5281%2Fzenodo.23273005-purple.svg)](https://doi.org/10.5281/zenodo.23273005)
 [![Live Web Portal](https://img.shields.io/badge/GitHub%20Pages-Live%20Portal-teal.svg)](https://pcworm.github.io/gunes-dili/)
 [![Sun-Lang Studio](https://img.shields.io/badge/Sun--Lang%20Studio-Online%20IDE-gold.svg)](https://pcworm.github.io/gunes-dili/ide/)
@@ -75,6 +76,7 @@ All 4 modules compile with zero external dependencies under `leanprover/lean4:v4
 
 ## 5. Preprint v2.0 & Reproducibility Artifacts (`zenodo_package/`)
 
+- **Live Zenodo v2.0.0 Record:** [`10.5281/zenodo.25154049`](https://doi.org/10.5281/zenodo.25154049) (Concept DOI: [`10.5281/zenodo.23273005`](https://doi.org/10.5281/zenodo.23273005))
 - **Camera-Ready Preprint (v2.0, 6 pages, 4 × 300-DPI figures, 24 CrossRef-audited citations):** [`zenodo_package/Sun_Language_v2_WERR_Preprint.pdf`](zenodo_package/Sun_Language_v2_WERR_Preprint.pdf) · [LaTeX Source](zenodo_package/Sun_Language_v2_WERR_Preprint.tex) · [BibTeX](zenodo_package/references.bib)
 - **Empirical Highlights (`proofs/kanit_defteri.json`):** `2,048` states × `53` suffixes (`0` DFA violations); `1,291,220` suffix strings -> `84,124` valid words (`0` parse errors); UD Turkish BOUN+IMST (`17,297` tokens) -> `99.28%` valid generation, `100.0%` round-trip parse recovery, `94.53%` root recovery; allomorphy `5.72 -> 1.00` forms/function and parse ambiguity `2.66 -> 1.00` at a `+9.0%` length trade-off (`6.45 -> 7.03` chars).
 - **WERR Lean 4 Ecosystem Bridge:** `73` zero-sorry theorems in `SunLanguage` integrated into the live WERR corpus (**`17` original suites · `105` files · `1,642` original theorems + `1,653` external axiom-free reference theorems = `3,295` searchable `0 sorry` theorems** across `6` formal bridges and `11` disciplines).

@@ -3,7 +3,11 @@ message: "If you use Sun Language (Gunes Dili) v2.0, its 73-theorem Lean 4 proof
 title: "Sun Language (v2.0): Deterministic Agglutinative Morphology, Machine-Checked Lean 4 Parse Uniqueness, and 53-TET Finite-Field Acoustic Structure"
 version: 2.0.0
 date-released: 2026-12-13
-doi: 10.5281/zenodo.23273005
+doi: 10.5281/zenodo.25154049
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.23273005
+    description: Zenodo Concept DOI (all versions)
 url: "https://pcworm.github.io/gunes-dili/"
 repository-code: "https://github.com/pCwOrM/gunes-dili"
 license: BSL-1.1
