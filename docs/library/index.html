@@ -152,6 +152,32 @@
     ];
 
     const CAT_LABELS = { primary: "PRIMARY 1664-1937", intl: "INTERNATIONAL", turkish: "TURKISH PHILOLOGY", acoustics: "53-TET & MAKAM", formal: "FORMAL, UD & LEAN 4" };
+    const NOTES_TR = {
+      newton1664universall: "Karşılaştırmalı tarihsel arşiv bağlamı için korunan 17. yüzyıl fonetik ve sistematik evrensel dil el yazması.",
+      kvergic1935: "Ankara'da Güneş-Dil Teorisi'nin şekillenmesine doğrudan tarihsel kıvılcım sağlayan Viyana el yazması.",
+      tdk1937kurultay: "Ağustos 1936 Üçüncü Türk Dil Kurultayı'nın birincil bildiri ve müzakere tutanakları.",
+      heyd1954: "Türk dil devrimini ve Güneş-Dil Teorisi'ni belgeleyen erken dönem temel Batı monografisi.",
+      lewis1999: "Kuramın aşırı özleştirme akımını nasıl dengelediğini inceleyen standart İngilizce akademik başvuru eseri.",
+      laut2000: "Erken Cumhuriyet dönemi dilbilim kuramlarının kapsamlı Türkolojik incelemesi.",
+      laut2002: "Dr. H. F. Kvergić'in tarihsel rolüne ve kaynakçasına yönelik arşivsel yeniden değerlendirme.",
+      ayturk2004: "1930'lar Türk dilbilim kuramlarının kurumsal ve düşünsel tarihi.",
+      ayturk2009: "Kvergić'in Viyana el yazmasından Ankara'ya uzanan süreci izleyen temel arşiv çalışması.",
+      sampanis2025: "Ders kitaplarında tarihsel dilbilim anlatılarının karşılaştırmalı güncel incelemesi.",
+      sinitsyn2026: "Nikolai Marr'ın Sovyet dilbilimi ile 1932–1936 Türk Güneş-Dil Teorisi arasındaki arşivsel etkileşim analizi.",
+      levend1972: "Türk dil devrimi ve Üçüncü Kurultay'ın birinci elden belgesel kroniği.",
+      korkmaz1992: "1935–1936 dengeleme evresinin belgelerle Türkolojik çözümlemesi.",
+      aksan1998: "Eklemeli anlam bilimi ve dil kökeni tartışmalarını ele alan temel Türkçe dilbilim eseri.",
+      holder1694: "53-TET (53 Hölder Koması, 3^53 ≈ 2^84) sisteminin klasik matematiksel temellendirmesi.",
+      yekta1922: "Türk musikisi koma aralıklarının uluslararası müzikolojideki ilk kurucu biçimselleştirmesi.",
+      arel1968: "Kanonik 53 komalı Arel-Ezgi-Uzdilek Türk musikisi nazariyatı.",
+      yarman2008: "53-TET ve mikrotonal makam dizilerinin çağdaş matematiksel değerlendirmesi.",
+      chomsky1956: "Biçimsel Tip-3 düzenli gramer ve sonlu durum otomatlarının (DFA) kurucu makalesi.",
+      oflazer1994twolevel: "Türkçe morfotaktiğinin iki düzeyli sonlu durum (FST) hesaplamalı tanımındaki dönüm noktası.",
+      sak2008turkish: "Doğal Türkçedeki biçimbilimsel belirsizliği ve anlam ayrımını gösteren temel kıyaslama çalışması.",
+      moura2021lean4: "Sun Language v2.0 kapsamındaki 73 teoremin tamamını sertifikalayan bağımlı tip-teorik ispat yardımcısı.",
+      turk2022boun: "Sun Language v2.0 ampirik değerlendirmesinde (17.297 token) kullanılan Universal Dependencies Türkçe ağaç bankası.",
+      dagli2026sunlanguagev2: "Bu deponun güncel sürümü: 4 sıfır-bağımlılık Lean 4 modülü, UD Türkçe değerlendirmesi ve 53-TET sonlu cisim ispatları."
+    };
     let currentCat = "all";
     let currentQuery = "";
 
@@ -172,9 +198,10 @@
       const grid = document.getElementById("refGrid");
       const q = currentQuery.trim().toLowerCase();
       let items = filter === "all" ? REFS : REFS.filter(r => r.cat === filter);
+      const isTr = window.SunLangI18n && window.SunLangI18n.getLang() === "tr";
       if (q) {
         items = items.filter(r =>
-          `${r.authors} ${r.title} ${r.venue} ${r.note} ${r.year} ${r.key} ${r.url}`.toLowerCase().includes(q)
+          `${r.authors} ${r.title} ${r.venue} ${r.note} ${NOTES_TR[r.key] || ""} ${r.year} ${r.key} ${r.url}`.toLowerCase().includes(q)
         );
       }
       if (!items.length) {
@@ -190,7 +217,7 @@
           <div class="ref-title">${r.title}</div>
           <div class="ref-authors">${r.authors}</div>
           <div class="ref-venue">${r.venue}</div>
-          <div class="ref-note">${r.note}</div>
+          <div class="ref-note">${isTr ? (NOTES_TR[r.key] || r.note) : r.note}</div>
           <div class="ref-actions">
             ${r.url ? `<a href="${r.url}" target="_blank">${tLib("lib.source", "DOI / Source ↗")}</a>` : `<span style="font-size:11.5px; color:var(--muted); font-family:monospace;">\\cite{${r.key}}</span>`}
             <button class="copy-btn" onclick="copyBib('${r.key}', this)">${tLib("lib.copy", "Copy BibTeX")}</button>

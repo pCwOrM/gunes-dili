@@ -43,11 +43,11 @@
       en: 'Sun-Language Theory & 53-TET Academic Literature Library | Sun Language v2.0'
     },
     ide: {
-      tr: '💻 Güneş-Lang Studio — Fonosemantik Programlama Dili, Canlı Derleyici & Rezonans IDE',
+      tr: '💻 Güneş-Dil Stüdyosu — Fonosemantik Programlama Dili, Canlı Derleyici & Rezonans IDE',
       en: '💻 Sun-Lang Studio | Deterministic Phonosemantic Compiler & 53-TET Resonance IDE'
     },
     wiki: {
-      tr: '🏛️ Güneş-Lang Wiki — Morfo-Semantik Kök Sözlüğü, 53 Kanonik Ek & Formal Gramer Atlası',
+      tr: '🏛️ Güneş-Dil Bilgi Bankası (Wiki) — 53 Kanonik Ek & Formal Gramer Atlası',
       en: '🏛️ Sun-Lang Wiki | Morpho-Semantic Root Lexicon, 53 Canonical Suffixes & Formal Grammar Atlas'
     },
     lab: {
@@ -123,7 +123,9 @@
 
     // --- Hero & Stats Bar (index.html) ---
     '📐 LEAN 4.21 (73 TEOREM · 0 SORRY)': '📐 LEAN 4.21 (73 THEOREMS · 0 SORRY)',
-    '💻 SUN-LANG / GÜNEŞ-LANG STUDIO ↗': '💻 SUN-LANG ONLINE STUDIO ↗',
+    '💻 GÜNEŞ-DİL STÜDYOSU (SUN-LANG STUDIO) ↗': '💻 SUN-LANG ONLINE STUDIO ↗',
+    '💻 Güneş-Dil Stüdyosu ↗': '💻 Sun-Lang Studio ↗',
+    '💻 Çevrimiçi Derleyiciyi Aç (Güneş-Dil Stüdyosu ↗)': '💻 Open Online Compiler (Sun-Lang Studio ↗)',
     '📖 AKADEMİK KÜTÜPHANE (24 ATIF) ↗': '📖 ACADEMIC LIBRARY (24 REFS) ↗',
     '☀️ GAZİ MUSTAFA KEMAL ATATÜRK (1935)': '☀️ MUSTAFA KEMAL ATATÜRK (1935 MOTIF)',
     '⚡ %99.28 UD TÜRKÇE · %100 GİDİŞ-DÖNÜŞ': '⚡ 99.28% UD TURKISH · 100% ROUND-TRIP',
@@ -425,59 +427,178 @@
       '© 2026 Sun Language (Güneş Dili) Open Science Initiative · WERR Collaborative Research Group.',
 
     // --- Sub-portal: IDE (docs/ide/index.html) ---
+    'GÜNEŞ-DİL STÜDYOSU': 'SUN-LANG STUDIO',
+    'GÜNEŞ-LANG STUDIO': 'SUN-LANG STUDIO',
+    'v2.0 AKADEMİK ÇEVRİMİÇİ DERLEYİCİ & LAB': 'v2.0 ACADEMIC ONLINE COMPILER & LAB',
     'v2.0 AKADEMİK ÇEVRİMİÇİ LAB': 'v2.0 ACADEMIC ONLINE LAB',
     '← Ana Portala Dön': '← Back to Main Portal',
     '📖 Kütüphane (24) ↗': '📖 Library (24) ↗',
     '📚 Wiki ↗': '📚 Wiki ↗',
     '📜 Zenodo v2.0 ↗': '📜 Zenodo v2.0 ↗',
     'Örnek:': 'Example:',
-    '▶ Çalıştır (Ctrl+Enter)': '▶ Run (Ctrl+Enter)',
-    '🧹 Temizle': '🧹 Clear',
-    '🎵 Akustik Sentez: KAPALI': '🎵 Audio Synth: OFF',
-    '🎵 Akustik Sentez: AÇIK': '🎵 Audio Synth: ON',
+    '☀️ 01 - Merhaba Dünya & Değişkenler': '☀️ 01 - Hello World & Variables',
+    '🌀 02 - Özyinelemeli Fibonacci Serisi': '🌀 02 - Recursive Fibonacci Sequence',
+    '🔢 03 - Asal Sayılar Eleği': '🔢 03 - Prime Number Sieve',
+    '⚡ 04 - WERR 53-Hölder Rezonansı': '⚡ 04 - WERR 53-Holder Resonance',
+    '📊 05 - Dinamik Dizi ve Metinler': '📊 05 - Dynamic Arrays & Strings',
+    '▶ Çalıştır (Ctrl+Enter)': '<span>▶</span> Run <span style="font-size:11px; opacity:0.8;">(Ctrl+Enter)</span>',
+    '🧹 Temizle': '<span>🧹</span> Clear',
+    '🎵 Akustik Sentez: KAPALI': '🎵 Audio Synth: <b>OFF</b>',
+    '🎵 Akustik Sentez: AÇIK': '🎵 Audio Synth: <b>ON</b>',
     '💾 İndir': '💾 Download',
+    '💻 Konsol Çıktısı (Stdout)': '<span>💻</span> Console Output (Stdout)',
+    '● HAZIR': '● READY',
+    '🎵 WERR 53-Hölder Akustik Telemetrisi': '<span>🎵</span> WERR 53-Holder Acoustic Telemetry',
+    'Toplam Adım': 'Total Steps',
+    'Yürütme Süresi': 'Execution Time',
+    'Aktif Koma Düğümü': 'Active Comma Nodes',
+    'Baskın Frekans': 'Dominant Frequency',
+    '🛡️ İstemci Tarafı Güvenlik Sandboxing: Kodunuz harici hiçbir sunucuya iletilmeden, tamamen tarayıcınızın yalıtılmış ortamında O(L) kesin deterministik FST motoruyla çalıştırılır. Sonsuz döngü ve bellek taşması koruması (150.000 adım bütçesi) devrededir. Sabit Depolama: O(1) / 24 Bayt (53 ek için 1.272 B).':
+      '<b>🛡️ Client-Side Sandbox Security:</b> Your code executes entirely inside your browser sandbox via an <i>O(L)</i> deterministic FST engine without contacting any external server. Infinite-loop protection (150,000-step budget) is active. Constant Storage: <b>O(1) / 24 Bytes</b> (1,272 B total for all 53 suffixes).',
+    'Gazi Mustafa Kemal Atatürk (1935) & Sir Isaac Newton (1664) Tarihsel Mirası • Lean 4.21 (73 Teorem, 0 sorry)':
+      'Historical Motif: Mustafa Kemal Atatürk (1935) &amp; Isaac Newton (1664) • Lean 4.21 (73 Theorems, 0 sorry)',
     'ÇIKTI KONSOLU': 'OUTPUT CONSOLE',
     'WERR 53-HÖLDER REZONANS TELEMETRİSİ': 'WERR 53-HOLDER RESONANCE TELEMETRY',
     'KAYNAK KOD EDİTÖRÜ (.gns)': 'SOURCE CODE EDITOR (.gns)',
 
     // --- Sub-portal: Wiki (docs/wiki/index.html) ---
+    'GÜNEŞ-DİL BİLGİ BANKASI (WIKI)': 'SUN-LANG KNOWLEDGE BASE (WIKI)',
     'GÜNEŞ-LANG BİLGİ BANKASI (WIKI)': 'SUN-LANG KNOWLEDGE BASE (WIKI)',
     '← Ana Portal': '← Main Portal',
-    '💻 Studio IDE ↗': '💻 Studio IDE ↗',
+    '💻 Studio IDE ↗': '💻 Sun-Lang Studio ↗',
     '📑 Konu Başlıkları': '📑 Contents',
     '1. Kurucu Felsefe & Miras': '1. Founding Design & Historical Motif',
+    '2. Temel Sözdizim & Gramer Morfoloji': '2. Core Syntax & Grammar <span class="badge">Morphology</span>',
     '2. Temel Sözdizim & Gramer': '2. Core Syntax & Grammar',
+    '3. 53 Kanonik Ek Sözlüğü Z_53': '3. 53 Canonical Suffixes <span class="badge">F_53</span>',
     '3. 53 Kanonik Ek Sözlüğü': '3. 53 Canonical Suffix Lexicon',
     '4. Derleyici & Motor Mimarisi': '4. Compiler & Engine Architecture',
     '5. Avantajlar & Güçlü Yönler': '5. Strengths & Properties',
     '6. Geleceğe ve Bilime Katkıları': '6. Scientific Applications',
     '7. Doğrulanmış Canlı Algoritmalar': '7. Verified Live Algorithms',
-    '▶ Çevrimiçi Derleyicide Dene': '▶ Try in Online Studio',
+    '▶ Çevrimiçi Derleyicide Dene': '▶ Try in Sun-Lang Studio',
     'Güneş-Lang: Bilgi Bankası ve Başvuru Kılavuzu': 'Sun-Lang: Knowledge Base & Reference Guide',
+    'Dünyanın ilk makine-ispatlı fonosemantik, nöro-akustik ve deterministik aglutinatif programlama dili ekosistemi.':
+      'Machine-checked deterministic agglutinative programming language, 53-TET harmonic field, and formal grammar reference.',
     '☀️ ATATÜRK 1935 GÜNEŞ DİL TEORİSİ': '☀️ 1935 SUN-LANGUAGE THEORY MOTIF',
     '🛡️ O(1) / 24-BAYT SABİT-DEPOLAMALI': '🛡️ CONSTANT-STORAGE O(1) / 24-BYTE',
     '📐 LEAN 4.21 (73 TEOREM · 0 SORRY)': '📐 LEAN 4.21 (73 THEOREMS · 0 SORRY)',
     'Lean 4.21 Sınır Biricikliği (73 Teorem · 0 sorry)': 'Lean 4.21 Boundary Uniqueness (73 Theorems · 0 sorry)',
     'Sabit-Depolamalı O(1) / 24-Bayt Modeli': 'Constant-Storage O(1) / 24-Byte Model',
-    '⚙️ 4. Derleyici ve Çalışma Zamanı Motorunun Teknik Özellikleri': '⚙️ 4. Compiler & Runtime Engine Architecture',
-    '🛡️ 5. Dilin Avantajları ve Yapabilecekleri': '🛡️ 5. Core Advantages & Formal Guarantees',
-    '🌐 6. Bilgisayar Bilimine ve Geleceğe Ne Kazandırır?': '🌐 6. Scientific & Computational Applications',
-    '💻 7. Doğrulanmış Canlı Algoritma Örnekleri': '💻 7. Verified Live Algorithms',
     '🏛️ 1. Kurucu Felsefe ve Tarihsel Miras': '🏛️ 1. Founding Architecture & Historical Motif',
+    "Güneş-Lang; 1935 yılında Gazi Mustafa Kemal Atatürk önderliğinde Türk Dil Kurultayı'nda temelleri atılan Güneş Dil Teorisi'nin dilbilimsel sezgilerini, Sir Isaac Newton'un 1664 Cambridge el yazmalarındaki (Of an Universall Language) evrensel fonetik koordinatlarını ve 21. yüzyılın en gelişmiş matematiksel doğrulayıcısı olan Lean 4 biçimsel ispat motorunu birleştiren egemen bir programlama dilidir.":
+      '<b>Sun-Lang</b> is a deterministic formal programming language combining the radial root-suffix architectural motif of the historical 1935 <em>Sun-Language Theory</em>, the comparative phonetic structure of <b>Isaac Newton</b> (1664, <em>Of an Universall Language</em>), and machine-checked <b>Lean 4.21.0</b> proofs (73 theorems, 0 sorry, zero historical monogenesis claims).',
+    '⚡ 1 Ek = 1 Biçim = 1 İşlev İlkesi (Allomorfi Eliminasyonu): Geleneksel Türkçede ses uyumu kuralları gereği bir ek 4 veya 8 farklı yüzey biçimi alabilir (ör. -ler/-lar, -den/-dan/-ten/-tan). Güneş Dili bu çokbiçimliliği tek bir kanonik biçime indirger. Böylece dildeki morfolojik belirsizlik (ambiguity) matematiksel olarak 0.00 bit düzeyine çekilmiştir.':
+      '<b>⚡ 1 Suffix = 1 Surface Form = 1 Function (Allomorphy Elimination):</b><br>Natural Turkish suffixes can surface in 4 to 8 harmonic variants (e.g., <i>-ler/-lar</i>, <i>-den/-dan/-ten/-tan</i>). Sun Language collapses allomorphy into one canonical CV form per grammatical function, reducing parse ambiguity to <b>0.00 bits</b>.',
     '📜 2. Temel Sözdizim (Morfo-Semantik Kökler ve Deyimler)': '📜 2. Core Syntax (Morpho-Semantic Roots & Statements)',
-    '📖 3. Güneş Dili 53 Kanonik Ek Sözlüğü (Z₅₃ Harmonik Tablosu)': '📖 3. Sun Language 53 Canonical Suffixes (F₅₃ Harmonic Table)',
-    '⚙️ 4. Derleyici & Çalışma Zamanı Motoru Mimarisi': '⚙️ 4. Compiler & Runtime Engine Architecture',
-    '✨ 5. Temel Avantajlar ve Mühendislik Kazanımları': '5. Core Advantages & Formal Guarantees',
-    '🌌 6. Bilime, Yapay Zekaya ve Geleceğe Katkıları': '🌌 6. Scientific & Computational Applications',
-    '💻 7. Doğrulanmış Canlı Algoritmalar': '💻 7. Verified Live Algorithms',
+    "Güneş-Lang, eklemeli (aglutinatif) dillerin kök-ek mimarisini bilgisayar bilimindeki soyut sözdizim ağacı (AST) ile birebir eşler. Kod blokları Güneş'in ilk ışığını simgeleyen ag (başlangıç) kökü ile başlar.":
+      'Sun-Lang maps agglutinative root-suffix morphotactics directly onto its Abstract Syntax Tree (AST). Every program begins with the canonical <code>ag</code> root block.',
     'Çekirdek Anahtar Sözcükler': 'Core Keywords',
     'Anahtar Kök': 'Keyword Root',
     'Eşdeğeri': 'Equivalent',
     'Fonotaktik Köken': 'Phonotactic Origin',
     'Görevi ve Kullanımı': 'Role & Usage',
+    'Güneş / İlk Enerji': 'Sun / Entry Root',
+    'Programın giriş noktası ve ana çalışma bloğu.': 'Program entry point and main execution block.',
+    'Tanımlamak / Doğuş': 'Define / Declare',
+    'Bellekte yeni bir değişken alanı tahsis eder: tan x yi 42 ;': 'Declares a new lexical variable binding: <code>tan x yi 42 ;</code>',
+    '= (atama)': '<code>= (assign)</code>',
+    'Ek-fiil / İ- kökü': 'Copula / Binding root',
+    'Değişkene değer bağlar veya mevcut değeri günceller.': 'Binds or updates a variable value in the current scope.',
+    'Ver- + -la (Dışa aktarım)': 'Give + emit suffix',
+    'Konsola, ekrana veya akustik kanala veri basar.': 'Emits formatted output to the console and 53-TET telemetry channel.',
+    'Ver- kökü': 'Return / yield root',
+    'Fonksiyondan hesaplanan değeri çağırıcıya döndürür.': 'Returns a computed value from a function to its caller.',
+    'Tanım / İsimlendirme': 'Definition root',
+    'Yeni bir fonksiyon/yordam tanımlar: tanim topla(a, b) { ... }': 'Defines a function or procedure: <code>tanim topla(a, b) { ... }</code>',
+    'if (şart)': '<code>if (cond)</code>',
+    'Bak- + -ba şart eki': 'Inspect + conditional suffix',
+    'Koşullu dallanma: bakba (sayi buyuk 0) { ... }': 'Conditional branch: <code>bakba (sayi buyuk 0) { ... }</code>',
+    'else (olumsuz)': '<code>else</code>',
+    'Bak- + -de olumsuz eki': 'Inspect + negative suffix',
+    'Koşulun sağlanmadığı alternatif yürütme bloğu.': 'Fallback branch executed when the condition evaluates to false.',
+    'while (döngü)': '<code>while (loop)</code>',
+    'Dön- + -ke zarf-fiili': 'Turn + continuous suffix',
+    'Koşul doğru olduğu sürece tekrarlanan süreç döngüsü.': 'Fuel-bounded loop repeating while the condition holds.',
+    'Dur- kökü': 'Stop root',
+    'Aktif döngüyü derhal sonlandırır.': 'Terminates the innermost active loop immediately.',
+    'Geç- kökü': 'Skip / pass root',
+    'Döngünün mevcut adımını atlayıp bir sonrakine geçer.': 'Skips the remainder of the current iteration and continues to the next.',
+    'Aritmetik ve Mantık İşleçleri': 'Arithmetic & Logical Operators',
+    'Sözcük İşleç': 'Word Operator',
+    'Sembolik Karşılık': 'Symbolic Equivalent',
+    'Türü': 'Category',
+    'Örnek Kullanım': 'Example Usage',
+    'Toplama / Metin Ekleme': 'Addition / String Concatenation',
+    'Çıkarma / Negatiflik': 'Subtraction / Negation',
+    'Çarpma (Çarp- kökü)': 'Multiplication',
+    'Bölme': 'Division',
+    'Modülo (Kalan Hesaplama)': 'Modulo (Remainder)',
+    'Eşitlik Denetimi': 'Equality Check',
+    'Eşitsizlik Denetimi': 'Inequality Check',
+    'Büyüktür / Küçüktür': 'Greater Than / Less Than',
+    'Büyük Eşit / Küçük Eşit': 'Greater-or-Equal / Less-or-Equal',
+    'Mantıksal VE': 'Logical AND',
+    'Mantıksal VEYA': 'Logical OR',
+    'Mantıksal Değilleme': 'Logical NOT',
+    'Yerleşik (Built-in) Kütüphane Fonksiyonları': 'Built-in Standard Library Functions',
+    'Güneş-Lang çekirdeğinde harici kütüphane ihtiyacı duymadan çalışan yerleşik işlevler:': 'Zero-dependency built-in functions included in the Sun-Lang core runtime:',
+    'Fonksiyon': 'Function',
+    'Dönüş Türü': 'Return Type',
+    'Açıklama': 'Description',
+    'Sayı': 'Number',
+    'Dizi': 'Array',
+    'Metin': 'String',
+    'Sayı (0..52)': 'Number (0..52)',
+    'Dizinin eleman sayısını veya metnin karakter uzunluğunu döndürür.': 'Returns the element count of an array or character length of a string.',
+    'Dizinin sonuna yeni bir eleman ekler ve diziyi günceller.': 'Appends an element to the end of an array in place.',
+    'Metin veya boole değerini sayısal türe dönüştürür.': 'Converts a string or boolean value into a numeric type.',
+    'Sayı veya diziyi ekrana yazdırılabilir dizgeye dönüştürür.': 'Formats a number or array as a printable string.',
+    'Milisaniye cinsinden yüksek hassasiyetli zaman damgası döndürür.': 'Returns a high-resolution timestamp in milliseconds.',
+    'Verilen metnin WERR 53-Hölder Koması faz indeksini hesaplar.': 'Computes the WERR 53-Holder Comma phase index (0..52) for a string.',
+    '📖 3. Güneş Dili 53 Kanonik Ek Sözlüğü (Z₅₃ Harmonik Tablosu)': '📖 3. Sun Language 53 Canonical Suffixes (F₅₃ Harmonic Table)',
+    'Türk Musikisindeki 53 eşit parçalı koma sistemine (53-TET) ve fraktal faz koordinatlarına (Procedural Boundary Dynamics) dayanan 53 kanonik ek ailesi. Bu ekler, allomorfi olmaksızın dildeki tüm türetme ve çekim işlevlerini temsil eder.':
+      'The 53 canonical CV suffix families mapped bijectively onto the 53-TET finite field (F₅₃) and Complex Quadratic Boundary Dynamics coordinates without allomorphy.',
+    'Koma (#)': 'Comma (#)',
+    'Kanonik Ek': 'Canonical Suffix',
+    'Frekans (Hz)': 'Frequency (Hz)',
+    'Fraktal Faz Koordinatı (c = x + yi)': 'Boundary Coordinate (c = x + yi)',
+    'Dilbilgisel İşlev / Yuva': 'Grammatical Function / Slot',
+    '⚙️ 4. Derleyici ve Çalışma Zamanı Motorunun Teknik Özellikleri': '⚙️ 4. Compiler & Runtime Engine Architecture',
+    'Güneş-Lang mimarisi, çağdaş derleyici teorisi ve matematiksel ispat bilimi ilkeleriyle inşa edilmiştir:':
+      'The Sun-Lang runtime is engineered around deterministic finite-state compiler theory and machine-checked Lean 4 invariants:',
+    'O(L) Doğrusal Zamanlı FST': 'O(L) Linear-Time FST',
+    "Sözcük birimleme ve ayrıştırma, Sonlu Durum Dönüştürücüleri (FST) üzerinden geri izlemesiz çalışır. Metin uzunluğu L iken işlem süresi kesin olarak doğrusal O(L)'dir.":
+      'Lexing and morphological splitting execute via backtracking-free Finite-State Transducers (FST) in guaranteed linear time <i>O(L)</i>.',
+    '4 sıfır-bağımlılık modülde (Morphology, Holder53Field, SunLangSemantics, EcosystemBridge) toplam 73 teorem, 0 sorry ve sıfır özel aksiyom ile CI üzerinde makine onaylıdır.':
+      '<b>73 machine-checked theorems</b> across 4 zero-dependency modules (<code>Morphology</code>, <code>Holder53Field</code>, <code>SunLangSemantics</code>, <code>EcosystemBridge</code>) verified with <code>0 sorry</code> and 0 custom axioms in GitHub Actions CI.',
+    'Milyarlarca parametrelik ağırlık tabloları yerine ek başına 24 baytlık (53 ek için toplam 1.272 bayt) prosedürel sınır koordinatı ve deterministik sonlu durum otomatı kullanır.':
+      'Uses Constant-Storage 24-byte boundary coordinates per suffix (1,272 bytes total for all 53 suffixes) and a deterministic DFA instead of dense parameter tables.',
+    'WERR 53-TET Telemetrisi': 'WERR 53-TET Telemetry',
+    'Yürütülen her talimat mikrotonal frekansa ve faz açısına dönüştürülür. Çalışma zamanı sadece veri üretmez; aynı zamanda fiziksel bir rezonans dalgası yayar.':
+      'Each executed instruction maps to an exact 53-TET frequency and phase angle on F₅₃, providing deterministic acoustic telemetry alongside symbolic output.',
+    '🛡️ 5. Dilin Avantajları ve Yapabilecekleri': '🛡️ 5. Core Advantages & Formal Guarantees',
+    '1. Nöromorfik Donanım ve Beyin-Bilgisayar Arayüzleri (BCI)': '1. Neuromorphic & Exploratory Bio-Telemetry Coupling',
+    '2. Sıfır Halüsinasyonlu Deterministik Mantık': '2. Zero-Ambiguity Deterministic Semantics',
+    '3. Tam Turing-Complete Hesaplama Yeteneği': '3. Full Turing-Complete Expressivity',
+    'Geleneksel stokastik yapay zekalarda (LLM) yaşanan "halüsinasyon" ve olasılıksal saçmalama problemi, Güneş-Lang\'in 0.00 bit entropi yapısı sayesinde kökten engellenir. Dilin grameri sadece matematiksel olarak doğrulanabilir ifadelerin çalışmasına izin verir.':
+      'Every statement in Sun-Lang follows deterministic, fuel-bounded big-step operational semantics verified in Lean 4 (<code>evalExpr_deterministic</code>, <code>execStmt_deterministic</code>), eliminating syntactic ambiguity completely.',
+    'Dinamik diziler, özyinelemeli fonksiyonlar, leksikal kapsam (lexical scoping), döngü denetimleri ve yerleşik fonksiyonları ile klasik dillerde (C, Python, Rust) yazılabilen tüm algoritmaları doğrudan ve zarif bir sözdizimiyle çalıştırabilir.':
+      'Supports dynamic arrays, recursion, lexical scoping, control-flow loops, and built-in standard functions for full general-purpose computation.',
+    '🌐 6. Bilgisayar Bilimine ve Geleceğe Ne Kazandırır?': '🌐 6. Scientific & Computational Applications',
+    '💻 7. Doğrulanmış Canlı Algoritma Örnekleri': '💻 7. Verified Live Algorithms',
+    'Örnek 1: Özyinelemeli Fibonacci Serisi': 'Example 1: Recursive Fibonacci Sequence',
+    'Örnek 2: Asal Sayılar Eleği': 'Example 2: Prime Number Sieve',
+    '💻 Güneş-Dil Stüdyosu Çevrimiçi Derleyicisinde Çalıştır ↗': '💻 Run Live in Sun-Lang Studio ↗',
+    'Gazi Mustafa Kemal Atatürk (1935) & Sir Isaac Newton (1664) Bilimsel Mirası Üzerine İnşa Edilmiştir.':
+      'Built on the comparative historical motifs of Mustafa Kemal Atatürk (1935) &amp; Isaac Newton (1664) with Lean 4.21 machine verification.',
 
     // --- Sub-portal: Lab (docs/lab/index.html) ---
-    'Güneş Dili Laboratuvarı ag': 'Sun Language Laboratory <code>ag</code>',
+    'Eklemeli · Kanıtlanabilir · Fraktal Faz Tokenlı (Procedural Boundary Tokens)':
+      'Agglutinative · Verifiable · Constant-Storage 24-Byte Boundary Tokens',
+    "Güneş Dili, eklemeli dillerin veriyle doğrulanmış ilkelerinden kurulan küresel bir yapay dildir. 1935 Güneş-Dil Teorisi'nin ses-anlam tablosu burada tanım gereği doğrudur: ekin ünsüzü işlev ailesini, ünlüsü aileden hangi üyenin kullanıldığını söyler. Her kelime tek bir biçimde bölünür; bunun ispatı ve testleri Kanıt defteri sekmesinde.":
+      'Sun Language is a constructed, zero-ambiguity agglutinative formal language grounded in empirical morphology and machine-checked Lean 4 proofs. Each suffix consonant selects a grammatical family and its vowel selects the member; every valid word parses uniquely (see the Proof Ledger tab for exhaustive benchmarks and Lean 4 theorems).',
+    'Güneş Dili Laboratuvarı ag': 'Sun Language Laboratory <span class="ag">ag</span>',
     'Çevirici': 'Translator',
     'Güneş Dili ayrıştırıcı': 'Sun Language Parser',
     'Token haritası': 'Token Map',
@@ -498,7 +619,7 @@
     'Çöz': 'Parse',
     'Nasıl bölünür': 'How boundary splitting works',
     'Sözlük gerekmez: bölme yalnızca harf dizisinden yapılır. Sözlük yalnızca kökün Türkçe karşılığını göstermek için kullanılır.':
-      'No lexicon required: splitting depends solely on the character sequence (first CC boundary). The lexicon is used only to display glosses.',
+      'No lexicon required: splitting depends solely on the character sequence (exact-1 CC boundary). The lexicon is used only to display glosses.',
     'Güneş Dili token haritası': 'Sun Language Token Map',
     'Aileler': 'Families',
     'Bir noktanın üzerine gelin ya da dokunun.': 'Hover or tap any point to inspect.',
@@ -509,21 +630,96 @@
     'Ek sırası: kökten uzaklık': 'Suffix Order: Radial Distance from Root',
     'Fiil': 'Verb',
     'İsim': 'Noun',
+    'Kanıtlandı': 'Proved',
+    'Makine Onaylı (v2.0)': 'Machine-Checked (v2.0)',
+    'Reddedildi': 'Rejected',
+    'Sınanamaz': 'Untestable',
+    'Kısmen': 'Partial',
+    'Büyük ölçüde': 'Largely',
+    'Ölçüt düzeyinde kanıtlandı': 'Metric-Verified',
+    'Kısmen: 24 baytlık kod kitabı': 'Partial: 24-Byte Codebook',
+    'Ölçüldü': 'Measured',
+    'Lean 4.21.0 makine-onaylı çekirdek ispatları (v2.0).': 'Lean 4.21.0 machine-checked kernel proofs (v2.0).',
+    '4 sıfır-bağımlılık Lean 4 modülü + GitHub Actions CI #print axioms denetimi.': '4 zero-dependency Lean 4 modules + GitHub Actions CI #print axioms audit.',
+    '73 teorem (Morphology: 23, Holder53Field: 25, SunLangSemantics: 11, EcosystemBridge: 14), 0 sorry, 0 özel aksiyom · Zenodo v2.0 DOI: 10.5281/zenodo.25154049.':
+      '73 theorems (Morphology: 23, Holder53Field: 25, SunLangSemantics: 11, EcosystemBridge: 14), 0 sorry, 0 custom axioms · Zenodo v2.0 DOI: 10.5281/zenodo.25154049.',
+    "Güneş Dili'nde her kelime tek biçimde bölünür.": 'Every valid Sun Language word splits uniquely.',
+    'Güneş Dili Türkçenin çekim yükünü taşıyabilir.': 'Sun Language carries full Turkish inflectional morphology.',
+    'Güneş Dili ses envanteri evrenseldir.': 'Sun Language phoneme inventory is cross-linguistically universal.',
+    'Karmaşık Kuadratik Sınır (∂ℳ) koordinatları ek işlevini taşır.': 'Complex Quadratic Boundary (∂ℳ) coordinates encode suffix families.',
+    'Güneş Dili kelimeleri daha uzun mu?': 'Are Sun Language words longer than natural Turkish?',
+    'Türkçe 6,45 harf · Güneş Dili 7,03 harf (+%9). Bedeli budur.': 'Natural Turkish 6.45 chars · Sun Language 7.03 chars (+9.0% length trade-off).',
 
     // --- Sub-portal: Academic Analysis Report (gunes_lang_akademik_analiz.html) ---
     '☀️ Ana Portal': '☀️ Main Portal',
-    '💻 Güneş-Lang Studio IDE': '💻 Sun-Lang Studio IDE',
+    '💻 Güneş-Dil Stüdyosu': '💻 Sun-Lang Studio',
+    '💻 Güneş-Lang Studio IDE': '💻 Sun-Lang Studio',
     '🏛️ Wiki & Sözlük': '🏛️ Wiki & Lexicon',
     '🔬 Canlı Laboratuvar': '🔬 Live Lab',
     '🖨️ PDF Olarak Kaydet / Yazdır': '🖨️ Save / Print PDF',
     'Güneş-Lang: Akademik Programlama Dili Analiz Raporu': 'Sun-Lang: Academic Programming Language Analysis Report',
+    'Deterministik Morfo-Semantik Yürütme, 53-Hölder Koması Akustik Rezonansı ve Nöromorfik BCI Eşlemesi':
+      'Deterministic Morpho-Semantic Execution, 53-Holder Comma Acoustic Resonance & Formal Verification',
+    'Özet ve Yönetici Bildirimi': 'Abstract & Executive Summary',
+    "Çağdaş yapay zeka ve hesaplama paradigmaları, stochastic subword tokenization (BPE, WordPiece) kaynaklı morfolojik parçalanma, halüsinasyon entropisi ve yüksek GPU VRAM bellek duvarı ile kısıtlanmıştır. Güneş-Lang; Gazi Mustafa Kemal Atatürk'ün 1935 Güneş Dil Teorisi sezgilerini ve Sir Isaac Newton'un 1664 Cambridge Trinity College dil notlarını, Lean 4 interaktif teorem kanıtlayıcısında aksiyomsuz (0 sorry) olarak doğrulanmış bağımlı tip teorisi ve sonlu durum otomatlarıyla birleştiren dünyanın ilk morfo-semantik ve nöro-rezonanslı programlama dilidir. Bu rapor, dilin mimari telemetrisini, benzer dillerle (Lojban, Forth, BQN, Lean 4, PyNN/Lava) teknik kıyaslamasını ve bilgisayar bilimine kazandırdığı kuramsal üstünlükleri ortaya koymaktadır.":
+      'Contemporary language models face subword fragmentation on agglutinative languages, syntactic ambiguity, and dense memory bottlenecks. <strong>Sun-Lang</strong> unites a zero-ambiguity Chomsky Type-3 deterministic morphological core, <strong>73 machine-checked Lean 4.21.0 theorems (0 sorry, 0 custom axioms)</strong>, and 53-TET Holderian comma harmonic indexing (drawing strictly on the 1935 <em>Sun-Language Theory</em> radial motif and Isaac Newton\'s 1664 notebook without historical monogenesis claims). This report presents end-to-end architecture telemetry and a comparative matrix against Lojban, Forth, BQN, Lean 4, and PyNN/Lava.',
     '1. Uçtan Uca Sistem Mimarisi': '1. End-to-End System Architecture',
+    'Güneş-Lang; kaynak kodun taranmasından sözdizim ağacının oluşturulmasına, değişken bağlamından 53-Hölder rezonans döngüsüne kadar tam deterministik bir boru hattı (pipeline) üzerinde çalışır:':
+      'Sun-Lang executes on a fully deterministic pipeline from O(L) lexical scanning and AST construction through lexical scoping and 53-TET harmonic telemetry:',
     '2. Avantajlar ve Kısıtlar Analizi': '2. Advantages & Limitations Analysis',
+    '✅ Güçlü Yönler ve Yenilikler (Advantages)': '✅ Strengths & Formal Guarantees (Advantages)',
+    '⚠️ Kısıtlar ve Gelişim Alanları (Limitations)': '⚠️ Scope & Limitations',
+    'Deterministik Morfotaktik (O(L)): Kök-ek sınırı tek geçişte belirlenir. Geri izleme (backtracking) ve belirsizlik sıfırdır.':
+      '<strong>Deterministic Morphotactics (O(L)):</strong> The root-suffix boundary is located in a single pass with zero backtracking and zero ambiguity.',
+    'Sıfır Halüsinasyon Entropisi (H = 0.00 bit): Bir biçim tam olarak bir işleve karşılık gelir; anlamsal sapma yaşanmaz.':
+      '<strong>Zero Parse Ambiguity (H = 0.00 bits):</strong> One canonical surface form maps bijectively to one function with zero allomorphic drift.',
+    'Sabit-Depolamalı (O(1) / 24-Bayt) Ayak İzi: Bellek duvarını aşar; ağırlık matrisleri yerine sonlu durum otomatı (DFA) ve 24 baytlık sınır koordinatları kullanır.':
+      '<strong>Constant-Storage (O(1) / 24-Byte) Footprint:</strong> Replaces dense embedding tables with a deterministic DFA and 24-byte boundary coordinates (1,272 B total).',
+    '53-Hölder Koması Akustik Rezonansı: Her talimat döngüsel halka Z53 üzerinde mikrotonal frekansa ve açıya (θ ∈ [0, 2π)) sahiptir.':
+      '<strong>53-Holder Comma Acoustic Field (F₅₃):</strong> Every suffix maps onto the prime 53-TET finite field with sub-cent fifth accuracy (0.07c).',
+    'Doğrudan Konnektom / BCI Eşlemesi: Kodlar doğrudan 158.262 nöronluk Drosophila E-PG pusula halkasına enjekte edilebilir (< 0.1 ms).':
+      '<strong>Exploratory Connectome Interface:</strong> Designed for experimental multimodal encoding experiments with the WerrSoma 158K-neuron connectome simulator.',
+    'Yeni Paradigma Öğrenme Eğrisi: C/Python alışkanlığı olan mühendisler için morfotaktik anahtar sözcükler (tan, yi, werla, donke) başlangıçta adaptasyon gerektirir.':
+      '<strong>Learning Curve:</strong> Engineers accustomed to C or Python require brief onboarding for agglutinative keywords (<code>tan</code>, <code>yi</code>, <code>werla</code>, <code>donke</code>).',
+    'Yorumlayıcı Hızı (Lab v2.0 Sürümü): Tokenizer katmanı >1.2M tok/s çalışsa da, AST yorumlayıcısı şu anda Python üzerindedir. Bir sonraki aşamada LLVM/C transpiler hedeflenmektedir.':
+      '<strong>Interpreter Runtime (Lab v2.0):</strong> While the tokenizer exceeds 1.2M tok/s, the reference AST interpreter runs in Python/JS; a native C/LLVM backend is planned.',
+    'Ekosistem Olgunluğu: Standart kütüphane şu an temel matematik, dizi, özyineleme ve rezonans fonksiyonlarını içerir; genişletilmiş web/GUI kütüphaneleri yapım aşamasındadır.':
+      '<strong>Standard Library Scope:</strong> Currently provides core math, arrays, recursion, and 53-TET telemetry; expanded system libraries remain under development.',
     '3. Benzer Dillerle Telemetrik Karşılaştırma': '3. Comparative Telemetry Matrix',
-    '4. Doğrulanmış Çalışma Zamanı Örneği: Fibonacci & Rezonans': '4. Verified Runtime Example: Fibonacci & 53-TET Resonance',
-    '5. Gelecek ve Bilimsel Katkı Perspektifi': '5. Scientific Contribution & Future Scope',
+    "Güneş-Lang'in bilgisayar bilimi tarihindeki en biçimsel, yapay ve nöromorfik dil paradigmalarıyla karşılaştırmalı telemetri matrisi aşağıdadır:":
+      'Comparative architectural matrix positioning Sun-Lang alongside Lojban, Forth, BQN/APL, Lean 4, and PyNN/Lava:',
     'Kriter / Metrik': 'Criterion / Metric',
-    'Güneş-Lang (WERR)': 'Sun-Lang (WERR)'
+    'Güneş-Lang (WERR)': 'Sun-Lang (WERR)',
+    'Temel Paradigma': 'Core Paradigm',
+    'Morfo-Semantik Rezonans': 'Morpho-Semantic DFA + F₅₃',
+    'Yüklem Mantığı': 'Predicate Logic',
+    'Yığın (Stack)': 'Stack-Based',
+    'Dizi Monoidi': 'Array Monoid',
+    'Bağımlı Tip Teorisi': 'Dependent Type Theory',
+    'Spiking Nöral (SNN)': 'Spiking Neural (SNN)',
+    'Ayrıştırma (Parsing)': 'Parsing Complexity',
+    'O(L) Deterministik FST': 'O(L) Deterministic FST',
+    'O(L) Boşluk Ayrımı': 'O(L) Whitespace Split',
+    'O(L) Glif Tabanlı': 'O(L) Glyph-Based',
+    'O(L) Makro İnişli': 'O(L) Macro-Extensible',
+    'Halüsinasyon Entropisi': 'Parse Ambiguity Entropy',
+    'Spike Gürültüsü': 'Spike Stochasticity',
+    'Depolama Ayak İzi': 'Storage Footprint',
+    'O(1) / 24 Bayt (1.272 B)': 'O(1) / 24 Bytes (1,272 B)',
+    'Akustik Rezonans (Z_53)': 'Acoustic Field (F₅₃)',
+    '53-TET Hölder Koması': '53-TET Holderian Comma',
+    'Yok': 'None',
+    'Yok (Derleme)': 'None (Compile-time)',
+    'Konnektom BCI Gecikmesi': 'Multimodal / BCI Latency',
+    'Makine İspatı (Formal)': 'Formal Machine Proof',
+    'Lean 4.21 (73 thm, 0 sorry)': 'Lean 4.21 (73 thm, 0 sorry)',
+    'İspatlanmadı': 'Unverified',
+    'Kısmi İspatlar': 'Partial Proofs',
+    'Lean 4 Çekirdek': 'Lean 4 Kernel',
+    '4. Doğrulanmış Çalışma Zamanı Örneği: Fibonacci & Rezonans': '4. Verified Runtime Example: Fibonacci & 53-TET Resonance',
+    'Güneş-Lang motorunda çalışan ve 1.189 talimat döngüsünde bellek sızıntısı olmadan başarıyla doğrulanan özyinelemeli program örneği:':
+      'Verified recursive benchmark executing in 1,189 deterministic instruction steps with zero heap leaks:',
+    '5. Bu Dil Bilgisayar Bilimine ve Geleceğe Ne Kazandırır?': '5. Scientific Contribution & Future Scope'
   };
 
   // Exact normalized English -> Turkish translation dictionary (for EN-first sub-portals)
@@ -543,13 +739,24 @@
     // --- Renkasha Visualizer (docs/renkasha_visualizer/index.html) ---
     '☀️ GÜNEŞ DİLİ × 53-TET RIEMANN ZETA SONIFICATION': '☀️ GÜNEŞ DİLİ × 53-TET RİEMANN ZETA SONİFİKASYONU',
     '▶ Play & Visualize': '▶ Oynat & Görselleştir',
+    '8 PRIME HARMONIC RESONATORS (Z₅₃)': '8 ASAL HARMONİK REZONATÖR (F₅₃)',
+    'RIEMANN ZERO & 53-HÖLDER TELEMETRY': 'RİEMANN SIFIRLARI & 53-HÖLDER TELEMETRİSİ',
+    'Scale: f = 110 · 2^(k/53) Hz': '<strong>Ölçek:</strong> f = 110 · 2^(k/53) Hz',
+    'Zeros: γ₁=14.1347, γ₂=21.0220, γ₃=25.0109': '<strong>Sıfırlar:</strong> &gamma;₁=14.1347, &gamma;₂=21.0220, &gamma;₃=25.0109',
+    'Revision: Two-zero beat Hilbert envelope (min 0.00 → max 1.00)': '<strong>Revizyon:</strong> İki-sıfırlı vuruş Hilbert zarfı (min 0.00 → maks 1.00)',
     'Open Science Advances Humanity Together': 'Açık Bilim İnsanlığı Birlikte İleri Taşır',
 
     // --- Solar-ENSO Mirror Observatory (docs/solar_enso_mirror/index.html) ---
     '☀️ GÜNEŞ DİLİ × WERR · CORONAL HOLE ↔ EL NIÑO (ENSO) MIRROR OBSERVATORY': '☀️ GÜNEŞ DİLİ × WERR · KORONAL DELİK ↔ EL NİÑO (ENSO) AYNA GÖZLEMEVİ',
     '1. LIVE SATELLITE SNAPSHOT (DEC 2–3, 2026)': '1. CANLI UYDU ANLIK GÖRÜNTÜSÜ (2–3 ARALIK 2026)',
+    'Super El Niño crimson tongue (+4.5 °C) faces trans-equatorial southern coronal hole CH 15 (-4 polarity).':
+      'Süper El Niño sıcak dili (+4.5 °C), ekvator-aşırı güney koronal deliği CH 15 (-4 kutupluluk) ile karşı karşıya.',
     '2. SPHERICAL HARMONIC Y_ℓᵐ MIRROR TEST (ℓ=1..8)': '2. KÜRESEL HARMONİK Y_ℓᵐ AYNA TESTİ (ℓ=1..8)',
+    'Shared low-ℓ equatorial geometry aligns on N–S reflection; full antipodal parity (+0.087) rejects a literal 1:1 mirror.':
+      'Ortak düşük-ℓ ekvatoral geometri K–G yansımasında hizalanır; tam antipodal parite (+0.087) birebir 1:1 ayna savını eler.',
     '3. 76-YEAR HALE TERMINATORS (1950–2026 · N=921m)': '3. 76 YILLIK HALE SONLANDIRICILARI (1950–2026 · N=921 ay)',
+    'Not locked month-to-month, yet 6 of 6 Hale solar terminators coincide with rapid El Niño → La Niña drops (up to −3.88 °C).':
+      'Aydan aya kilitli değil; ancak 6/6 Hale güneş sonlandırıcısının tamamı hızlı El Niño → La Niña düşüşleriyle (−3.88 °C\'ye dek) örtüşür.',
     '▶ Play 32s 53-TET Stereo': '▶ 32 sn 53-TET Stereo Oynat',
     '🪞 Toggle N–S Mirror Flip': '🪞 K–G Ayna Çevirmesini Aç/Kapat',
     'Y_ℓᵐ Deform:': 'Y_ℓᵐ Deformasyon:'
@@ -588,6 +795,10 @@
     'lib.copy': { tr: 'BibTeX Kopyala', en: 'Copy BibTeX' },
     'lib.copied': { tr: 'Kopyalandı!', en: 'Copied!' },
     'lib.source': { tr: 'DOI / Kaynak ↗', en: 'DOI / Source ↗' },
+    'wiki.search': {
+      tr: "🔍 Ek, işlev veya koma numarasına göre ara (ör. 'la', 'zaman', 'çatı')...",
+      en: "🔍 Search by suffix, grammatical function, or comma # (e.g., 'la', 'tense', 'case')..."
+    },
     'lib.empty': { tr: 'Eşleşen kaynak bulunamadı:', en: 'No matching references found for' }
   };
 
@@ -699,11 +910,11 @@
     }
   }
 
-  const SELECTOR = 'h1, h2, h3, h4, p, a, button, span, label, th, td, figcaption, div';
+  const SELECTOR = 'h1, h2, h3, h4, p, a, button, span, label, th, td, figcaption, div, li, option';
   const BLOCK_CHILD_SEL = 'h1, h2, h3, h4, p, div, table, figure, section, ul, ol';
 
   function shouldSkip(el) {
-    if (!el || el.closest('.sl-lang-switch, pre, svg, script, style, .sample-chips')) return true;
+    if (!el || el.closest('.sl-lang-switch, pre, svg, script, style, .sample-chips, #codeInput, #highlightArea')) return true;
     if (el.id === 'gdOutput' || el.id === 'v2BibtexBlock') return true;
     return false;
   }

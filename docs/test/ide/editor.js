@@ -335,13 +335,27 @@ ag {
       }
     });
 
+    const isEnIde = () => {
+      if (window.SunLangI18n) return window.SunLangI18n.getLang() === 'en';
+      try {
+        const q = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('sunlang_locale') || '').toLowerCase();
+        return q === 'en';
+      } catch (_) { return false; }
+    };
+
     // Örnek Yükleme
     function loadExample(key) {
       if (EXAMPLES[key]) {
         codeInput.value = EXAMPLES[key];
         updateEditor();
         clearConsole();
-        logToConsole(`ℹ️ "${key}" örneği yüklendi. Çalıştırmak için 'Çalıştır (Ctrl+Enter)' butonuna basın.`, 'system');
+        const en = isEnIde();
+        logToConsole(
+          en
+            ? `ℹ️ Loaded "${key}" example. Click 'Run (Ctrl+Enter)' above to execute.`
+            : `ℹ️ "${key}" örneği yüklendi. Çalıştırmak için 'Çalıştır (Ctrl+Enter)' butonuna basın.`,
+          'system'
+        );
       }
     }
 
@@ -370,12 +384,15 @@ ag {
       clearConsole();
       const code = codeInput.value.trim();
 
+      const en = isEnIde();
       if (!code) {
-        logToConsole('UYARI: Çalıştırılacak kod bulunamadı.', 'error');
+        logToConsole(en ? 'WARNING: No code found to execute.' : 'UYARI: Çalıştırılacak kod bulunamadı.', 'error');
         return;
       }
 
-      statusText.innerHTML = '<span class="status-running">● ÇALIŞTIRILIYOR...</span>';
+      statusText.innerHTML = en
+        ? '<span class="status-running">● RUNNING...</span>'
+        : '<span class="status-running">● ÇALIŞTIRILIYOR...</span>';
       runBtn.disabled = true;
 
       // UI bloklanmaması için microtask ile yürüt
@@ -391,7 +408,9 @@ ag {
           });
 
           // Başarılı Sonuç
-          statusText.innerHTML = '<span class="status-success">● BAŞARIYLA TAMAMLANDI</span>';
+          statusText.innerHTML = en
+            ? '<span class="status-success">● COMPLETED</span>'
+            : '<span class="status-success">● BAŞARIYLA TAMAMLANDI</span>';
           statsTicks.textContent = result.totalTicks.toLocaleString();
           statsDuration.textContent = result.durationMs < 0.1 ? '< 0.1 ms' : `${result.durationMs.toFixed(2)} ms`;
           statsKoma.textContent = `${result.telemetry.activeNodes} / 53`;
@@ -400,9 +419,16 @@ ag {
           drawKomaDial(result.telemetry.dominantPhase);
 
           logToConsole(`------------------------------------------------------------`, 'system');
-          logToConsole(`[BİLGİ] Yürütme Tamamlandı | Süre: ${statsDuration.textContent} | Adım: ${result.totalTicks} ticks | VRAM: 0 Bytes`, 'system');
+          logToConsole(
+            en
+              ? `[INFO] Execution Completed | Time: ${statsDuration.textContent} | Steps: ${result.totalTicks} ticks | Storage: O(1) / 24-Byte`
+              : `[BİLGİ] Yürütme Tamamlandı | Süre: ${statsDuration.textContent} | Adım: ${result.totalTicks} ticks | Depolama: O(1) / 24-Bayt`,
+            'system'
+          );
         } catch (err) {
-          statusText.innerHTML = '<span class="status-error">● HATA</span>';
+          statusText.innerHTML = en
+            ? '<span class="status-error">● ERROR</span>'
+            : '<span class="status-error">● HATA</span>';
           logToConsole(err.message || String(err), 'error');
         } finally {
           runBtn.disabled = false;
@@ -416,7 +442,9 @@ ag {
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
         clearConsole();
-        statusText.innerHTML = '<span class="status-idle">● HAZIR</span>';
+        statusText.innerHTML = isEnIde()
+          ? '<span class="status-idle">● READY</span>'
+          : '<span class="status-idle">● HAZIR</span>';
         statsTicks.textContent = '0';
         statsDuration.textContent = '0.0 ms';
         statsKoma.textContent = '0 / 53';
@@ -430,7 +458,7 @@ ag {
       copyBtn.addEventListener('click', () => {
         navigator.clipboard.writeText(codeInput.value).then(() => {
           const original = copyBtn.innerHTML;
-          copyBtn.innerHTML = '✓ Kopyalandı';
+          copyBtn.innerHTML = isEnIde() ? '✓ Copied' : '✓ Kopyalandı';
           setTimeout(() => { copyBtn.innerHTML = original; }, 1800);
         });
       });
@@ -451,21 +479,36 @@ ag {
       });
     }
 
+    function syncAudioLabel() {
+      if (!audioToggle) return;
+      const en = isEnIde();
+      if (audioEnabled) {
+        audioToggle.classList.add('active');
+        audioToggle.innerHTML = en ? '🎵 Audio Synth: <b>ON</b>' : '🎵 Akustik Sentez: <b>AÇIK</b>';
+      } else {
+        audioToggle.classList.remove('active');
+        audioToggle.innerHTML = en ? '🎵 Audio Synth: <b>OFF</b>' : '🎵 Akustik Sentez: <b>KAPALI</b>';
+      }
+    }
+
     // Ses Aç/Kapat
     if (audioToggle) {
       audioToggle.addEventListener('click', () => {
         initAudio();
         audioEnabled = !audioEnabled;
-        if (audioEnabled) {
-          audioToggle.classList.add('active');
-          audioToggle.innerHTML = '🎵 Akustik Sentez: <b>AÇIK</b>';
-          playTone(440, 0.15); // Test tonu
-        } else {
-          audioToggle.classList.remove('active');
-          audioToggle.innerHTML = '🎵 Akustik Sentez: <b>KAPALI</b>';
-        }
+        syncAudioLabel();
+        if (audioEnabled) playTone(440, 0.15); // Test tonu
       });
     }
+
+    window.addEventListener('sunlang:langchange', () => {
+      syncAudioLabel();
+      if (statusText && statusText.textContent.includes('HAZIR') && isEnIde()) {
+        statusText.innerHTML = '<span class="status-idle">● READY</span>';
+      } else if (statusText && statusText.textContent.includes('READY') && !isEnIde()) {
+        statusText.innerHTML = '<span class="status-idle">● HAZIR</span>';
+      }
+    });
 
     // URL Parametresi veya Varsayılan Örneği Yükle
     const hash = window.location.hash;
