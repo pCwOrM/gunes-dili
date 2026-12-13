@@ -11,7 +11,7 @@
   'use strict';
 
   const STORAGE_KEY = 'sunlang_locale';
-  const norm = (s) => (s || '').replace(/\s+/g, ' ').trim();
+  const norm = (s) => (s || '').replace(/\s+/g, ' ').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').trim();
 
   function detectPageDefault() {
     const htmlLang = (document.documentElement.dataset.defaultLang || document.documentElement.lang || 'tr').toLowerCase();
