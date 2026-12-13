@@ -45,7 +45,7 @@ python -m pytest tests -q
 **Observed Output:**
 ```text
 [('AG', None), ('IDENTIFIER', None), ('WER', None), ('NUMBER', 53)]
-10 passed in 0.10s
+27 passed in 1.2s
 ```
 
 ## 🧠 Codebase Knowledge Graph & Call-Flow
@@ -63,7 +63,7 @@ python -m pytest tests -q
 | 📚 **Güneş-Lang Bilgi Bankası (Wiki)** | Morfo-semantik kökler, 53 kanonik ek sözlüğü, Lean 4 ispatları ve motor teknik özellikleri | [**Web Wiki (GitHub Pages) ↗**](https://pcworm.github.io/gunes-dili/wiki/) • [**Paket Kılavuzu**](gunes_lang/KNOWLEDGE_BASE.md) |
 | 📊 **Güneş-Lang Akademik Analiz Raporu** | Lojban, Forth, BQN, Lean 4 ve PyNN karşılaştırmalı telemetri matrisi | [**HTML Raporu**](docs/gunes_lang_akademik_analiz.html) • [**PDF Raporu**](docs/pdf/Gunes_Lang_Akademik_Analiz_Raporu.pdf) |
 | 🌐 **Canlı Web Portalı & Simülatör** | Canlı GitHub Pages portalı, çevrimdışı yerel çevirmen, 53 koma çarkı ve görsel rezonans arayüzü | [**Web Portalı (GitHub Pages)**](https://pcworm.github.io/gunes-dili/) • [**Yerel Dosya (`docs/index.html`)**](docs/index.html) |
-| 📐 **Lean 4 Biçimsel İspat Modülü** | Aksiyom 1-3, DFA Tekilliği ve 53 Koma Rezonansının Lean 4 Kanıtları | [**İncele**](proofs/GunesDiliProof.lean) |
+| 📐 **Lean 4 Biçimsel İspat Modülü (v2.0)** | 4 sıfır-bağımlılık modül, 73 Lean 4.21.0 teoremi (`0 sorry`, `0` özel aksiyom, CI doğrulamalı) | [**`SunLanguage.lean`**](proofs/SunLanguage.lean) • [**Aksiyom Denetçisi**](scripts/audit_lean_axioms.py) |
 | 📜 **Akademik Gelişim Günlüğü** | Kümülatif akademik kararlar, metrikler ve revizyon arşivi | [**İncele**](docs/AKADEMIK_GELISIM_VE_DEGISIKLIK_GUNLUGU.md) |
 | 📖 **Sun-Language Theory Akademik Kaynak Kütüphanesi** | Uluslararası ve Türkçe literatür (Kvergić 1935, Heyd 1954, Levend, Korkmaz, Lewis 1999, Laut 2000, Aytürk 2004/2009, Sampanis 2025, Sinitsyn 2026) + BibTeX | [**Kütüphaneyi İncele**](docs/SUN_LANGUAGE_THEORY_LITERATURE_LIBRARY.md) • [**BibTeX**](zenodo_package/references.bib) |
 | ☀️ **Logo Felsefesi ve Geometrisi** | Amblemin sembolik dili, Ag kökü, 53 koma ve fraktal dalga analizi | [İncele](docs/LOGO_FELSEFESI_VE_TEKNIK_ACIKLAMASI.md) |
@@ -209,6 +209,7 @@ Külliyatın tüm temel metinleri, WERR matematiksel modelleri, formülleri, şe
 
 | Belge Adı | PDF Dosyası | Boyut | İçerik ve Kapsam |
 | :--- | :--- | :--- | :--- |
+| **Sun Language v2.0 Akademik Preprint (EN)** | [Sun_Language_v2_WERR_Preprint.pdf](docs/pdf/Sun_Language_v2_WERR_Preprint.pdf) | ~1.27 MB | 6 sayfalık güncel v2.0 makalesi: 73 Lean 4 teoremi, UD Türkçe BOUN+IMST değerlendirmesi, 4 adet 300-DPI grafik, 24 CrossRef doğrulamalı kaynak. |
 | **Güneş Dili Manifestosu** | [GUNES_DILI_MANIFESTOSU.pdf](docs/pdf/GUNES_DILI_MANIFESTOSU.pdf) | ~2.6 MB | Tüm külliyat manifestosu, telemetri deneyleri, 4 renkli terminal görseli ve T1-T5 kanıt defteri. |
 | **Logo Felsefesi ve Geometrisi** | [LOGO_FELSEFESI_VE_TEKNIK_ACIKLAMASI.pdf](docs/pdf/LOGO_FELSEFESI_VE_TEKNIK_ACIKLAMASI.pdf) | ~1.2 MB | 53 komalık rezonans çemberi, Ag güneş çekirdeği ve karmaşık kuadratik sınır spirali. |
 | **Teknik ve Akademik Rehber** | [TEKNIK_VE_AKADEMIK_REHBER.pdf](docs/pdf/TEKNIK_VE_AKADEMIK_REHBER.pdf) | ~340 KB | Chomsky Tip-3 düzenli gramer, 53 ek ailesinin tam tablosu ve DFA durum matrisi. |
@@ -333,20 +334,17 @@ Güneş Dili'ni modern deterministik durum otomatları (DFA), Lean 4 biçimsel i
 
 ---
 
-## 📦 Zenodo Araştırma Önbaskısı ve Replikasyon Paketi (`zenodo_package/`)
+## 📦 Zenodo v2.0 & arXiv v2.0 Araştırma Önbaskısı ve Replikasyon Paketi (`zenodo_package/`)
 
-WERR Külliyatı açık bilim standartlarına uygun olarak derlenen resmi araştırma önbaskısı ve replikasyon paketi CERN Zenodo üzerinde başarıyla yayımlanmıştır:
+WERR Külliyatı açık bilim standartlarına uygun olarak hazırlanan **Sun Language v2.0** araştırma önbaskısı ve tam replikasyon paketi (Concept DOI [`10.5281/zenodo.23273005`](https://doi.org/10.5281/zenodo.23273005) altında):
 
-* **Zenodo Canlı Yayın Kaydı:** [**zenodo.org/records/23273006**](https://zenodo.org/records/23273006)
-* **Kalıcı Sürüm DOI:** [**10.5281/zenodo.23273006**](https://doi.org/10.5281/zenodo.23273006)
-* **Kalıcı Çatı (Concept) DOI:** [**10.5281/zenodo.23273005**](https://doi.org/10.5281/zenodo.23273005)
-* **Makale Başlığı:** *«Güneş Dili: Deterministic Morpho-Semantic Tokenization, Machine-Checked Lean 4 Verification, and Bio-Synthetic Neural Resonance in the WERR Corpus»*
-* **Kamera-Hazır Araştırma Makalesi (PDF):** [`zenodo_package/Gunes_Dili_Deterministic_Morphology_Lean4_WERR_Preprint.pdf`](zenodo_package/Gunes_Dili_Deterministic_Morphology_Lean4_WERR_Preprint.pdf) *(334 KB, KaTeX renderli, Lean 4 kanıtları, Newton/Atatürk arşiv atıfları ve canlı simülatör linkini içeren baskı hazır metin)*
-* **Hazır Replikasyon Arşivi (ZIP):** [`zenodo_package/zenodo_bundle_gunes_dili_v1.0.zip`](zenodo_package/zenodo_bundle_gunes_dili_v1.0.zip) *(1.24 MB, SHA256 doğrulamalı, tüm kodlar ve modeller)*
-* **Zenodo Metadata JSON:** [`zenodo_package/.zenodo.json`](zenodo_package/.zenodo.json)
-* **LaTeX Makale Metni:** [`zenodo_package/Gunes_Dili_WERR_Preprint.tex`](zenodo_package/Gunes_Dili_WERR_Preprint.tex) & [`zenodo_package/references.bib`](zenodo_package/references.bib)
-* **Önbaskı Özeti (Markdown):** [`zenodo_package/gunes_dili_preprint_summary.md`](zenodo_package/gunes_dili_preprint_summary.md)
-* **Akademik Atıf Dosyası:** [`zenodo_package/CITATION.cff`](zenodo_package/CITATION.cff)
+* **Kalıcı Çatı (Concept) DOI:** [**10.5281/zenodo.23273005**](https://doi.org/10.5281/zenodo.23273005) *(En güncel sürüme otomatik yönlenir; arşivli v1.0 kaydı: [`10.5281/zenodo.23273006`](https://doi.org/10.5281/zenodo.23273006))*
+* **Makale Başlığı (v2.0):** *«Sun Language (v2.0): Deterministic Agglutinative Morphology, Machine-Checked Lean 4 Parse Uniqueness, and 53-TET Finite-Field Acoustic Structure»*
+* **Kamera-Hazır Araştırma Makalesi v2.0 (PDF, 6 Sayfa · 4× 300-DPI Grafik):** [`zenodo_package/Sun_Language_v2_WERR_Preprint.pdf`](zenodo_package/Sun_Language_v2_WERR_Preprint.pdf) *(1.27 MB, 73 Lean 4.21.0 teoremi, UD Türkçe BOUN+IMST telemetrisi, 3-katmanlı epistemik sınır tablosu, 24 CrossRef-denetimli atıf)*
+* **Zenodo v2.0 Replikasyon Paketi (ZIP):** [`zenodo_package/zenodo_bundle_sun_language_v2.0.zip`](zenodo_package/zenodo_bundle_sun_language_v2.0.zip) *(2.30 MB, Lean 4 ispatları, `kanit_defteri.json`, grafik üretici, `.tex`, `.bib` ve CI aksiyom denetçisi)*
+* **arXiv v2.0 Kaynak Arşivi (TAR.GZ):** [`zenodo_package/arxiv_sun_language_v2_source.tar.gz`](zenodo_package/arxiv_sun_language_v2_source.tar.gz) *(1.12 MB, `.tex`, `references.bib` ve 4 adet 300-DPI şekil)*
+* **LaTeX Kaynağı, BibTeX & Bütünlük Özeti:** [`zenodo_package/Sun_Language_v2_WERR_Preprint.tex`](zenodo_package/Sun_Language_v2_WERR_Preprint.tex) · [`zenodo_package/references.bib`](zenodo_package/references.bib) · [`zenodo_package/SHA256SUMS.txt`](zenodo_package/SHA256SUMS.txt) · [`zenodo_package/.zenodo.json`](zenodo_package/.zenodo.json)
+* **Yükleme ve Meta-Veri Kılavuzu:** [`zenodo_package/ZENODO_V2_UPLOAD_GUIDE.md`](zenodo_package/ZENODO_V2_UPLOAD_GUIDE.md) · [`CITATION.cff`](CITATION.cff)
 
 ---
 

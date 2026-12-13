@@ -65,7 +65,7 @@ All 4 modules compile with zero external dependencies under `leanprover/lean4:v4
 | Portal / Resource | Description | Link |
 | :--- | :--- | :--- |
 | **Main Interactive Web Portal** | Live Turkish -> Sun Language analyzer, 53-Holder Comma wheel, Web Audio synth, and verified Lean 4 showcase | [`pcworm.github.io/gunes-dili/`](https://pcworm.github.io/gunes-dili/) |
-| **Sun-Language Theory Literature Library** | Interactive scholarly archive (22 verified references: 1935–2026) with category filters and 1-click BibTeX copy | [`pcworm.github.io/gunes-dili/library/`](https://pcworm.github.io/gunes-dili/library/) · [Markdown](docs/SUN_LANGUAGE_THEORY_LITERATURE_LIBRARY.md) |
+| **Sun-Language Theory Literature Library** | Interactive scholarly archive (24 verified references: 1935–2026) with category filters and 1-click BibTeX copy | [`pcworm.github.io/gunes-dili/library/`](https://pcworm.github.io/gunes-dili/library/) · [Markdown](docs/SUN_LANGUAGE_THEORY_LITERATURE_LIBRARY.md) |
 | **Sun-Lang Online Studio (IDE)** | In-browser compiler, syntax highlighter, and telemetry runner for `.gns` programs | [`pcworm.github.io/gunes-dili/ide/`](https://pcworm.github.io/gunes-dili/ide/) |
 | **Constant-Storage (24-Byte) Morphology Lab** | Offline-capable browser DFA laboratory + UD Turkish benchmark audit | [`pcworm.github.io/gunes-dili/lab/`](https://pcworm.github.io/gunes-dili/lab/) |
 | **53-TET Riemann & Sovereignitia Visualizer** | Community 48 kHz True Hilbert Stereo 53-TET showcase (`@Renkasha` x `@pCwOrM`, 7 tracks + 4 MP4 videos) | [`pcworm.github.io/gunes-dili/renkasha_visualizer/`](https://pcworm.github.io/gunes-dili/renkasha_visualizer/) · [Archive](community/renkasha_prime_sonification/README.md) |
@@ -73,7 +73,16 @@ All 4 modules compile with zero external dependencies under `leanprover/lean4:v4
 
 ---
 
-## 5. Limitations, Scope & Reproducibility
+## 5. Preprint v2.0 & Reproducibility Artifacts (`zenodo_package/`)
+
+- **Camera-Ready Preprint (v2.0, 6 pages, 4 × 300-DPI figures, 24 CrossRef-audited citations):** [`zenodo_package/Sun_Language_v2_WERR_Preprint.pdf`](zenodo_package/Sun_Language_v2_WERR_Preprint.pdf) · [LaTeX Source](zenodo_package/Sun_Language_v2_WERR_Preprint.tex) · [BibTeX](zenodo_package/references.bib)
+- **Empirical Highlights (`proofs/kanit_defteri.json`):** `2,048` states × `53` suffixes (`0` DFA violations); `1,291,220` suffix strings -> `84,124` valid words (`0` parse errors); UD Turkish BOUN+IMST (`17,297` tokens) -> `99.28%` valid generation, `100.0%` round-trip parse recovery, `94.53%` root recovery; allomorphy `5.72 -> 1.00` forms/function and parse ambiguity `2.66 -> 1.00` at a `+9.0%` length trade-off (`6.45 -> 7.03` chars).
+- **WERR Lean 4 Ecosystem Bridge:** `73` zero-sorry theorems in `SunLanguage` integrated into the live WERR corpus (**`17` original suites · `105` files · `1,642` original theorems + `1,653` external axiom-free reference theorems = `3,295` searchable `0 sorry` theorems** across `6` formal bridges and `11` disciplines).
+- **Release Bundles & Checksums:** [`zenodo_bundle_sun_language_v2.0.zip`](zenodo_package/zenodo_bundle_sun_language_v2.0.zip) · [`arxiv_sun_language_v2_source.tar.gz`](zenodo_package/arxiv_sun_language_v2_source.tar.gz) · [`SHA256SUMS.txt`](zenodo_package/SHA256SUMS.txt) · [`ZENODO_V2_UPLOAD_GUIDE.md`](zenodo_package/ZENODO_V2_UPLOAD_GUIDE.md)
+
+---
+
+## 6. Limitations, Scope & Reproducibility
 
 - **Synthetic Formal Grammar vs. Natural Language:** Zero morphological ambiguity (`decode_encode_roundtrip`) holds strictly for the canonical **Sun Language** synthetic grammar (`CV` suffixes, consonant-final roots with zero internal `CC`). Natural Turkish input processed by `tokenizer/gunes_dil_v4.py` uses lexical disambiguation over TDK + Universal Dependencies corpora.
 - **No Historical Monogenesis Claims:** All references to the 1935 *Sun-Language Theory* are strictly historical and architectural motifs, grounded in peer-reviewed historiography (`Heyd 1954`, `Lewis 1999`, `Laut 2000`, `Aytürk 2004/2009`, `Sinitsyn 2026`).
@@ -81,7 +90,7 @@ All 4 modules compile with zero external dependencies under `leanprover/lean4:v4
 
 ---
 
-## 6. Authors & Affiliations (Tier-4 Web & Repository Standard)
+## 7. Authors & Affiliations (Tier-4 Web & Repository Standard)
 
 - **Volkan Dagli** (`@pCwOrM`, ORCID: `0009-0000-1587-8703`, `dblp: 117/8590`) | Anadolu University & ITouch Systems (Cukurova University Technopark)
 - **Bekirhan Dagli** (`@bdagli_web`) | ITouch Systems (Cukurova University Technopark)

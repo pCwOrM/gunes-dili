@@ -62,6 +62,9 @@ jobs:
               "docs/SUN_LANGUAGE_THEORY_LITERATURE_LIBRARY.md",
               "proofs/SunLanguage.lean",
               "zenodo_package/references.bib",
+              "zenodo_package/Sun_Language_v2_WERR_Preprint.tex",
+              "zenodo_package/Sun_Language_v2_WERR_Preprint.pdf",
+              "docs/pdf/Sun_Language_v2_WERR_Preprint.pdf",
           ]
           missing = [p for p in required if not (root / p).is_file()]
           if missing:
@@ -76,6 +79,7 @@ jobs:
               root / "docs/lab/index.html",
               root / "docs/library/index.html",
               root / "docs/SUN_LANGUAGE_THEORY_LITERATURE_LIBRARY.md",
+              root / "zenodo_package/Sun_Language_v2_WERR_Preprint.tex",
           ]
           errs = []
           for fp in check_files:
