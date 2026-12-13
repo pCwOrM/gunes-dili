@@ -110,7 +110,8 @@
     if (page !== 'home' || RM || store.get('sx-intro')) return;
     store.set('sx-intro', '1');
     const logoSrc = ($('.brand img') && $('.brand img').getAttribute('src')) || 'assets/logo.svg';
-    const o = el('div', '', `<div class="sky"></div><div class="horizon"></div><div class="mark"><img src="${logoSrc}" alt=""><b>GÜNEŞ DİLİ</b><small>1 EK · 1 BİÇİM · 1 İŞLEV</small></div>`);
+    const isEn = ((new URLSearchParams(location.search).get('lang') || localStorage.getItem('sunlang_locale') || '').toLowerCase() === 'en');
+    const o = el('div', '', `<div class="sky"></div><div class="horizon"></div><div class="mark"><img src="${logoSrc}" alt=""><b>${isEn ? 'SUN LANGUAGE' : 'GÜNEŞ DİLİ'}</b><small>${isEn ? '1 SUFFIX · 1 FORM · 1 FUNCTION' : '1 EK · 1 BİÇİM · 1 İŞLEV'}</small></div>`);
     o.id = 'sx-intro'; document.body.appendChild(o);
     document.documentElement.style.overflow = 'hidden';
     const close = () => { if (o.classList.contains('out')) return; o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 1300); };
@@ -124,7 +125,12 @@
     const wrap = $('.hero-logo-wrap'); if (!wrap) return;
     const cv = el('canvas'); cv.id = 'sx-sun'; wrap.prepend(cv);
     cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Güneş Dili: 53 Holder koması ışınları. Bir ışına dokunarak sesini çalın.');
-    const hint = el('div', 'sx-sun-hint', '☀ bir ışına dokun · 53 koma'); ($('.hero') || wrap).appendChild(hint);
+    const isEnNow = () => (window.SunLangI18n ? window.SunLangI18n.getLang() === 'en' : (new URLSearchParams(location.search).get('lang') || localStorage.getItem('sunlang_locale') || '').toLowerCase() === 'en');
+    const hint = el('div', 'sx-sun-hint', isEnNow() ? '☀ touch a ray · 53 commas' : '☀ bir ışına dokun · 53 koma'); ($('.hero') || wrap).appendChild(hint);
+    window.addEventListener('sunlang:langchange', (e) => {
+      const en = e && e.detail && e.detail.lang === 'en';
+      hint.textContent = en ? '☀ touch a ray · 53 commas' : '☀ bir ışına dokun · 53 koma';
+    });
     const ctx = cv.getContext('2d');
     const DPR = Math.min(devicePixelRatio || 1, 2);
     let S = 0;
@@ -261,11 +267,24 @@
     const lead = $('.hero p.lead'); if (!lead) return;
     const box = el('div', 'sx-ticker'); const txt = el('span'); const caret = el('i'); box.append(txt, caret);
     lead.insertAdjacentElement('afterend', box);
-    const lines = ['1 Ek = 1 Biçim = 1 İşlev', 'O(N) · Deterministik Sonlu Otomat (DFA)', '53 Holder Koması · 53 Ek Ailesi', 'Lean 4 · 0 sorry', 'Atatürk 1935 × Newton 1664', 'Biçimbilimsel belirsizlik: 0.000'];
-    if (RM) { txt.textContent = lines[0]; return; }
+    const LINES = {
+      tr: ['1 Ek = 1 Biçim = 1 İşlev', 'O(N) · Deterministik Sonlu Otomat (DFA)', '53 Holder Koması · 53 Ek Ailesi', 'Lean 4.21 · 73 Teorem · 0 sorry', 'UD Türkçe: %99.28 · %100 Gidiş-Dönüş', 'Biçimbilimsel belirsizlik: 0.000'],
+      en: ['1 Suffix = 1 Form = 1 Function', 'O(N) · Deterministic Finite Automaton (DFA)', '53-Holder Comma · 53 Canonical Suffixes', 'Lean 4.21 · 73 Theorems · 0 sorry', 'UD Turkish: 99.28% Valid · 100% Round-Trip', 'Formal morphological ambiguity: 0.000']
+    };
+    const getLines = () => {
+      const en = (window.SunLangI18n ? window.SunLangI18n.getLang() === 'en' : (new URLSearchParams(location.search).get('lang') || localStorage.getItem('sunlang_locale') || '').toLowerCase() === 'en');
+      return en ? LINES.en : LINES.tr;
+    };
+    if (RM) {
+      txt.textContent = getLines()[0];
+      window.addEventListener('sunlang:langchange', () => { txt.textContent = getLines()[0]; });
+      return;
+    }
     let li = 0, ci = 0, del = false, wait = 0;
+    window.addEventListener('sunlang:langchange', () => { ci = 0; del = false; wait = 2; txt.textContent = ''; });
     const step = () => {
-      const s = lines[li];
+      const lines = getLines();
+      const s = lines[li % lines.length];
       if (wait > 0) { wait--; return setTimeout(step, 60); }
       if (!del) { ci++; txt.textContent = s.slice(0, ci); if (ci >= s.length) { del = true; wait = 28; } }
       else { ci -= 2; if (ci <= 0) { ci = 0; del = false; li = (li + 1) % lines.length; wait = 4; } txt.textContent = s.slice(0, Math.max(0, ci)); }
@@ -363,10 +382,30 @@
      ===================================================================== */
   safe('rail', () => {
     if (page !== 'home') return;
-    const map = [['simulator', 'Simülatör'], ['gunes-lang-ide', 'Güneş-Lang'], ['lab-tam-motor', 'Laboratuvar'], ['koma-cemberi', '53 Koma'], ['ispatlar', 'Lean 4'], ['arsiv', 'Arşiv'], ['telemetri', 'Telemetri'], ['dokumanlar', 'Belgeler'], ['kurucu-deha', 'Kurucu'], ['ekip', 'Ekip']];
-    const rail = el('nav'); rail.id = 'sx-rail'; rail.setAttribute('aria-label', 'Bölümler');
-    const secs = map.map(([id, lb]) => ({ sec: document.getElementById(id), lb, id })).filter(x => x.sec);
-    secs.forEach(x => { const a = el('a', '', `<span>${x.lb}</span><i></i>`); a.href = '#' + x.id; x.a = a; rail.appendChild(a); });
+    const map = [
+      ['gunes-lang-ide', 'Güneş-Lang', 'Sun-Lang'],
+      ['simulator', 'Simülatör', 'Simulator'],
+      ['lab-tam-motor', 'Laboratuvar', 'Lab'],
+      ['koma-cemberi', '53 Koma', '53-TET'],
+      ['ispatlar', 'Lean 4', 'Lean 4'],
+      ['arsiv', 'Arşiv', 'Archive'],
+      ['telemetri', 'Telemetri', 'Telemetry'],
+      ['preprint-v2', 'v2.0 Şekiller', 'v2.0 Figures'],
+      ['dokumanlar', 'Belgeler', 'Docs'],
+      ['kulliyat', 'Külliyat', 'Corpus'],
+      ['ekip', 'Ekip', 'Team']
+    ];
+    const rail = el('nav'); rail.id = 'sx-rail'; rail.setAttribute('aria-label', 'Sections');
+    const isEnRail = () => (window.SunLangI18n ? window.SunLangI18n.getLang() === 'en' : (new URLSearchParams(location.search).get('lang') || localStorage.getItem('sunlang_locale') || '').toLowerCase() === 'en');
+    const secs = map.map(([id, lbTr, lbEn]) => ({ sec: document.getElementById(id), lbTr, lbEn, id })).filter(x => x.sec);
+    secs.forEach(x => {
+      const a = el('a', '', `<span>${isEnRail() ? x.lbEn : x.lbTr}</span><i></i>`);
+      a.href = '#' + x.id; x.a = a; rail.appendChild(a);
+    });
+    window.addEventListener('sunlang:langchange', (e) => {
+      const en = e && e.detail && e.detail.lang === 'en';
+      secs.forEach(x => { const sp = x.a.querySelector('span'); if (sp) sp.textContent = en ? x.lbEn : x.lbTr; });
+    });
     document.body.appendChild(rail);
     let q = false;
     const upd = () => { q = false; const mid = innerHeight * .4; let cur = null; secs.forEach(x => { const r = x.sec.getBoundingClientRect(); if (r.top < mid && r.bottom > mid) cur = x; }); secs.forEach(x => x.a.classList.toggle('on', x === cur)); };
@@ -424,11 +463,24 @@
      ===================================================================== */
   safe('wiki', () => {
     if (page !== 'wiki') return;
+    const isEnW = () => (window.SunLangI18n ? window.SunLangI18n.getLang() === 'en' : (new URLSearchParams(location.search).get('lang') || localStorage.getItem('sunlang_locale') || '').toLowerCase() === 'en');
+    const copyBtns = [];
     $$('.code-snippet, pre').forEach(pre => {
       pre.classList.add('sx-copy-host');
-      const b = el('button', 'sx-copy', 'KOPYALA'); b.type = 'button';
-      b.onclick = async () => { try { await navigator.clipboard.writeText(pre.innerText.replace(/KOPYALA|KOPYALANDI ✓/g, '').trim()); b.textContent = 'KOPYALANDI ✓'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'KOPYALA'; b.classList.remove('ok'); }, 1600); } catch (e) { b.textContent = 'HATA'; } };
-      pre.appendChild(b);
+      const b = el('button', 'sx-copy', isEnW() ? 'COPY' : 'KOPYALA'); b.type = 'button';
+      b.onclick = async () => {
+        const en = isEnW();
+        try {
+          await navigator.clipboard.writeText(pre.innerText.replace(/KOPYALA|KOPYALANDI ✓|COPY|COPIED ✓/g, '').trim());
+          b.textContent = en ? 'COPIED ✓' : 'KOPYALANDI ✓'; b.classList.add('ok');
+          setTimeout(() => { b.textContent = isEnW() ? 'COPY' : 'KOPYALA'; b.classList.remove('ok'); }, 1600);
+        } catch (e) { b.textContent = en ? 'ERR' : 'HATA'; }
+      };
+      pre.appendChild(b); copyBtns.push(b);
+    });
+    window.addEventListener('sunlang:langchange', (e) => {
+      const en = e && e.detail && e.detail.lang === 'en';
+      copyBtns.forEach(b => { if (!b.classList.contains('ok')) b.textContent = en ? 'COPY' : 'KOPYALA'; });
     });
     const links = $$('.sidebar-nav a[href^="#"]'); const secs = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
     let q = false; const upd = () => { q = false; let cur = secs[0]; secs.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .35) cur = s; }); links.forEach(a => a.classList.toggle('sx-on', a.getAttribute('href') === '#' + (cur && cur.id))); };
