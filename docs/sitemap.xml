@@ -1,68 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://pcworm.github.io/gunes-dili/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pcworm.github.io/gunes-dili/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pcworm.github.io/gunes-dili/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pcworm.github.io/gunes-dili/"/>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://pcworm.github.io/gunes-dili/lab/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://pcworm.github.io/gunes-dili/library/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pcworm.github.io/gunes-dili/library/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pcworm.github.io/gunes-dili/library/?lang=tr"/>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://pcworm.github.io/gunes-dili/pdf/Sun_Language_v2_WERR_Preprint.pdf</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://pcworm.github.io/gunes-dili/ide/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pcworm.github.io/gunes-dili/ide/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pcworm.github.io/gunes-dili/ide/?lang=en"/>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://pcworm.github.io/gunes-dili/wiki/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pcworm.github.io/gunes-dili/wiki/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pcworm.github.io/gunes-dili/wiki/?lang=en"/>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://pcworm.github.io/gunes-dili/gunes_lang_akademik_analiz.html</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://pcworm.github.io/gunes-dili/lab/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pcworm.github.io/gunes-dili/lab/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pcworm.github.io/gunes-dili/lab/?lang=en"/>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pcworm.github.io/gunes-dili/solar_enso_mirror/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://pcworm.github.io/gunes-dili/pdf/Gunes_Dili_Deterministic_Morphology_Lean4_WERR_Preprint.pdf</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://pcworm.github.io/gunes-dili/renkasha_visualizer/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://pcworm.github.io/gunes-dili/gunes_lang_akademik_analiz.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://pcworm.github.io/gunes-dili/pdf/Gunes_Lang_Akademik_Analiz_Raporu.pdf</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://pcworm.github.io/gunes-dili/pdf/GUNES_DILI_MANIFESTOSU.pdf</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://pcworm.github.io/gunes-dili/pdf/TEKNIK_VE_AKADEMIK_REHBER.pdf</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://pcworm.github.io/gunes-dili/pdf/HALKA_ANLATIM_REHBERI.pdf</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://pcworm.github.io/gunes-dili/pdf/LOGO_FELSEFESI_VE_TEKNIK_ACIKLAMASI.pdf</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

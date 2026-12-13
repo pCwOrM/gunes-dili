@@ -627,7 +627,7 @@
                 <text x="505" y="88" font-family="-apple-system, sans-serif" font-size="9" font-weight="600" fill="#92400e" text-anchor="middle">Leksikal Bellek (Scope)</text>
                 <rect x="435" y="125" width="140" height="40" rx="4" fill="#ffffff" stroke="#fcd34d"/>
                 <text x="505" y="148" font-family="-apple-system, sans-serif" font-size="9" font-weight="600" fill="#92400e" text-anchor="middle">53-Hölder Rezonans (Z_53)</text>
-                <text x="505" y="195" font-family="-apple-system, sans-serif" font-size="8" fill="#b45309" text-anchor="middle">VRAM: 0 Bytes | &lt; 0.1 ms</text>
+                <text x="505" y="195" font-family="-apple-system, sans-serif" font-size="8" fill="#b45309" text-anchor="middle">O(1) 24-Bayt | &lt; 0.1 ms</text>
 
                 <!-- Ok 3 -->
                 <path d="M 590 120 L 630 120" stroke="#1e3a8a" stroke-width="2"/>
@@ -652,7 +652,7 @@
                 <ul>
                     <li><strong>Deterministik Morfotaktik (<span class="math"><span class="cal-O">O</span>(<i>L</i>)</span>):</strong> Kök-ek sınırı tek geçişte belirlenir. Geri izleme (backtracking) ve belirsizlik sıfırdır.</li>
                     <li><strong>Sıfır Halüsinasyon Entropisi (<span class="math"><i>H</i> = 0.00 bit</span>):</strong> Bir biçim tam olarak bir işleve karşılık gelir; anlamsal sapma yaşanmaz.</li>
-                    <li><strong>0 Bytes GPU VRAM Ayak İzi:</strong> Bellek duvarını aşar; gömme matrisleri yerine sonlu durum otomatı (DFA) kullanır.</li>
+                    <li><strong>Sabit-Depolamalı (<span class="math"><span class="cal-O">O</span>(1)</span> / 24-Bayt) Ayak İzi:</strong> Bellek duvarını aşar; ağırlık matrisleri yerine sonlu durum otomatı (DFA) ve 24 baytlık sınır koordinatları kullanır.</li>
                     <li><strong>53-Hölder Koması Akustik Rezonansı:</strong> Her talimat döngüsel halka <span class="math"><b>Z</b><sub>53</sub></span> üzerinde mikrotonal frekansa ve açıya (<span class="math"><i>&theta;</i> &isin; [0, 2&pi;)</span>) sahiptir.</li>
                     <li><strong>Doğrudan Konnektom / BCI Eşlemesi:</strong> Kodlar doğrudan 158.262 nöronluk <i>Drosophila</i> E-PG pusula halkasına enjekte edilebilir (&lt; 0.1 ms).</li>
                 </ul>
@@ -662,7 +662,7 @@
                 <div class="card-header">⚠️ Kısıtlar ve Gelişim Alanları (Limitations)</div>
                 <ul>
                     <li><strong>Yeni Paradigma Öğrenme Eğrisi:</strong> C/Python alışkanlığı olan mühendisler için morfotaktik anahtar sözcükler (<code>tan</code>, <code>yi</code>, <code>werla</code>, <code>donke</code>) başlangıçta adaptasyon gerektirir.</li>
-                    <li><strong>Yorumlayıcı Hızı (Lab v1.0 Sürümü):</strong> Tokenizer katmanı &gt;1.2M tok/s çalışsa da, AST yorumlayıcısı şu anda Python üzerindedir. Bir sonraki aşamada LLVM/C transpiler hedeflenmektedir.</li>
+                    <li><strong>Yorumlayıcı Hızı (Lab v2.0 Sürümü):</strong> Tokenizer katmanı &gt;1.2M tok/s çalışsa da, AST yorumlayıcısı şu anda Python üzerindedir. Bir sonraki aşamada LLVM/C transpiler hedeflenmektedir.</li>
                     <li><strong>Ekosistem Olgunluğu:</strong> Standart kütüphane şu an temel matematik, dizi, özyineleme ve rezonans fonksiyonlarını içerir; genişletilmiş web/GUI kütüphaneleri yapım aşamasındadır.</li>
                 </ul>
             </div>
@@ -716,8 +716,8 @@
                         <td class="mono">Spike Gürültüsü</td>
                     </tr>
                     <tr>
-                        <td><strong>VRAM Gereksinimi</strong></td>
-                        <td class="mono">0 Bytes</td>
+                        <td><strong>Depolama Ayak İzi</strong></td>
+                        <td class="mono">O(1) / 24 Bayt (1.272 B)</td>
                         <td class="mono">0 Bytes</td>
                         <td class="mono">0 Bytes</td>
                         <td class="mono">0 Bytes</td>

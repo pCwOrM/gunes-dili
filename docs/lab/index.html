@@ -991,10 +991,11 @@ function haritaCiz(vurgu=null){
     ["Türkçe kelimeler kök + sabit sıralı eklerden oluşur.", "v4 çözümleyici, UD test seti.", "Kapsama " + P(0.9944) + " · kök " + P(0.9656) + " · hal " + P(0.9555) + " · çokluk " + P(0.9915) + " · iyelik " + P(0.9605) + " · olumsuzluk " + P(0.9913) + " · fiil biçimi " + P(0.9389), "ok", "Kanıtlandı"],
     ["Türkçede kök değişmez.", "Test setinde kök yüzeyinin sözlük biçiminden ayrıldığı kelime oranı.", "Kelimelerin %94,9'unda kök aynen kalıyor; %5,1'inde ses olayı var (yumuşama, ünlü düşmesi, daralma...).", "warn", "Büyük ölçüde"],
     ["Güneş Dili'nde her kelime tek biçimde bölünür.", "Matematiksel ispat + 1.291.220 ek dizisinin kaba kuvvetle denenmesi + 2.048 durum makinesi durumunun taranması.", "84.124 geçerli kelimede 0 hata; 0 determinizm ihlali.", "ok", "Kanıtlandı"],
+    ["Lean 4.21.0 makine-onaylı çekirdek ispatları (v2.0).", "4 sıfır-bağımlılık Lean 4 modülü + GitHub Actions CI #print axioms denetimi.", "73 teorem (Morphology: 23, Holder53Field: 25, SunLangSemantics: 11, EcosystemBridge: 14), 0 sorry, 0 özel aksiyom · Zenodo v2.0 DOI: 10.5281/zenodo.25154049.", "ok", "Makine Onaylı (v2.0)"],
     ["Güneş Dili Türkçenin çekim yükünü taşıyabilir.", "UD test setini çevir, sonra Güneş Dili ayrıştırıcısıyla geri çöz.", P(0.9928) + " geçerli çeviri; gidiş-dönüş %100; kök geri kazanımı " + P(0.9453) + ". Geçersiz kalan 17 kelimenin çoğu Güneş Dili'nin sabit sırasının karşılamadığı yapılar (ol-ma-yabil: 'olmayabilir').", "ok", "Kanıtlandı"],
     ["Güneş Dili öğrenmesi daha basit bir biçim sistemidir.", "İşlev başına biçim sayısı ve kelime başına aday çözümleme sayısı.", "Türkçe işlev başına ortalama 5,7 biçim (sıfat-fiil 30), aday çözümleme 2,66; Güneş Dili 1 ve 1. İnsan öğrenme deneyi yapılmadı.", "ok", "Ölçüt düzeyinde kanıtlandı"],
     ["Güneş Dili ses envanteri evrenseldir.", "PHOIBLE (913 dil), WALS (564 dil).", "15 ünsüz en sık 17 ünsüz arasında (/m/ %98,8); 5 ünlülü düzen en yaygın düzen.", "ok", "Kanıtlandı"],
-    ["Mandelbrot koordinatları ek işlevini taşır.", "En yakın komşu aynı aileden mi? Kelime gömmesiyle hal/çokluk/iyelik tahmini.", "Aile doğruluğu: tasarım %83,0 → evrimsel %94,3 (rastgele %3,8). Kelime düzeyinde bilgi Güneş Dili ek sırasından geliyor; rastgele koordinat da benzer sonuç veriyor.", "warn", "Kısmen: 24 baytlık kod kitabı"],
+    ["Karmaşık Kuadratik Sınır (∂ℳ) koordinatları ek işlevini taşır.", "En yakın komşu aynı aileden mi? Kelime gömmesiyle hal/çokluk/iyelik tahmini.", "Aile doğruluğu: tasarım %83,0 → evrimsel %94,3 (rastgele %3,8). Kelime düzeyinde bilgi Güneş Dili ek sırasından geliyor; rastgele koordinat da benzer sonuç veriyor.", "warn", "Kısmen: 24 baytlık kod kitabı"],
     ["Güneş Dili kelimeleri daha uzun mu?", "Aynı test kelimelerinin harf sayısı.", "Türkçe 6,45 harf · Güneş Dili 7,03 harf (+%9). Bedeli budur.", "warn", "Ölçüldü"],
   ];
   $("claims").querySelector("tbody").innerHTML = C.map(([a,t,s,cls,h]) => `<tr><td>${esc(a)}</td><td class="note">${esc(t)}</td><td>${esc(s)}</td><td><span class="pill ${cls}">${esc(h)}</span></td></tr>`).join("");
@@ -1014,7 +1015,8 @@ function haritaCiz(vurgu=null){
 
 Bölünme de işlev dizisi de tektir. ∎
 
-Kaba kuvvet: 1.291.220 ek dizisi → 84.124 geçerli kelime → 0 hata.`;
+Kaba kuvvet: 1.291.220 ek dizisi → 84.124 geçerli kelime → 0 hata.
+Lean 4.21.0: 73 teorem (0 sorry, 0 özel aksiyom) · Zenodo v2.0: 10.5281/zenodo.25154049.`;
 }
 
 // ---------- açılış

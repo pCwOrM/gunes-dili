@@ -157,7 +157,7 @@
     'WERR 53-Hölder Rezonansı (Z₅₃)': 'WERR 53-Holder Resonance (F₅₃)',
     'Her bir kod satırı 53 eşit tampere mikrotonal frekansa eşlenir. Kod çalışırken aynı zamanda fiziksel bir ses dalgası ve BCI refleks darbesi yayar.':
       'Every statement maps onto the 53-TET finite field (F₅₃), coupling deterministic execution with microtonal acoustic telemetry.',
-    '0 Bytes GPU VRAM & 0 Halüsinasyon': 'Constant-Storage (O(1) / 24-Byte) & Zero Hallucination',
+    'Sabit-Depolamalı O(1) / 24-Bayt & 0 Halüsinasyon': 'Constant-Storage (O(1) / 24-Byte) & Zero Hallucination',
     "Milyarlarca parametrelik tensör gömmeleri yerine sonlu durum dönüştürücüleri (FST) kullanılır. Kod çalıştırma için GPU VRAM'ine ihtiyaç duyulmaz.":
       'Replaces multi-gigabyte parameter tables with finite-state transducers (FST) and Constant-Storage 24-byte boundary coordinates (1,272 bytes total for all 53 suffixes).',
     'Lean 4 Biçimsel Doğrulaması': 'Lean 4 Formal Verification',
@@ -372,7 +372,7 @@
       'In 1664 at Trinity College, Cambridge, Isaac Newton drafted an early constructed-language notebook grounded in systematic phonetic roots and consonant-vowel patterns. It is preserved here strictly as a comparative historical reference alongside Sun Language morphotactics.',
 
     // --- WERR Open Science Corpus (index.html) ---
-    'WERR-STD-2026-REV4.1 • ARALIK 2026 GÜNCEL KÜLLİYAT': 'WERR-STD-2026-REV4.2 • DECEMBER 2026 LIVE CORPUS',
+    'WERR-STD-2026-REV4.2 • ARALIK 2026 GÜNCEL KÜLLİYAT': 'WERR-STD-2026-REV4.2 • DECEMBER 2026 LIVE CORPUS',
     '🌐 WERR Açık Bilim Külliyatı & Lean 4 Doğrulama Ağı': '🌐 WERR Open Science Corpus & Lean 4 Verification Network',
     'Güneş Dili (Paper 11), CERN Zenodo, arXiv, Elsevier SSRN ve GitHub üzerinde çapraz doğrulanmış WERR araştırma külliyatının dilbilimsel ve 53-TET akustik ayağıdır.':
       'Sun Language (Paper 11) is the formal-language and 53-TET acoustic pillar of the WERR Open Science Corpus across CERN Zenodo, arXiv, Elsevier SSRN, and GitHub.',
@@ -401,19 +401,19 @@
     '⚙️ Proje Geliştirme Ekibi ve Katkıda Bulunanlar': '⚙️ Research Team & Contributors',
     "Güneş Dili'ni modern deterministik durum otomatları (DFA), Lean 4 biçimsel ispatları, morfolojik tokenizer ve web motoruyla geliştiren modern çağ çalışma grubu.":
       'The collaborative group behind Sun Language v2.0, its zero-dependency Lean 4 proof suite, deterministic morphological engine, and 53-TET acoustic studio (Tier-4 Web Affiliations).',
-    'WERR Kurucu Mimarı & Baş Araştırmacı • Sistem Ontolojisi ve Birleştirici Mimari': 'Anadolu University & ITouch Systems (Cukurova University Technopark) • Lead Architect & Corresponding Author',
+    'Anadolu Üniversitesi & ITouch Systems (Çukurova Üniv. Teknokent) • WERR Kurucu Mimarı · ORCID: 0009-0000-1587-8703 · ask@answerr.me': 'Anadolu University & ITouch Systems (Cukurova University Technopark) • Lead Architect · ORCID: 0009-0000-1587-8703 · ask@answerr.me',
     'Sistem ontolojisi, WERR fraktal sentezi, FNS (∂ℳ) teorem modelleri, 53 Hölder koması ses-foton fiziği ve çok disiplinli kuramsal mimarinin birleştirici omurgası.':
       'Lead researcher for Constant-Storage procedural synthesis (FNS / &part;&Mscr;), Lean 4 formal verification, 53-TET acoustic modeling, and cross-disciplinary WERR architecture.',
     'ITouch Systems (Cukurova University Technopark) • Gramer ve Deterministik Çeviri Motoru Lideri': 'ITouch Systems (Cukurova University Technopark) • Grammar & Deterministic Engine Lead',
     'Güneş Dili Gramer ve Deterministik Çeviri Motorunun ( engine/gunes_dili.py ), kök sözlüğünün ve O(N) DFA durum makinesinin kurucu geliştiricisi.':
       'Lead developer of the Sun Language deterministic grammar engine (<code>engine/gunes_dili.py</code>), canonical root lexicon, and O(N) DFA parser.',
-    'Toros Üniversitesi • Morfolojik Tokenizer Mimarı': 'Toros University • Morphological Tokenizer Architect',
+    'Toros Üniversitesi • Morfolojik Tokenizer Mimarı · ORCID: 0009-0003-2492-8313': 'Toros University • Morphological Tokenizer Architect · ORCID: 0009-0003-2492-8313',
     "Işıma ve Rezonans Tabanlı Deterministik Morfolojik Tokenizer'ın ( tokenizer/gunes_dil_v4.py ), arşifonem kurallarının ve tekil konsonant kümesi sınır algoritmasının mimarı.":
       'Architect of the deterministic morphological tokenizer (<code>tokenizer/gunes_dil_v4.py</code>), archiphoneme rules, and exact-1 CC boundary algorithm.',
     'ITouch Systems (Cukurova University Technopark) • Kozmik İşletim Sistemi & Kuantum Mitoloji Lideri': 'ITouch Systems (Cukurova University Technopark) • Platform Engineering & Cultural Archive Lead',
     'Kozmik İşletim Sistemi ontolojisi, Kuantum Palimpsest, Yunus Emre irfanı ve dil-evren rezonansı felsefi arşivlerinin araştırmacısı ve mimarı.':
       'Platform engineering lead and curator of the comparative literary and Anatolian cultural archives.',
-    'Mersin Üniversitesi • Akademik Koordinasyon ve Takım Omurgası': 'Mersin University • Academic Coordination & Research Governance',
+    'Mersin Üniversitesi • Akademik Koordinasyon ve Takım Omurgası · ORCID: 0000-0001-9490-6425': 'Mersin University • Academic Coordination & Research Governance · ORCID: 0000-0001-9490-6425',
     'Çekirdek takım omurgası, akademik koordinasyon, kurumsal strateji, dokümantasyon bütünlüğü ve araştırma yürütücülüğü.':
       'Academic coordination, documentation integrity, terminology governance, and research oversight.',
     '☀️ GÜNEŞ DİLİ EKOSİSTEMİ': '☀️ SUN LANGUAGE (GÜNEŞ DİLİ) ECOSYSTEM',
@@ -455,7 +455,14 @@
     '▶ Çevrimiçi Derleyicide Dene': '▶ Try in Online Studio',
     'Güneş-Lang: Bilgi Bankası ve Başvuru Kılavuzu': 'Sun-Lang: Knowledge Base & Reference Guide',
     '☀️ ATATÜRK 1935 GÜNEŞ DİL TEORİSİ': '☀️ 1935 SUN-LANGUAGE THEORY MOTIF',
-    '🛡️ 0 BYTES GPU VRAM': '🛡️ CONSTANT-STORAGE O(1) / 24-BYTE',
+    '🛡️ O(1) / 24-BAYT SABİT-DEPOLAMALI': '🛡️ CONSTANT-STORAGE O(1) / 24-BYTE',
+    '📐 LEAN 4.21 (73 TEOREM · 0 SORRY)': '📐 LEAN 4.21 (73 THEOREMS · 0 SORRY)',
+    'Lean 4.21 Sınır Biricikliği (73 Teorem · 0 sorry)': 'Lean 4.21 Boundary Uniqueness (73 Theorems · 0 sorry)',
+    'Sabit-Depolamalı O(1) / 24-Bayt Modeli': 'Constant-Storage O(1) / 24-Byte Model',
+    '⚙️ 4. Derleyici ve Çalışma Zamanı Motorunun Teknik Özellikleri': '⚙️ 4. Compiler & Runtime Engine Architecture',
+    '🛡️ 5. Dilin Avantajları ve Yapabilecekleri': '🛡️ 5. Core Advantages & Formal Guarantees',
+    '🌐 6. Bilgisayar Bilimine ve Geleceğe Ne Kazandırır?': '🌐 6. Scientific & Computational Applications',
+    '💻 7. Doğrulanmış Canlı Algoritma Örnekleri': '💻 7. Verified Live Algorithms',
     '🏛️ 1. Kurucu Felsefe ve Tarihsel Miras': '🏛️ 1. Founding Architecture & Historical Motif',
     '📜 2. Temel Sözdizim (Morfo-Semantik Kökler ve Deyimler)': '📜 2. Core Syntax (Morpho-Semantic Roots & Statements)',
     '📖 3. Güneş Dili 53 Kanonik Ek Sözlüğü (Z₅₃ Harmonik Tablosu)': '📖 3. Sun Language 53 Canonical Suffixes (F₅₃ Harmonic Table)',

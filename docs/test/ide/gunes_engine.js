@@ -1,5 +1,5 @@
 /**
- * Güneş-Lang v1.0.0 — İstemci Tarafı Deterministik Çalışma Zamanı Motoru (Web / JS)
+ * Güneş-Lang v2.0.0 — İstemci Tarafı Deterministik Çalışma Zamanı Motoru (Web / JS)
  * ==============================================================================
  * Atatürk 1935 Güneş Dil Teorisi, Newton 1664 ve Lean 4 İspatlı Sınır Biricikliği
  * prensiplerine tam sadakatle geliştirilmiş saf JavaScript sözcük birimleyici,

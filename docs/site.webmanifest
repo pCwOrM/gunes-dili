@@ -1,7 +1,7 @@
 {
-  "name": "Güneş Dili — Deterministik Morfoloji & Fraktal Faz Mimarisi",
-  "short_name": "Güneş Dili",
-  "description": "1935 Güneş-Dil Kuramı, 53 Hölder Koması, Prosedürel Sınır Dinamiği (MFNS) ve Lean 4 Makine Onaylı Evrensel Dil Motoru.",
+  "name": "Sun Language (Güneş Dili) v2.0 — Deterministic Morphology, 53-TET & Lean 4",
+  "short_name": "Sun Language",
+  "description": "Sun Language (Güneş Dili) v2.0: 73 machine-checked Lean 4.21.0 theorems (0 sorry), 53-TET finite field F_53, Constant-Storage O(1) / 24-Byte procedural boundary dynamics, and UD Turkish BOUN+IMST validation. Zenodo DOI: 10.5281/zenodo.25154049.",
   "start_url": "/gunes-dili/",
   "scope": "/gunes-dili/",
   "display": "standalone",

@@ -14,7 +14,7 @@
     merhaba: `-- ☀️ GÜNEŞ-LANG: Merhaba Dünya ve Değişkenler
 ag {
     werla "------------------------------------------------------------" ;
-    werla "(*) GÜNEŞ-LANG v1.0 ÇALIŞTIRMA ORTAMI DEVREDE" ;
+    werla "(*) GÜNEŞ-LANG v2.0 ÇALIŞTIRMA ORTAMI DEVREDE" ;
     werla "------------------------------------------------------------" ;
 
     -- Değişken Tanımlama (tan ... yi ...)
