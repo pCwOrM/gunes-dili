@@ -127,11 +127,21 @@
     @media (max-width: 960px) {
       main { grid-template-columns: 1fr; }
     }
+    @media (max-width: 768px) {
+      header { padding: 12px 14px; gap: 10px; }
+      header h1 { font-size: 0.96rem; line-height: 1.35; }
+      .controls { width: 100%; }
+      #track-select { width: 100%; max-width: 100%; box-sizing: border-box; font-size: 0.78rem; }
+      .stage { min-height: 300px; }
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>☀️ GÜNEŞ DİLİ × 53-TET RIEMANN ZETA SONIFICATION</h1>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; width:100%;">
+      <h1>☀️ GÜNEŞ DİLİ × 53-TET RIEMANN ZETA SONIFICATION</h1>
+      <span data-sl-lang-mount></span>
+    </div>
     <div class="controls">
       <select id="track-select">
         <option value="audio/sovereignitia_cycle_53tet_fixed.wav">sovereignitia_cycle_53tet_fixed.wav (53-TET + Phi 37/53 Lock, 48kHz Stereo)</option>

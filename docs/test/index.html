@@ -1553,6 +1553,10 @@
       .bbl-notice { font-size: 11px; padding: 8px 14px; width: 100%; }
     }
 
+    .mobile-header-tools { display: none; align-items: center; gap: 8px; }
+    @media (max-width: 960px) {
+      .mobile-header-tools { display: inline-flex; }
+    }
     @media (max-width: 420px) {
       .hero-logo-wrap { width: 125px; height: 125px; }
       .hero h1 { font-size: 24px; }
@@ -1711,10 +1715,13 @@
         </a>
       </div>
 
-      <!-- Mobile Hamburger Button -->
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü Aç/Kapat">
-        ☰
-      </button>
+      <!-- Mobile Quick Lang + Hamburger Button -->
+      <div class="mobile-header-tools">
+        <span data-sl-lang-mount></span>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü Aç/Kapat">
+          ☰
+        </button>
+      </div>
     </div>
   </header>
 

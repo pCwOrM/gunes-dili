@@ -138,6 +138,16 @@
       .telemetry-grid { grid-template-columns: 1fr; }
       .sphere-label { display: none; }
     }
+    @media (max-width: 768px) {
+      html, body { height: auto !important; min-height: 100%; overflow-y: auto !important; overflow-x: hidden; }
+      #webgl-root { position: relative !important; width: 100%; height: 290px !important; }
+      .hud-top { position: relative !important; top: auto !important; left: auto !important; right: auto !important; margin: 10px 12px 6px; flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; }
+      .hud-bottom { position: relative !important; bottom: auto !important; left: auto !important; right: auto !important; margin: 8px 12px 18px; gap: 8px; }
+      .center-caption { display: none !important; }
+      .brand-col h1 { font-size: 0.95rem; line-height: 1.3; }
+      .act-pill { width: 100%; }
+      .footer-credit { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
   </style>
 </head>
 <body>
@@ -149,9 +159,12 @@
       <h1>☀️ GÜNEŞ DİLİ × WERR · CORONAL HOLE ↔ EL NIÑO (ENSO) MIRROR OBSERVATORY</h1>
       <div class="sub">Real NASA SDO AIA 193Å + NOAA SWPC CH 15 (03 Dec 2026) ⇄ NOAA CRW 5km SST ΔT (02 Dec 2026) · 53-TET &amp; 90° Hilbert Stereo</div>
     </div>
-    <div class="act-pill" id="act-pill">
-      <div class="act-title" id="act-title">ACT I · RAST MAKAMI (Serenity &amp; Baseline)</div>
-      <div class="act-ethos" id="act-ethos">Sun p-mode 216.3 Hz ⇄ Earth 7.83×2⁵ Hz · 480 nm Cyan</div>
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+      <span data-sl-lang-mount></span>
+      <div class="act-pill" id="act-pill">
+        <div class="act-title" id="act-title">ACT I · RAST MAKAMI (Serenity &amp; Baseline)</div>
+        <div class="act-ethos" id="act-ethos">Sun p-mode 216.3 Hz ⇄ Earth 7.83×2⁵ Hz · 480 nm Cyan</div>
+      </div>
     </div>
   </div>
 
@@ -245,12 +258,17 @@
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x02050d, 0.018);
 
-    const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 200);
-    camera.position.set(0, 1.35, 11.4);
-    camera.lookAt(0, -0.25, 0);
+    const getStageSize = () => ({
+      w: container.clientWidth || window.innerWidth,
+      h: container.clientHeight || window.innerHeight
+    });
+    const initSz = getStageSize();
+    const camera = new THREE.PerspectiveCamera(44, initSz.w / initSz.h, 0.1, 200);
+    camera.position.set(0, 1.1, initSz.w < 768 ? 14.8 : 11.4);
+    camera.lookAt(0, initSz.w < 768 ? 0.0 : -0.25, 0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(initSz.w, initSz.h);
     renderer.setPixelRatio(IS_RECORD ? 1 : Math.min(window.devicePixelRatio, 2));
     renderer.setClearColor(0x02050d, 1);
     container.appendChild(renderer.domElement);
@@ -590,9 +608,12 @@
     };
 
     window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
+      const sz = getStageSize();
+      camera.aspect = sz.w / sz.h;
+      camera.position.z = sz.w < 768 ? 14.8 : 11.4;
+      camera.lookAt(0, sz.w < 768 ? 0.0 : -0.25, 0);
       camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setSize(sz.w, sz.h);
       if (IS_RECORD) updateScene(simTime);
     });
 
