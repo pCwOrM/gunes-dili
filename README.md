@@ -62,7 +62,7 @@ python -m pytest tests -q
 | 🌐 **Canlı Web Portalı & Simülatör** | Canlı GitHub Pages portalı, çevrimdışı yerel çevirmen, 53 koma çarkı ve görsel rezonans arayüzü | [**Web Portalı (GitHub Pages)**](https://pcworm.github.io/gunes-dili/) • [**Yerel Dosya (`docs/index.html`)**](docs/index.html) |
 | 📐 **Lean 4 Biçimsel İspat Modülü** | Aksiyom 1-3, DFA Tekilliği ve 53 Koma Rezonansının Lean 4 Kanıtları | [**İncele**](proofs/GunesDiliProof.lean) |
 | 📜 **Akademik Gelişim Günlüğü** | Kümülatif akademik kararlar, metrikler ve revizyon arşivi | [**İncele**](docs/AKADEMIK_GELISIM_VE_DEGISIKLIK_GUNLUGU.md) |
-| 📖 **Sun Language Theory Akademik Kaynak Kütüphanesi** | Uluslararası ve Türkçe literatür (Kvergić 1935, Heyd 1954, Levend, Korkmaz, Lewis 1999, Laut 2000, Aytürk 2004/2009, Sampanis 2025, Sinitsyn 2026) + BibTeX | [**Kütüphaneyi İncele**](docs/SUN_LANGUAGE_THEORY_LITERATURE_LIBRARY.md) • [**BibTeX**](zenodo_package/references.bib) |
+| 📖 **Sun-Language Theory Akademik Kaynak Kütüphanesi** | Uluslararası ve Türkçe literatür (Kvergić 1935, Heyd 1954, Levend, Korkmaz, Lewis 1999, Laut 2000, Aytürk 2004/2009, Sampanis 2025, Sinitsyn 2026) + BibTeX | [**Kütüphaneyi İncele**](docs/SUN_LANGUAGE_THEORY_LITERATURE_LIBRARY.md) • [**BibTeX**](zenodo_package/references.bib) |
 | ☀️ **Logo Felsefesi ve Geometrisi** | Amblemin sembolik dili, Ag kökü, 53 koma ve fraktal dalga analizi | [İncele](docs/LOGO_FELSEFESI_VE_TEKNIK_ACIKLAMASI.md) |
 | 🎓 **Teknik ve Akademik Rehber** | Dilbilimciler, matematikçiler ve mühendisler için biçimsel ispatlar (T1-T5) | [İncele](docs/TEKNIK_VE_AKADEMIK_REHBER.md) |
 | 🌍 **Halka Anlatım Rehberi** | Karmaşık terimlerden arındırılmış, 7'den 77'ye Güneş Dili ve Atatürk mirası | [İncele](docs/HALKA_ANLATIM_REHBERI.md) |
