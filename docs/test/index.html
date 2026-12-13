@@ -3,11 +3,11 @@
 <head>
       <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>☀️ Güneş Dili — Deterministik Morfoloji, 53 Hölder Koması & Lean 4 Dil Mimarisi</title>
+  <title>☀️ Güneş Dili (Sun Language v2.0) — 73 Lean 4 Teoremi, Deterministik Morfoloji &amp; 53 Hölder Koması</title>
 
   <!-- Primary SEO Metadata -->
-  <meta name="description" content="Mustafa Kemal Atatürk'ün 1935 Güneş-Dil kuramının deterministik morfoloji (Chomsky Tip-3 DFA), 53 Hölder koması akustik rezonans, prosedürel sınır dinamiği (Procedural Boundary Dynamics / MFNS) ve Lean 4 makine onaylı ispatlarla kanıtlanabilir evrensel dil motoru.">
-  <meta name="keywords" content="Güneş Dili, Sun Language, Atatürk 1935, Isaac Newton 1664, Deterministik Morfoloji, 53 Hölder Koması, Procedural Boundary Dynamics, Polynomial Escape Dynamics, Lean 4, Güneş-Lang, WERR, answerr">
+  <meta name="description" content="Sun Language (Güneş Dili) v2.0: 73 makine-onaylı Lean 4.21.0 teoremi (0 sorry), UD Türkçe BOUN+IMST (%99.28 geçerli, %100 gidiş-dönüş), 53-TET sonlu cisim F_53 ve Sabit-Depolamalı O(1)/24-Bayt prosedürel sınır dinamiği. Zenodo v2.0 DOI: 10.5281/zenodo.25154049.">
+  <meta name="keywords" content="Güneş Dili, Sun Language, Sun-Language Theory, Atatürk 1935, Isaac Newton 1664, Deterministik Morfoloji, 53-TET, 53 Hölder Koması, Procedural Boundary Dynamics, Lean 4, Sun-Lang, Güneş-Lang, WERR, answerr">
   <meta name="author" content="Volkan Dağlı (@pCwOrM), Bekirhan Dağlı (@bdagli_web), Dağhan Dağlı (@lexovian), Semih Salar, Zerrin Dağlı (@jesmaat)">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://pcworm.github.io/gunes-dili/">
@@ -25,8 +25,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pcworm.github.io/gunes-dili/">
   <meta property="og:site_name" content="Güneş Dili Araştırma Portalı • WERR Külliyatı">
-  <meta property="og:title" content="☀️ Güneş Dili — %100 Deterministik Morfoloji, 53 Hölder Koması & Kanıtlanabilir Dil Mimarisi">
-  <meta property="og:description" content="1935 Güneş-Dil Kuramı, Newton 1664 ve Karmaşık Kuadratik Sınır Dinamikleri (FNS) sentezi. %100 biçimbilimsel determinizm, 53 Hölder koması ses rezonansı, Sabit-Depolamalı O(1) / 24-Bayt sentez ve Lean 4 (0 sorry) formal ispatları.">
+  <meta property="og:title" content="☀️ Güneş Dili (Sun Language v2.0) — 73 Lean 4 Teoremi, Deterministik Morfoloji &amp; 53-TET">
+  <meta property="og:description" content="73 makine-onaylı Lean 4.21.0 teoremi (0 sorry), UD Türkçe BOUN+IMST (%99.28 geçerli, %100 gidiş-dönüş), 53 Hölder Koması F_53 ve Sabit-Depolamalı O(1)/24-Bayt prosedürel sentez. Zenodo v2.0 DOI: 10.5281/zenodo.25154049.">
   <meta property="og:image" content="https://pcworm.github.io/gunes-dili/assets/og-main.png">
   <meta property="og:image:secure_url" content="https://pcworm.github.io/gunes-dili/assets/og-main.png">
   <meta property="og:image:type" content="image/png">
@@ -40,8 +40,8 @@
   <meta name="twitter:site" content="@pCwOrM">
   <meta name="twitter:creator" content="@pCwOrM">
   <meta name="twitter:url" content="https://pcworm.github.io/gunes-dili/">
-  <meta name="twitter:title" content="☀️ Güneş Dili — %100 Deterministik Morfoloji, 53 Hölder Koması & Kanıtlanabilir Dil Mimarisi">
-  <meta name="twitter:description" content="1935 Güneş-Dil Kuramı, Newton 1664 ve Karmaşık Kuadratik Sınır Dinamikleri (FNS) sentezi. %100 biçimbilimsel determinizm, 53 Hölder koması ses rezonansı, Sabit-Depolamalı O(1) / 24-Bayt sentez ve Lean 4 (0 sorry) formal ispatları.">
+  <meta name="twitter:title" content="☀️ Güneş Dili (Sun Language v2.0) — 73 Lean 4 Teoremi, Deterministik Morfoloji &amp; 53-TET">
+  <meta name="twitter:description" content="73 makine-onaylı Lean 4.21.0 teoremi (0 sorry), UD Türkçe BOUN+IMST (%99.28 geçerli, %100 gidiş-dönüş), 53 Hölder Koması F_53 ve Zenodo v2.0 DOI: 10.5281/zenodo.25154049.">
   <meta name="twitter:image" content="https://pcworm.github.io/gunes-dili/assets/og-main.png">
   <meta name="twitter:image:alt" content="Güneş Dili — Deterministik Morfoloji, 53 Hölder Koması ve Fraktal Faz Mimarisi">
 
@@ -69,10 +69,12 @@
       {
         "@type": "ScholarlyArticle",
         "@id": "https://pcworm.github.io/gunes-dili/#article",
-        "headline": "Güneş Dili: %100 Deterministik Morfoloji, 53 Hölder Koması ve Karmaşık Kuadratik Sınır Dinamikleri (FNS)",
-        "description": "Mustafa Kemal Atatürk'ün 1935 Güneş-Dil kuramı ve Isaac Newton'un 1664 evrensel dil taslağının, deterministik sonlu durum makineleri (DFA), 53 Hölder koması akustik rezonansı, prosedürel sınır dinamiği (Procedural Boundary Dynamics) ve Lean 4 formal ispatlarıyla birleştirilen evrensel dil mimarisi.",
+        "headline": "Sun Language (v2.0): Deterministic Agglutinative Morphology, Machine-Checked Lean 4 Parse Uniqueness, and 53-TET Finite-Field Acoustic Structure",
+        "version": "2.0.0",
+        "datePublished": "2026-12-13",
+        "description": "73 machine-checked Lean 4.21.0 theorems (0 sorry, 0 custom axioms), UD Turkish BOUN+IMST evaluation (99.28% valid, 100.0% round-trip), 53-TET finite field F_53, and Constant-Storage (O(1) / 24-Byte) procedural boundary coordinates.",
         "identifier": "https://doi.org/10.5281/zenodo.25154049",
-        "sameAs": "https://doi.org/10.5281/zenodo.25154049",
+        "sameAs": ["https://doi.org/10.5281/zenodo.25154049", "https://doi.org/10.5281/zenodo.23273005"],
         "url": "https://pcworm.github.io/gunes-dili/",
         "image": "https://pcworm.github.io/gunes-dili/assets/og-main.png",
         "author": [
@@ -1641,25 +1643,53 @@
             <span class="chevron">▼</span>
           </button>
           <div class="dropdown-menu">
+            <a href="#preprint-v2" class="dropdown-item">
+              <span class="dropdown-icon">🖼️</span>
+              <div class="dropdown-text">
+                <span class="dropdown-title">v2.0 Preprint &amp; 4× 300-DPI Şekil</span>
+                <span class="dropdown-desc">Zenodo 25154049 · UD Türkçe &amp; BibTeX</span>
+              </div>
+            </a>
+            <a href="library/index.html" target="_blank" class="dropdown-item">
+              <span class="dropdown-icon">📖</span>
+              <div class="dropdown-text">
+                <span class="dropdown-title">Akademik Kütüphane (24 Kaynak) ↗</span>
+                <span class="dropdown-desc">Sun-Language Theory &amp; 53-TET BibTeX</span>
+              </div>
+            </a>
             <a href="wiki/index.html" class="dropdown-item">
               <span class="dropdown-icon">📚</span>
               <div class="dropdown-text">
                 <span class="dropdown-title">Güneş-Lang Bilgi Bankası ↗</span>
-                <span class="dropdown-desc">Kanonik 53 ek sözlüğü & wiki</span>
+                <span class="dropdown-desc">Kanonik 53 ek sözlüğü &amp; wiki</span>
+              </div>
+            </a>
+            <a href="solar_enso_mirror/index.html" target="_blank" class="dropdown-item">
+              <span class="dropdown-icon">🌐</span>
+              <div class="dropdown-text">
+                <span class="dropdown-title">Solar-ENSO 3D Gözlemevi ↗</span>
+                <span class="dropdown-desc">NASA SDO + NOAA SST &amp; 53-TET Makam</span>
+              </div>
+            </a>
+            <a href="renkasha_visualizer/index.html" target="_blank" class="dropdown-item">
+              <span class="dropdown-icon">🎵</span>
+              <div class="dropdown-text">
+                <span class="dropdown-title">53-TET Riemann Görselleştirici ↗</span>
+                <span class="dropdown-desc">@Renkasha × @pCwOrM Hilbert Stereo</span>
               </div>
             </a>
             <a href="#dokumanlar" class="dropdown-item">
               <span class="dropdown-icon">📄</span>
               <div class="dropdown-text">
-                <span class="dropdown-title">Akademik Raporlar & PDF</span>
-                <span class="dropdown-desc">Zenodo DOI & teknik manifestolar</span>
+                <span class="dropdown-title">Akademik Raporlar &amp; PDF</span>
+                <span class="dropdown-desc">Zenodo DOI &amp; teknik manifestolar</span>
               </div>
             </a>
             <a href="#ekip" class="dropdown-item">
               <span class="dropdown-icon">⚙️</span>
               <div class="dropdown-text">
                 <span class="dropdown-title">Geliştirici Ekip</span>
-                <span class="dropdown-desc">Katkıda bulunanlar & mimari</span>
+                <span class="dropdown-desc">Katkıda bulunanlar &amp; mimari</span>
               </div>
             </a>
           </div>
@@ -1734,13 +1764,29 @@
 
     <!-- Kategori 3: Kaynaklar & Ekip -->
     <div class="mobile-nav-group">
-      <div class="mobile-group-label">📁 Kaynaklar & Ekip</div>
+      <div class="mobile-group-label">📁 Kaynaklar &amp; Gözlemevleri</div>
+      <a href="#preprint-v2" class="mobile-drawer-link" onclick="toggleMobileMenu()">
+        <span>🖼️ v2.0 Preprint &amp; 4× 300-DPI Şekiller</span>
+        <span class="arrow">→</span>
+      </a>
+      <a href="library/index.html" target="_blank" class="mobile-drawer-link">
+        <span>📖 Akademik Kütüphane (24 Kaynak) ↗</span>
+        <span class="arrow">↗</span>
+      </a>
+      <a href="solar_enso_mirror/index.html" target="_blank" class="mobile-drawer-link">
+        <span>🌐 Solar-ENSO 3D Gözlemevi ↗</span>
+        <span class="arrow">↗</span>
+      </a>
+      <a href="renkasha_visualizer/index.html" target="_blank" class="mobile-drawer-link">
+        <span>🎵 53-TET Riemann Görselleştirici ↗</span>
+        <span class="arrow">↗</span>
+      </a>
       <a href="#dokumanlar" class="mobile-drawer-link" onclick="toggleMobileMenu()">
-        <span>📄 Dokümantasyon & PDF Raporlar</span>
+        <span>📄 Dokümantasyon &amp; PDF Raporlar</span>
         <span class="arrow">→</span>
       </a>
       <a href="#ekip" class="mobile-drawer-link" onclick="toggleMobileMenu()">
-        <span>⚙️ Proje Ekibi & İletişim</span>
+        <span>⚙️ Proje Ekibi &amp; İletişim</span>
         <span class="arrow">→</span>
       </a>
       <a href="https://github.com/pcworm/gunes-dili" target="_blank" class="mobile-drawer-link">
@@ -1761,13 +1807,13 @@
 
       <div class="badge-bar">
         <a href="https://doi.org/10.5281/zenodo.25154049" target="_blank" class="badge-pill gold" style="text-decoration:none;">📜 ZENODO v2.0 DOI: 10.5281/zenodo.25154049 ↗</a>
-        <a href="ide/index.html" target="_blank" class="badge-pill gold" style="text-decoration:none;">💻 GÜNEŞ-LANG v1.0 ÇEVRİMİÇİ DERLEYİCİ ↗</a>
+        <a href="#ispatlar" class="badge-pill cyan" style="text-decoration:none;">📐 LEAN 4.21 (73 TEOREM · 0 SORRY)</a>
+        <a href="ide/index.html" target="_blank" class="badge-pill gold" style="text-decoration:none;">💻 SUN-LANG / GÜNEŞ-LANG STUDIO ↗</a>
+        <a href="library/index.html" target="_blank" class="badge-pill" style="text-decoration:none; border-color:rgba(168,85,247,0.5); color:#e9d5ff;">📖 AKADEMİK KÜTÜPHANE (24 ATIF) ↗</a>
         <span class="badge-pill">☀️ GAZİ MUSTAFA KEMAL ATATÜRK (1935)</span>
         <span class="badge-pill">📜 SIR ISAAC NEWTON (1664)</span>
-        <span class="badge-pill cyan">📐 LEAN 4 BİÇİMSEL İSPATLI</span>
-        <span class="badge-pill green">⚡ %100 DFA DETERMINISTIK</span>
-        <span class="badge-pill">🛡️ TÜRKPATENT TR 2026/016285</span>
-        <span class="badge-pill">🛡️ TÜRKPATENT TR 2026/016633</span>
+        <span class="badge-pill green">⚡ %99.28 UD TÜRKÇE · %100 GİDİŞ-DÖNÜŞ</span>
+        <span class="badge-pill">🛡️ TÜRKPATENT TR 2026/016285 &amp; 016633</span>
       </div>
 
       <h1><span>GÜNEŞ DİLİ</span> EKOSİSTEMİ</h1>
@@ -1779,10 +1825,10 @@
       </p>
 
       <div class="hero-cta">
-        <a href="ide/index.html" target="_blank" class="btn btn-gold" style="box-shadow: 0 0 25px rgba(255, 215, 0, 0.5); font-size:15px;">💻 Çevrimiçi Derleyici (Studio) ↗</a>
-        <a href="#gunes-lang-ide" class="btn btn-cyan">⚡ Güneş-Lang Dili</a>
-        <a href="#simulator" class="btn btn-primary">⚡ Hızlı Morfoloji Motoru</a>
-        <a href="gunes_lang_akademik_analiz.html" target="_blank" class="btn btn-secondary">📄 Akademik Analiz ↗</a>
+        <a href="#preprint-v2" class="btn btn-gold" style="box-shadow: 0 0 25px rgba(255, 215, 0, 0.5); font-size:15px;">📜 v2.0 Preprint &amp; 4 Grafik</a>
+        <a href="ide/index.html" target="_blank" class="btn btn-cyan">💻 Studio IDE ↗</a>
+        <a href="#simulator" class="btn btn-primary">⚡ Morfoloji Motoru</a>
+        <a href="library/index.html" target="_blank" class="btn btn-secondary">📖 Kaynak Kütüphanesi (24) ↗</a>
         <a href="https://github.com/pCwOrM/gunes-dili" target="_blank" class="btn btn-secondary">🐙 GitHub Deposu ↗</a>
       </div>
 
@@ -1815,12 +1861,12 @@
         <div class="stat-label">Biçimbilimsel Belirsizlik</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num">1:1</div>
-        <div class="stat-label">Ek / Fonksiyon Biyeksiyonu</div>
+        <div class="stat-num">99.28%</div>
+        <div class="stat-label">UD Türkçe (17.297 Token · %100 Gidiş-Dönüş)</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num">Lean 4</div>
-        <div class="stat-label">Makine Onaylı İspat Modülü</div>
+        <div class="stat-num">73</div>
+        <div class="stat-label">Lean 4.21 Teoremi (0 sorry · CI Yeşil)</div>
       </div>
     </section>
 
@@ -2253,6 +2299,101 @@
         </div>
       </div>
     </section>
+
+    <!-- SUN LANGUAGE v2.0 PREPRINT, EMPIRICAL TELEMETRY & 300-DPI FIGURE GALLERY -->
+    <section id="preprint-v2" style="margin-bottom: 75px;">
+      <div class="section-header">
+        <span class="section-tag" style="background: rgba(255,215,0,0.14); border-color: var(--gold); color: var(--gold-light);">ZENODO v2.0.0 CANLI YAYIN • DOI: 10.5281/zenodo.25154049</span>
+        <h2 class="section-title">🖼️ Sun Language v2.0 Preprint &amp; 300-DPI Bilimsel Şekil Galerisi</h2>
+        <p class="section-desc">
+          6 sayfalık güncel v2.0 makalesinin gerçek deneysel bulguları, 4 yüksek çözünürlüklü (300-DPI) bilimsel şekli ve tek tıkla kopyalanabilir BibTeX atıf künyesi. Büyütmek için herhangi bir şeklin üzerine tıklayabilirsiniz.
+        </p>
+      </div>
+
+      <!-- Empirical Summary Strip -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 14px; margin-bottom: 24px;">
+        <div class="doc-card" style="padding: 16px; border-color: rgba(0,229,255,0.4);">
+          <div style="font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--accent-cyan);">73 Teorem · 0 sorry</div>
+          <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;">4 sıfır-bağımlılık Lean 4.21.0 modülü · CI #print axioms doğrulamalı</div>
+        </div>
+        <div class="doc-card" style="padding: 16px; border-color: rgba(52,211,153,0.4);">
+          <div style="font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: #34d399;">17.297 UD Token</div>
+          <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;">BOUN+IMST: %99.28 geçerli üretim, %100.0 gidiş-dönüş, %94.53 kök geri-alımı</div>
+        </div>
+        <div class="doc-card" style="padding: 16px; border-color: rgba(255,215,0,0.4);">
+          <div style="font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--gold);">5.72 → 1.00</div>
+          <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;">İşlev başına biçim (belirsizlik 2.66 → 1.00; yüzey uzunluğu +%9.0 takası)</div>
+        </div>
+        <div class="doc-card" style="padding: 16px; border-color: rgba(168,85,247,0.4);">
+          <div style="font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: #c084fc;">0.07¢ vs 1.96¢</div>
+          <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;">53-TET saf beşli (31/53) ve Altın Oran (37/53, 4.65¢) sonlu cisim F₅₃</div>
+        </div>
+      </div>
+
+      <!-- 2x2 300-DPI Figure Gallery -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; margin-bottom: 24px;">
+        <figure style="background: rgba(10,14,24,0.92); border: 1px solid rgba(255,215,0,0.25); border-radius: 14px; padding: 14px; margin: 0; cursor: zoom-in;" onclick="openV2Lightbox('assets/v2_figures/fig1_architecture_boundary.png', 'Şekil 1: Sun Language v2.0 Deterministik Morfolojik Boru Hattı ve Tekil CC Sınır Yapısı')">
+          <img src="assets/v2_figures/fig1_architecture_boundary.png" alt="Sun Language v2.0 Architecture and CC Boundary" loading="lazy" style="width: 100%; height: auto; border-radius: 8px; background: #fff;">
+          <figcaption style="font-size: 12.5px; color: #cbd5e1; margin-top: 10px; line-height: 1.45;">
+            <strong style="color: var(--gold);">Şekil 1 (Mimari &amp; CC Sınırı):</strong> Doğal Türkçe girdi → DFA ayrıştırma → tekil <code style="color:var(--accent-cyan);">CC</code> sınır kodu → geri-dönüş ispatı (<code style="color:var(--accent-cyan);">decode_encode_roundtrip</code>).
+          </figcaption>
+        </figure>
+
+        <figure style="background: rgba(10,14,24,0.92); border: 1px solid rgba(52,211,153,0.25); border-radius: 14px; padding: 14px; margin: 0; cursor: zoom-in;" onclick="openV2Lightbox('assets/v2_figures/fig2_empirical_morphology.png', 'Şekil 2: UD Türkçe BOUN+IMST (17.297 Token) Ampirik Değerlendirme ve Allomorfi Çöküşü')">
+          <img src="assets/v2_figures/fig2_empirical_morphology.png" alt="UD Turkish BOUN+IMST Empirical Morphology Results" loading="lazy" style="width: 100%; height: auto; border-radius: 8px; background: #fff;">
+          <figcaption style="font-size: 12.5px; color: #cbd5e1; margin-top: 10px; line-height: 1.45;">
+            <strong style="color: #34d399;">Şekil 2 (UD Türkçe Ampirik Sonuçları):</strong> 17.297 token üzerinde %99.28 geçerli üretim, %100.0 gidiş-dönüş ve 5.72 → 1.00 biçim indirgemesi.
+          </figcaption>
+        </figure>
+
+        <figure style="background: rgba(10,14,24,0.92); border: 1px solid rgba(0,229,255,0.25); border-radius: 14px; padding: 14px; margin: 0; cursor: zoom-in;" onclick="openV2Lightbox('assets/v2_figures/fig3_holder53_vs_12tet.png', 'Şekil 3: 53-TET Sonlu Cisim F_53 vs 12-TET Sent Hatası ve 4 Klasik Türk Makamı')">
+          <img src="assets/v2_figures/fig3_holder53_vs_12tet.png" alt="53-TET vs 12-TET Cent Error and Turkish Makam Wheel" loading="lazy" style="width: 100%; height: auto; border-radius: 8px; background: #fff;">
+          <figcaption style="font-size: 12.5px; color: #cbd5e1; margin-top: 10px; line-height: 1.45;">
+            <strong style="color: var(--accent-cyan);">Şekil 3 (53-TET vs 12-TET):</strong> 3:2, 5:4, 6:5, 7:4 ve Altın Oran (&phi;) sent hataları ile Rast, Hicaz, Hüseyni ve Hüzzam makam çarkı.
+          </figcaption>
+        </figure>
+
+        <figure style="background: rgba(10,14,24,0.92); border: 1px solid rgba(168,85,247,0.25); border-radius: 14px; padding: 14px; margin: 0; cursor: zoom-in;" onclick="openV2Lightbox('assets/v2_figures/fig4_lean4_ecosystem_bridge.png', 'Şekil 4: 73 Teoremli SunLanguage Paketi ve 3.295 Aranabilir Lean 4 Ekosistem Köprüsü')">
+          <img src="assets/v2_figures/fig4_lean4_ecosystem_bridge.png" alt="Lean 4 Proof Suite and 3295 Theorem Ecosystem Bridge" loading="lazy" style="width: 100%; height: auto; border-radius: 8px; background: #fff;">
+          <figcaption style="font-size: 12.5px; color: #cbd5e1; margin-top: 10px; line-height: 1.45;">
+            <strong style="color: #c084fc;">Şekil 4 (Lean 4 Ekosistem Köprüsü):</strong> 73 çekirdek teorem ile 1.642 özgün + 1.653 harici = 3.295 aranabilir 0-sorry havuzu.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 1-Click BibTeX & Direct Preprint Action Bar -->
+      <div style="background: rgba(10,15,28,0.85); border: 1px solid rgba(255,215,0,0.3); border-radius: 14px; padding: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+          <div>
+            <span style="font-family: var(--font-mono); font-size: 11.5px; color: var(--gold); font-weight: 700;">RESMİ ATIF KÜNYESİ (ZENODO v2.0.0 · CC-BY-4.0)</span>
+            <h3 style="font-family: var(--font-display); font-size: 18px; color: #fff; margin: 4px 0 0;">Tek Tıkla BibTeX &amp; Doğrudan Erişim</h3>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="pdf/Sun_Language_v2_WERR_Preprint.pdf" download class="btn btn-gold" style="padding: 8px 16px; font-size: 13px;">📥 v2.0 PDF İndir (6 Sayfa)</a>
+            <a href="https://doi.org/10.5281/zenodo.25154049" target="_blank" class="btn btn-cyan" style="padding: 8px 16px; font-size: 13px;">📜 Zenodo v2.0 (25154049) ↗</a>
+            <a href="library/index.html" target="_blank" class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;">📖 24 Kaynaklı Kütüphane ↗</a>
+            <button type="button" id="copyV2BibBtn" onclick="copyV2Bibtex()" class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px; border-color: rgba(52,211,153,0.5); color: #34d399;">📋 BibTeX Kopyala</button>
+          </div>
+        </div>
+        <pre id="v2BibtexBlock" style="margin: 0; padding: 14px; background: rgba(4,7,14,0.9); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; font-family: var(--font-mono); font-size: 12px; color: #cbd5e1; overflow-x: auto; line-height: 1.5;">@misc{dagli2026sunlanguagev2,
+  author       = {Dagli, Volkan and Dagli, Bekirhan and Dagli, Daghan and Salar, Semih and Dagli, Zerrin},
+  title        = {Sun Language (v2.0): Deterministic Agglutinative Morphology, Machine-Checked Lean 4 Parse Uniqueness, and 53-TET Finite-Field Acoustic Structure},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {2.0.0},
+  doi          = {10.5281/zenodo.25154049},
+  url          = {https://doi.org/10.5281/zenodo.25154049}
+}</pre>
+      </div>
+    </section>
+
+    <!-- Fullscreen Figure Lightbox Modal -->
+    <div id="v2Lightbox" onclick="if(event.target===this) closeV2Lightbox()" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(3,6,14,0.92); backdrop-filter:blur(6px); padding:24px; align-items:center; justify-content:center; flex-direction:column;">
+      <button type="button" onclick="closeV2Lightbox()" aria-label="Kapat" style="position:fixed; top:18px; right:22px; background:rgba(255,215,0,0.16); border:1px solid var(--gold); color:#fff; font-size:20px; width:40px; height:40px; border-radius:999px; cursor:pointer;">✕</button>
+      <img id="v2LightboxImg" src="" alt="" style="max-width:min(94vw, 1280px); max-height:82vh; border-radius:10px; background:#fff; box-shadow:0 20px 60px rgba(0,0,0,0.8);">
+      <div id="v2LightboxCap" style="margin-top:12px; color:#e2e8f0; font-size:14px; text-align:center; max-width:900px;"></div>
+    </div>
 
     <section id="dokumanlar">
       <div class="section-header">
@@ -3305,6 +3446,35 @@
       runEngine();
       drawWheel();
     });
+
+    function openV2Lightbox(src, caption) {
+      const box = document.getElementById('v2Lightbox');
+      const img = document.getElementById('v2LightboxImg');
+      const cap = document.getElementById('v2LightboxCap');
+      if (!box || !img) return;
+      img.src = src;
+      img.alt = caption;
+      if (cap) cap.textContent = caption;
+      box.style.display = 'flex';
+    }
+    function closeV2Lightbox() {
+      const box = document.getElementById('v2Lightbox');
+      if (box) box.style.display = 'none';
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeV2Lightbox();
+    });
+    function copyV2Bibtex() {
+      const el = document.getElementById('v2BibtexBlock');
+      const btn = document.getElementById('copyV2BibBtn');
+      if (!el) return;
+      navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+        if (!btn) return;
+        const prev = btn.textContent;
+        btn.textContent = '✓ Kopyalandı!';
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      });
+    }
   </script>
   <script src="enhance.js" defer></script>
 </body>

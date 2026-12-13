@@ -81,8 +81,9 @@
     <div class="topbar">
       <a href="../index.html">&larr; Back to Sun Language Portal</a>
       <div style="display:flex; gap:16px; flex-wrap:wrap;">
+        <a href="../pdf/Sun_Language_v2_WERR_Preprint.pdf" target="_blank">v2.0 Preprint PDF &nearr;</a>
+        <a href="https://doi.org/10.5281/zenodo.25154049" target="_blank">Zenodo v2.0 (25154049) &nearr;</a>
         <a href="https://github.com/pCwOrM/gunes-dili/blob/main/zenodo_package/references.bib" target="_blank">Full references.bib &nearr;</a>
-        <a href="https://github.com/pCwOrM/gunes-dili/blob/main/docs/SUN_LANGUAGE_THEORY_LITERATURE_LIBRARY.md" target="_blank">Markdown Library &nearr;</a>
         <a href="https://github.com/pCwOrM/gunes-dili/blob/main/README_EN.md" target="_blank">README (EN) &nearr;</a>
       </div>
     </div>
@@ -100,25 +101,30 @@
       all parse uniqueness claims are strictly machine-checked in Lean 4.21.0 (<strong>73 theorems, 0 sorry, 0 custom axioms</strong>).
     </div>
 
+    <div style="margin-bottom: 14px;">
+      <input id="refSearch" type="search" placeholder="Search 24 verified references by author, title, year, or keyword (e.g., Aytürk, Holder, Lean 4, BOUN, 1935)..." style="width:100%; padding:11px 16px; border-radius:10px; border:1px solid rgba(255,215,0,0.28); background:rgba(13,19,36,0.92); color:#fff; font-size:14px; outline:none;">
+    </div>
+
     <div class="filters" id="filters">
-      <button class="fbtn active" data-cat="all">All (20)</button>
-      <button class="fbtn" data-cat="primary">Primary 1935-37 (2)</button>
-      <button class="fbtn" data-cat="intl">International Studies (8)</button>
-      <button class="fbtn" data-cat="turkish">Turkish Philology (3)</button>
-      <button class="fbtn" data-cat="acoustics">53-TET &amp; Makam (4)</button>
-      <button class="fbtn" data-cat="formal">Formal &amp; Lean 4 (5)</button>
+      <button class="fbtn active" data-cat="all">All</button>
+      <button class="fbtn" data-cat="primary">Primary 1664-1937</button>
+      <button class="fbtn" data-cat="intl">International Studies</button>
+      <button class="fbtn" data-cat="turkish">Turkish Philology</button>
+      <button class="fbtn" data-cat="acoustics">53-TET &amp; Makam</button>
+      <button class="fbtn" data-cat="formal">Formal, UD &amp; Lean 4</button>
     </div>
 
     <div class="grid" id="refGrid"></div>
 
     <footer>
       <span>WERR Collaborative Research Group · Anadolu University · Mersin University · Toros University · ITouch Systems (Cukurova University Technopark)</span>
-      <span>Zenodo Concept DOI: <a href="https://doi.org/10.5281/zenodo.23273005" target="_blank" style="color:var(--gold);">10.5281/zenodo.23273005</a></span>
+      <span>Zenodo v2.0 DOI: <a href="https://doi.org/10.5281/zenodo.25154049" target="_blank" style="color:var(--gold);">10.5281/zenodo.25154049</a> · Concept: <a href="https://doi.org/10.5281/zenodo.23273005" target="_blank" style="color:var(--cyan);">10.5281/zenodo.23273005</a></span>
     </footer>
   </div>
 
   <script>
     const REFS = [
+      { key: "newton1664universall", cat: "primary", year: 1664, authors: "Isaac Newton", title: "Of an Universall Language", venue: "Trinity College, Cambridge, MS Add. 4000 (fols. 1r-14v)", note: "Early 17th-century phonetic and systematic universal language manuscript preserved for comparative archival context.", url: "", bib: "@unpublished{newton1664universall, author={Newton, Isaac}, title={Of an Universall Language}, note={Trinity College, Cambridge, MS Add. 4000}, year={1664}}" },
       { key: "kvergic1935", cat: "primary", year: 1935, authors: "Hermann Feodor Kvergić", title: "La psychologie de quelques éléments des langues turques", venue: "Unpublished Vienna manuscript sent to Mustafa Kemal Atatürk", note: "Direct archival catalyst for the Ankara formulation of Sun-Language Theory.", url: "", bib: "@unpublished{kvergic1935, author={Kvergi{\\'c}, Hermann Feodor}, title={La psychologie de quelques {\\'e}l{\\'e}ments des langues turques}, year={1935}}" },
       { key: "tdk1937kurultay", cat: "primary", year: 1937, authors: "Türk Dil Kurumu", title: "Üçüncü Türk Dil Kurultayı: Tezler, Müzakere Zabıtları", venue: "Istanbul: Devlet Basımevi", note: "Primary proceedings of the August 1936 Third Turkish Language Congress.", url: "", bib: "@book{tdk1937kurultay, author={{T{\\\"u}rk Dil Kurumu}}, title={{\\\"U}{\\c{c}}{\\\"u}nc{\\\"u} T{\\\"u}rk Dil Kurultay{\\i}: Tezler, M{\\\"u}zakere Zab{\\i}tlar{\\i}}, publisher={Devlet Bas{\\i}mevi}, address={Istanbul}, year={1937}}" },
       { key: "heyd1954", cat: "intl", year: 1954, authors: "Uriel Heyd", title: "Language Reform in Modern Turkey", venue: "Jerusalem: The Israel Oriental Society (Oriental Notes and Studies, No. 5)", note: "Foundational early Western monograph documenting the Turkish language reform and Sun-Language Theory.", url: "", bib: "@book{heyd1954, author={Heyd, Uriel}, title={Language Reform in Modern Turkey}, publisher={The Israel Oriental Society}, address={Jerusalem}, year={1954}}" },
@@ -126,7 +132,7 @@
       { key: "laut2000", cat: "intl", year: 2000, authors: "Jens Peter Laut", title: "Das Türkische als Ursprache? Sprachwissenschaftliche Theorien in der Zeit des erwachenden türkischen Nationalismus", venue: "Wiesbaden: Harrassowitz", note: "Comprehensive Turcological dissection of early Republican linguistic theories.", url: "", bib: "@book{laut2000, author={Laut, Jens Peter}, title={Das T{\\\"u}rkische als Ursprache?}, publisher={Harrassowitz}, address={Wiesbaden}, year={2000}}" },
       { key: "laut2002", cat: "intl", year: 2002, authors: "Jens Peter Laut", title: "Noch einmal zu Dr. Kvergić", venue: "Turkic Languages, Vol. 6, pp. 120-133", note: "Archival reassessment of Dr. H. F. Kvergić's role and historiography.", url: "", bib: "@article{laut2002, author={Laut, Jens Peter}, title={Noch einmal zu Dr. Kvergi{\\'c}}, journal={Turkic Languages}, volume={6}, pages={120--133}, year={2002}}" },
       { key: "ayturk2004", cat: "intl", year: 2004, authors: "İlker Aytürk", title: "Turkish Linguists against the West: The Origins of Linguistic Nationalism in Atatürk's Turkey", venue: "Middle Eastern Studies, Vol. 40, No. 6, pp. 1-25", note: "Institutional and intellectual history of 1930s Turkish linguistic theories.", url: "https://doi.org/10.1080/0026320042000282856", bib: "@article{ayturk2004, author={Ayt{\\\"u}rk, {\\.I}lker}, title={Turkish Linguists against the West: The Origins of Linguistic Nationalism in Atat{\\\"u}rk's Turkey}, journal={Middle Eastern Studies}, volume={40}, number={6}, pages={1--25}, year={2004}, doi={10.1080/0026320042000282856}}" },
-      { key: "ayturk2009", cat: "intl", year: 2009, authors: "İlker Aytürk", title: "H. F. Kvergić and the Sun-Language Theory", venue: "Zeitschrift der Deutschen Morgenländischen Gesellschaft (ZDMG), Vol. 159, No. 1, pp. 23-44", note: "Definitive archival study tracing Kvergić's Vienna manuscript to Ankara.", url: "https://www.jstor.org/stable/10.13173/zeitdeutmorggese.159.1.0023", bib: "@article{ayturk2009, author={Ayt{\\\"u}rk, {\\.I}lker}, title={H. F. Kvergi{\\'c} and the Sun-Language Theory}, journal={Zeitschrift der Deutschen Morgenl{\\\"a}ndischen Gesellschaft}, volume={159}, number={1}, pages={23--44}, year={2009}, doi={10.13173/zeitdeutmorggese.159.1.0023}}" },
+      { key: "ayturk2009", cat: "intl", year: 2009, authors: "İlker Aytürk", title: "H. F. Kvergić and the Sun-Language Theory", venue: "Zeitschrift der Deutschen Morgenländischen Gesellschaft (ZDMG), Vol. 159, No. 1, pp. 23-44", note: "Definitive archival study tracing Kvergić's Vienna manuscript to Ankara.", url: "https://www.jstor.org/stable/10.13173/zeitdeutmorggese.159.1.0023", bib: "@article{ayturk2009, author={Ayt{\\\"u}rk, {\\.I}lker}, title={H. F. Kvergi{\\'c} and the Sun-Language Theory}, journal={Zeitschrift der Deutschen Morgenl{\\\"a}ndischen Gesellschaft}, volume={159}, number={1}, pages={23--44}, year={2009}, url={https://www.jstor.org/stable/10.13173/zeitdeutmorggese.159.1.0023}}" },
       { key: "sampanis2025", cat: "intl", year: 2025, authors: "Konstantinos Sampanis & Dilara Kaplan", title: "Greek and Turkish linguistic nationalism in language and history coursebooks: A comparative study", venue: "Pedagogical Linguistics (April 2025)", note: "Recent comparative analysis of historical linguistic narratives in education.", url: "https://doi.org/10.1075/pl.24004.sam", bib: "@article{sampanis2025, author={Sampanis, Konstantinos and Kaplan, Dilara}, title={Greek and Turkish linguistic nationalism in language and history coursebooks: A comparative study}, journal={Pedagogical Linguistics}, year={2025}, doi={10.1075/pl.24004.sam}}" },
       { key: "sinitsyn2026", cat: "intl", year: 2026, authors: "Fedor Sinitsyn", title: "Turkish 'Sun Language Theory:' Soviet Influence and Soviet Reaction, 1932-1936", venue: "Journal of Balkan and Near Eastern Studies (January 2026)", note: "Archival analysis of Nikolai Marr's Soviet linguistics and the 1932-1936 Turkish Sun-Language Theory.", url: "https://doi.org/10.1080/19448953.2026.2612661", bib: "@article{sinitsyn2026, author={Sinitsyn, Fedor}, title={Turkish `Sun Language Theory:' Soviet Influence and Soviet Reaction, 1932--1936}, journal={Journal of Balkan and Near Eastern Studies}, year={2026}, doi={10.1080/19448953.2026.2612661}}" },
       { key: "levend1972", cat: "turkish", year: 1972, authors: "Agâh Sırrı Levend", title: "Türk Dilinde Gelişme ve Sadeleşme Evreleri", venue: "Ankara: Türk Dil Kurumu Yayınları (1st ed. 1949)", note: "First-hand documentary chronicle of Turkish language reform and the Third Congress.", url: "", bib: "@book{levend1972, author={Levend, Ag{\\^a}h S{\\i}rr{\\i}}, title={T{\\\"u}rk Dilinde Geli{\\c{s}}me ve Sadele{\\c{s}}me Evreleri}, publisher={T{\\\"u}rk Dil Kurumu Yay{\\i}nlar{\\i}}, address={Ankara}, year={1972}}" },
@@ -139,14 +145,37 @@
       { key: "chomsky1956", cat: "formal", year: 1956, authors: "Noam Chomsky", title: "Three models for the description of language", venue: "IRE Transactions on Information Theory, Vol. 2, No. 3, pp. 113-124", note: "Formal Type-3 regular grammar and finite-state automaton foundation.", url: "https://doi.org/10.1109/TIT.1956.1056813", bib: "@article{chomsky1956, author={Chomsky, Noam}, title={Three models for the description of language}, journal={IRE Transactions on Information Theory}, volume={2}, number={3}, pages={113--124}, year={1956}, doi={10.1109/TIT.1956.1056813}}" },
       { key: "oflazer1994twolevel", cat: "formal", year: 1994, authors: "Kemal Oflazer", title: "Two-level description of Turkish morphology", venue: "Literary and Linguistic Computing, Vol. 9, No. 2, pp. 137-148", note: "Landmark finite-state computational description of Turkish morphotactics.", url: "https://doi.org/10.1093/llc/9.2.137", bib: "@article{oflazer1994twolevel, author={Oflazer, Kemal}, title={Two-level description of Turkish morphology}, journal={Literary and Linguistic Computing}, volume={9}, number={2}, pages={137--148}, year={1994}, doi={10.1093/llc/9.2.137}}" },
       { key: "sak2008turkish", cat: "formal", year: 2008, authors: "Haşim Sak, Tunga Güngör & Murat Saraçlar", title: "Turkish Language Resources: Morphological Parser, Morphological Disambiguator and Web Corpus", venue: "GoTAL 2008, LNCS 5221, pp. 417-427", note: "Benchmark highlighting natural Turkish morphological ambiguity and disambiguation.", url: "https://doi.org/10.1007/978-3-540-85287-2_40", bib: "@inproceedings{sak2008turkish, author={Sak, Ha{\\c{s}}im and G{\\\"u}ng{\\\"o}r, Tunga and Sara{\\c{c}}lar, Murat}, title={Turkish Language Resources: Morphological Parser, Morphological Disambiguator and Web Corpus}, booktitle={GoTAL 2008}, pages={417--427}, year={2008}, doi={10.1007/978-3-540-85287-2_40}}" },
-      { key: "moura2021lean4", cat: "formal", year: 2021, authors: "Leonardo de Moura & Sebastian Ullrich", title: "The Lean 4 Theorem Prover and Programming Language", venue: "CADE 28, LNCS 12699, pp. 625-635", note: "Dependent type-theoretic proof assistant certifying all 73 Sun Language v2.0 theorems.", url: "https://doi.org/10.1007/978-3-030-79876-5_37", bib: "@inproceedings{moura2021lean4, author={de Moura, Leonardo and Ullrich, Sebastian}, title={The Lean 4 Theorem Prover and Programming Language}, booktitle={CADE 28}, pages={625--635}, year={2021}, doi={10.1007/978-3-030-79876-5_37}}" }
+      { key: "moura2021lean4", cat: "formal", year: 2021, authors: "Leonardo de Moura & Sebastian Ullrich", title: "The Lean 4 Theorem Prover and Programming Language", venue: "CADE 28, LNCS 12699, pp. 625-635", note: "Dependent type-theoretic proof assistant certifying all 73 Sun Language v2.0 theorems.", url: "https://doi.org/10.1007/978-3-030-79876-5_37", bib: "@inproceedings{moura2021lean4, author={de Moura, Leonardo and Ullrich, Sebastian}, title={The Lean 4 Theorem Prover and Programming Language}, booktitle={CADE 28}, pages={625--635}, year={2021}, doi={10.1007/978-3-030-79876-5_37}}" },
+      { key: "turk2022boun", cat: "formal", year: 2022, authors: "Utku Türk, Furkan Atmaca, Şaziye Betül Özateş, Gözde Berk, Seyyit Talha Bedir, Abdullatif Köksal, Balkız Öztürk Başaran, Tunga Güngör & Arzucan Özgür", title: "Resources for Turkish Dependency Parsing: Introducing the BOUN Treebank and the BoAT Annotation Tool", venue: "Language Resources and Evaluation, Vol. 56, pp. 259-307", note: "Universal Dependencies Turkish benchmark treebank used in Sun Language v2.0 empirical evaluation (17,297 tokens).", url: "https://universaldependencies.org/", bib: "@article{turk2022boun, author={T{\\\"u}rk, Utku and Atmaca, Furkan and {\\\"O}zate{\\c{s}}, {\\c{S}}aziye Bet{\\\"u}l and others}, title={Resources for Turkish Dependency Parsing: Introducing the BOUN Treebank and the BoAT Annotation Tool}, journal={Language Resources and Evaluation}, volume={56}, pages={259--307}, year={2022}}" },
+      { key: "dagli2026sunlanguagev2", cat: "formal", year: 2026, authors: "Volkan Dagli, Bekirhan Dagli, Daghan Dagli, Semih Salar & Zerrin Dagli", title: "Sun Language (v2.0): Deterministic Agglutinative Morphology, Machine-Checked Lean 4 Parse Uniqueness, and 53-TET Finite-Field Acoustic Structure", venue: "Zenodo Preprint v2.0.0 (73 Lean 4.21.0 Theorems, 0 sorry)", note: "Current release of this repository with 4 zero-dependency Lean 4 modules, UD Turkish evaluation, and 53-TET finite-field proofs.", url: "https://doi.org/10.5281/zenodo.25154049", bib: "@misc{dagli2026sunlanguagev2, author={Dagli, Volkan and Dagli, Bekirhan and Dagli, Daghan and Salar, Semih and Dagli, Zerrin}, title={Sun Language (v2.0): Deterministic Agglutinative Morphology, Machine-Checked Lean 4 Parse Uniqueness, and 53-TET Finite-Field Acoustic Structure}, month=dec, year={2026}, publisher={Zenodo}, version={2.0.0}, doi={10.5281/zenodo.25154049}, url={https://doi.org/10.5281/zenodo.25154049}}" }
     ];
 
-    const CAT_LABELS = { primary: "PRIMARY 1935-37", intl: "INTERNATIONAL", turkish: "TURKISH PHILOLOGY", acoustics: "53-TET & MAKAM", formal: "FORMAL & LEAN 4" };
+    const CAT_LABELS = { primary: "PRIMARY 1664-1937", intl: "INTERNATIONAL", turkish: "TURKISH PHILOLOGY", acoustics: "53-TET & MAKAM", formal: "FORMAL, UD & LEAN 4" };
+    let currentCat = "all";
+    let currentQuery = "";
+
+    function updateFilterCounts() {
+      document.querySelectorAll(".fbtn").forEach(btn => {
+        const c = btn.dataset.cat;
+        const base = btn.textContent.replace(/\s*\(\d+\)$/, "");
+        const n = c === "all" ? REFS.length : REFS.filter(r => r.cat === c).length;
+        btn.textContent = `${base} (${n})`;
+      });
+    }
 
     function render(filter) {
       const grid = document.getElementById("refGrid");
-      const items = filter === "all" ? REFS : REFS.filter(r => r.cat === filter);
+      const q = currentQuery.trim().toLowerCase();
+      let items = filter === "all" ? REFS : REFS.filter(r => r.cat === filter);
+      if (q) {
+        items = items.filter(r =>
+          `${r.authors} ${r.title} ${r.venue} ${r.note} ${r.year} ${r.key}`.toLowerCase().includes(q)
+        );
+      }
+      if (!items.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--muted);">No matching references found for "${q}".</div>`;
+        return;
+      }
       grid.innerHTML = items.map(r => `
         <article class="ref-card">
           <div class="ref-meta">
@@ -179,10 +208,20 @@
       btn.addEventListener("click", () => {
         document.querySelectorAll(".fbtn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        render(btn.dataset.cat);
+        currentCat = btn.dataset.cat;
+        render(currentCat);
       });
     });
 
+    const searchEl = document.getElementById("refSearch");
+    if (searchEl) {
+      searchEl.addEventListener("input", (e) => {
+        currentQuery = e.target.value || "";
+        render(currentCat);
+      });
+    }
+
+    updateFilterCounts();
     render("all");
   </script>
 </body>
