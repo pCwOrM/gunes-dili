@@ -2084,46 +2084,42 @@
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:18px;">
         <!-- Teorem 1 -->
         <div class="lean-code-card">
-          <div style="color:var(--gold); font-weight:700; margin-bottom:6px;">Aksiyom 1: 1 Ek = 1 Biçim = 1 İşlev (İnjektiflik)</div>
-          <span class="lean-keyword">theorem</span> <span class="lean-ident">suffix_form_injective</span> (s1 s2 : SuffixForm) :<br>
-          &nbsp;&nbsp;s1 = s2 ↔ (s1.family = s2.family ∧ s1.member = s2.member) := <span class="lean-keyword">by</span><br>
-          &nbsp;&nbsp;<span class="lean-tactic">constructor</span><br>
-          &nbsp;&nbsp;· <span class="lean-tactic">intro</span> h; <span class="lean-tactic">rw</span> [h]; <span class="lean-tactic">exact</span> ⟨rfl, rfl⟩<br>
-          &nbsp;&nbsp;· <span class="lean-tactic">rintro</span> ⟨hfam, hmem⟩; <span class="lean-tactic">cases</span> s1; <span class="lean-tactic">cases</span> s2; ...<br>
-          <span class="lean-comment">-- Allomorfi ve biçimbilimsel çakışma kesin olarak sıfırlandı.</span>
+          <div style="color:var(--gold); font-weight:700; margin-bottom:6px;">Teorem 1 (v2.0): Kurucu Sıfır-Belirsizlik Geri-Dönüş İspatı (Morphology.lean)</div>
+          <span class="lean-keyword">theorem</span> <span class="lean-ident">decode_encode_roundtrip</span> (r : CanonicalRoot) (ss : List Suffix) :<br>
+          &nbsp;&nbsp;decodeWord (encodeWord r ss) = some (r.phonemes, ss) := <span class="lean-keyword">by</span><br>
+          &nbsp;&nbsp;<span class="lean-tactic">cases</span> ss <span class="lean-keyword">with</span><br>
+          &nbsp;&nbsp;| nil => <span class="lean-tactic">rw</span> [List.append_nil, splitAtFirstCC_no_cc ...]; <span class="lean-tactic">rfl</span><br>
+          &nbsp;&nbsp;| cons s rest => <span class="lean-tactic">rw</span> [splitAtFirstCC_at_junction ..., decode_encode_suffixes]<br>
+          <span class="lean-comment">-- Her geçerli kelime tekil olarak çözülür (0 sorry, 0 özel aksiyom, Lean 4.21.0).</span>
         </div>
 
         <!-- Teorem 2 -->
         <div class="lean-code-card">
-          <div style="color:var(--gold); font-weight:700; margin-bottom:6px;">Teorem 2: Tek Ünsüz Kümesi Sınır Teoremi</div>
-          <span class="lean-keyword">theorem</span> <span class="lean-ident">suffix_chain_zero_clusters</span> (n : Nat) :<br>
-          &nbsp;&nbsp;countConsonantClusters (suffixChain n) = 0 := <span class="lean-keyword">by</span><br>
-          &nbsp;&nbsp;<span class="lean-tactic">induction</span> n <span class="lean-keyword">with</span><br>
-          &nbsp;&nbsp;| zero => <span class="lean-tactic">rfl</span><br>
-          &nbsp;&nbsp;| succ m ih => ... <span class="lean-tactic">exact</span> ih<br>
-          <span class="lean-comment">-- w = K·E₁...Eₙ kelimesinde TAM BİR TEK KK kümesi vardır (sınır mutlak tekildir).</span>
+          <div style="color:var(--gold); font-weight:700; margin-bottom:6px;">Teorem 2 (v2.0): Tüm n ≥ 1 Ekler İçin Tam-1 Ünsüz Kümesi Sınırı</div>
+          <span class="lean-keyword">theorem</span> <span class="lean-ident">suffixed_word_exact_one_cc</span> (r : CanonicalRoot) (s : Suffix) (ss : List Suffix) :<br>
+          &nbsp;&nbsp;countCC (encodeWord r (s :: ss)) = 1 := <span class="lean-keyword">by</span><br>
+          &nbsp;&nbsp;<span class="lean-tactic">rw</span> [countCC_append, r.no_internal_cc, encodeSuffixes_zero_cc]<br>
+          &nbsp;&nbsp;<span class="lean-tactic">rw</span> [encodeSuffixes_head, hcc]; <span class="lean-tactic">rfl</span><br>
+          <span class="lean-comment">-- Kök-ek birleşiminde kesin olarak TAM BİR CC sınırı oluşur; DFA geçişi tekildir.</span>
         </div>
 
         <!-- Teorem 3 -->
         <div class="lean-code-card">
-          <div style="color:var(--gold); font-weight:700; margin-bottom:6px;">Teorem 1: DFA Geçiş Tekilliği (|δ(s, e)| ≤ 1)</div>
-          <span class="lean-keyword">theorem</span> <span class="lean-ident">dfa_transition_uniqueness</span> {α : Type} (res : TransitionResult α) :<br>
-          &nbsp;&nbsp;<span class="lean-keyword">match</span> res <span class="lean-keyword">with</span><br>
-          &nbsp;&nbsp;| TransitionResult.Next _ => True<br>
-          &nbsp;&nbsp;| TransitionResult.Reject => True := <span class="lean-keyword">by</span><br>
-          &nbsp;&nbsp;<span class="lean-tactic">cases</span> res &lt;;&gt; <span class="lean-tactic">trivial</span><br>
-          <span class="lean-comment">-- Durum makinesinde dallanma ve belirsizlik matematiksel olarak imkânsızdır.</span>
+          <div style="color:var(--gold); font-weight:700; margin-bottom:6px;">Teorem 3 (v2.0): 53-TET Sonlu Cisim F₅₃ Üreteç &amp; Pisagor Kapanışı (Holder53Field.lean)</div>
+          <span class="lean-keyword">theorem</span> <span class="lean-ident">fifth_generates_all_53</span> (k : Nat) (hk : k &lt; 53) :<br>
+          &nbsp;&nbsp;(31 * ((12 * k) % 53)) % 53 = k := <span class="lean-keyword">by</span> ...<br>
+          <span class="lean-keyword">theorem</span> <span class="lean-ident">holder53_pythagorean_closure_upper</span> : 1000 * (3 ^ 53) &lt; 1003 * (2 ^ 84) := <span class="lean-keyword">by</span> <span class="lean-tactic">decide</span><br>
+          <span class="lean-comment">-- 53 asal (F₅₃); tam beşli 31/53 (&lt;0.1c) ve Altın Oran 37/53 (~4.5c) tüm çemberi üretir.</span>
         </div>
 
         <!-- Teorem 4 -->
         <div class="lean-code-card">
-          <div style="color:var(--gold); font-weight:700; margin-bottom:6px;">Teorem 5: 53-Holder Koması Ayrık Faz İzdüşümü</div>
-          <span class="lean-keyword">theorem</span> <span class="lean-ident">holder_comma_phase_distinct</span> (k1 k2 : Nat)<br>
-          &nbsp;&nbsp;(h1 : k1 &lt; 53) (h2 : k2 &lt; 53) (hne : k1 ≠ k2) :<br>
-          &nbsp;&nbsp;k1 % 53 ≠ k2 % 53 := <span class="lean-keyword">by</span><br>
-          &nbsp;&nbsp;<span class="lean-tactic">rw</span> [Nat.mod_eq_of_lt h1, Nat.mod_eq_of_lt h2]<br>
-          &nbsp;&nbsp;<span class="lean-tactic">exact</span> hne<br>
-          <span class="lean-comment">-- 53 ek ailesinin hiçbiri karmaşık faz düzleminde çakışmaz.</span>
+          <div style="color:var(--gold); font-weight:700; margin-bottom:6px;">Teorem 4 (v2.0): WERR &amp; lean-tr-law Ekosistem Köprüsü (73 Teorem, 0 sorry)</div>
+          <span class="lean-keyword">theorem</span> <span class="lean-ident">legal_morph_token_unambiguous</span> (t1 t2 : LegalMorphToken)<br>
+          &nbsp;&nbsp;(h : encodeLegalToken t1 = encodeLegalToken t2) :<br>
+          &nbsp;&nbsp;t1.statuteId = t2.statuteId ∧ t1.articleNo = t2.articleNo ∧<br>
+          &nbsp;&nbsp;t1.root.phonemes = t2.root.phonemes ∧ t1.suffixes = t2.suffixes := <span class="lean-keyword">by</span> ...<br>
+          <span class="lean-comment">-- 4 modülde 73 teorem | CI #print axioms: yalnızca [Classical.choice, Quot.sound, propext].</span>
         </div>
       </div>
     </section>
@@ -2286,13 +2282,13 @@
           <span class="doc-link-text">Günlüğü İncele ↗</span>
         </a>
 
-        <a href="https://github.com/pCwOrM/gunes-dili/blob/main/docs/SUN_LANGUAGE_THEORY_LITERATURE_LIBRARY.md" target="_blank" class="doc-card" style="border-color:rgba(168,85,247,0.45);">
+        <a href="library/index.html" target="_blank" class="doc-card" style="border-color:rgba(168,85,247,0.45);">
           <div>
             <div class="doc-icon">📖</div>
             <h3>Sun-Language Theory Kütüphanesi</h3>
-            <p>1935–2026 uluslararası hakemli literatür (Heyd, Lewis, Laut, Aytürk, Sampanis 2025, Sinitsyn 2026, Levend, Korkmaz) ve hazır BibTeX arşivi.</p>
+            <p>1694–2026 uluslararası hakemli literatür (Heyd, Lewis, Laut, Aytürk, Sampanis 2025, Sinitsyn 2026, Holder, Oflazer) ve tek tıkla BibTeX arşivi.</p>
           </div>
-          <span class="doc-link-text" style="color:#c084fc;">Kaynak Kütüphanesini Aç ↗</span>
+          <span class="doc-link-text" style="color:#c084fc;">Etkileşimli Kütüphaneyi Aç ↗</span>
         </a>
 
         <a href="https://github.com/pCwOrM/gunes-dili/blob/main/docs/LOGO_FELSEFESI_VE_TEKNIK_ACIKLAMASI.md" target="_blank" class="doc-card">
@@ -2485,8 +2481,8 @@
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; margin-bottom: 24px;">
         <div class="doc-card" style="padding: 16px; border-color: rgba(0,229,255,0.35);">
-          <div style="font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--accent-cyan);">1.461 + 1.653 = 3.114</div>
-          <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;">Lean 4 Teoremi (15 Suite · 95 Dosya · 0 sorry + 4 Harici Aksiyomsız Kütüphane)</div>
+          <div style="font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--accent-cyan);">1.526 + 1.653 = 3.179</div>
+          <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;">Lean 4 Teoremi (15 Suite · 98 Dosya · 0 sorry + 4 Harici Aksiyomsız Kütüphane)</div>
         </div>
         <div class="doc-card" style="padding: 16px; border-color: rgba(255,215,0,0.35);">
           <div style="font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--gold);">230 Eğri · 30× #1</div>
@@ -2544,8 +2540,8 @@
               <td style="padding: 9px 8px;"><a href="https://github.com/pCwOrM/integer-mult-bounds" target="_blank" style="color:#94a3b8;">integer-mult-bounds ↗</a></td>
             </tr>
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-              <td style="padding: 9px 8px; font-weight: 600; color: var(--gold);">Paper 11: Güneş Dili</td>
-              <td style="padding: 9px 8px;">Deterministik Morfoloji, 53 Hölder Koması &amp; Lean 4 (8 thm, 0 sorry)</td>
+              <td style="padding: 9px 8px; font-weight: 600; color: var(--gold);">Paper 11: Sun Language (Güneş Dili v2.0)</td>
+              <td style="padding: 9px 8px;">Deterministik Morfoloji, 53-TET Cisim F₅₃ &amp; Lean 4 (73 thm, 0 sorry, CI Yeşil)</td>
               <td style="padding: 9px 8px;"><a href="https://doi.org/10.5281/zenodo.23273005" target="_blank" style="color:var(--gold);">Concept 23273005</a> · <a href="https://doi.org/10.5281/zenodo.23273006" target="_blank" style="color:var(--gold);">v1: 23273006</a></td>
               <td style="padding: 9px 8px;"><a href="https://github.com/pCwOrM/gunes-dili" target="_blank" style="color:var(--gold);">gunes-dili ↗</a></td>
             </tr>

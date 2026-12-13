@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sun-language-gunes-dili"
+version = "2.0.0"
+description = "Sun Language (Gunes Dili): Deterministic Morphology, 53-TET Acoustic Field, Sun-Lang Compiler & Lean 4 Verification"
+readme = "README_EN.md"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

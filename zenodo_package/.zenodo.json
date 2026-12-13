@@ -1,48 +1,47 @@
 {
-  "title": "Güneş Dili: Deterministic Morpho-Semantic Tokenization, Machine-Checked Lean 4 Verification, and Bio-Synthetic Neural Resonance in the WERR Corpus",
+  "title": "Sun Language (v2.0): Deterministic Agglutinative Morphology, Machine-Checked Lean 4 Parse Uniqueness, and 53-TET Finite-Field Acoustic Structure",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-10-10",
+  "publication_date": "2026-12-13",
+  "version": "2.0.0",
   "creators": [
     {
-      "name": "Dağlı, Volkan",
-      "affiliation": "Anadolu University & ITouch Systems, Çukurova Üniversitesi Teknokent, Türkiye",
+      "name": "Dagli, Volkan",
+      "affiliation": "Anadolu University; ITouch Systems",
       "orcid": "0009-0000-1587-8703"
     },
     {
-      "name": "Dağlı, Bekirhan",
-      "affiliation": "ITouch Systems, Çukurova Üniversitesi Teknokent, Türkiye"
+      "name": "Dagli, Bekirhan",
+      "affiliation": "ITouch Systems"
     },
     {
-      "name": "Dağlı, Dağhan",
-      "affiliation": "Toros Science High School, Mersin Education Foundation (Toros University), Türkiye",
+      "name": "Dagli, Daghan",
+      "affiliation": "Toros University",
       "orcid": "0009-0003-2492-8313"
     },
     {
       "name": "Salar, Semih",
-      "affiliation": "ITouch Systems, Çukurova Üniversitesi Teknokent, Türkiye"
+      "affiliation": "ITouch Systems"
     },
     {
-      "name": "Dağlı, Zerrin",
-      "affiliation": "Mersin University & Yusuf Kalkavan Anatolian High School, Türkiye",
+      "name": "Dagli, Zerrin",
+      "affiliation": "Mersin University",
       "orcid": "0000-0001-9490-6425"
     }
   ],
-  "description": "<p>Contemporary Natural Language Processing (NLP) fundamentally relies on stochastic subword tokenization algorithms (Byte-Pair Encoding, WordPiece, Unigram) that introduce boundary fragmentation, linguistic non-compositionality, and out-of-vocabulary hallucinations, requiring massive parameter banks and high-latency GPU memory bandwidth. Here, we present <b>Güneş Dili</b>: a deterministic, zero-hallucination morpho-semantic tokenization framework grounded in atomic phonosemantic primitives, machine-certified in the <b>Lean 4 interactive theorem prover</b>, and integrated directly into the bio-synthetic neural resonance substrates of the <b>WERR (Waves &amp; Errors Reflex Resonator)</b> corpus.</p><p><b>Archival Foundations &amp; Historical Lineage:</b> The framework formally formalizes two foundational historical lineages preserved as primary archival manuscripts in the open-access repository: (1) <b>Sir Isaac Newton's 1664 Cambridge Trinity College Notebook</b> (<code>archive/newton_1664_universal_language/</code>, Cambridge MS Add. 3996) on phonetic articulatory physics and universal language tables; and (2) <b>Gazi Mustafa Kemal Atatürk's 1935 Working Manuscripts &amp; Root Matrices</b> (<code>archive/ataturk_1935_gunes_dil/</code>, 1–53 Nöbet Defteri) on radial phonosemantic expansion.</p><p>By defining agglutinative morphotactics as a deterministic finite-state transducer operating over an invariant root algebra, Güneş Dili achieves <b>100.0% lexical parse fidelity</b> with strict linear complexity <i>O(L)</i>, processing over <b>1,200,000 tokens/second</b> on a single CPU core with <b>0 Bytes VRAM overhead</b>.</p><p><b>Machine-Checked Formal Verification:</b> The core formal properties—including uniqueness of deterministic decomposition, terminating length-decreasing reduction, semantic kernel conservation, and vowel harmony invariant preservation—are verified in Lean 4 without non-standard axioms (<code>GunesDiliProof.lean</code>).</p><p><b>Neuromorphic Bio-Synthetic Resonance:</b> Anchored under the dual patent priority umbrellas of the WERR decision architecture (<b>TÜRKPATENT TR 2026/016285</b>) and the WerrSoma whole-brain connectome interface (<b>TÜRKPATENT TR 2026/016633</b>), phonetic and morphemic tokens are directly mapped to the 1,024-pin WERR coprocessor and projected into the Ellipsoid Body (EB) heading compass and bilateral Mushroom Bodies (MB) of the 158,262-neuron <i>Drosophila melanogaster</i> connectome (Princeton FlyWire), achieving sub-millisecond linguistic reflex latency (&lt; 0.5 ms).</p><p><b>Official Patent Priorities:</b> Securing dual priority under TÜRKPATENT National Applications TR 2026/016285 (Filing: Sept 22, 2026) and TR 2026/016633 (Filing: Sept 27, 2026).</p><p><b>Open Science Repository:</b> <a href=\"https://github.com/pCwOrM/gunes-dili\">https://github.com/pCwOrM/gunes-dili</a><br><b>Live Web Portal &amp; Simulator:</b> <a href=\"https://pcworm.github.io/gunes-dili/\">https://pcworm.github.io/gunes-dili/</a><br><b>Companion WERR Papers:</b> arXiv:2609.33066 &bull; arXiv:2609.30115 &bull; arXiv:2609.30719 &bull; arXiv:2609.25498 &bull; arXiv:2609.38492 &bull; Zenodo: 10.5281/zenodo.22939253, 10.5281/zenodo.22983889</p>",
+  "description": "<p><b>Sun Language (v2.0)</b> is a constructive, zero-ambiguity formal language, deterministic morphological engine, and 53-TET acoustic framework verified in <b>Lean 4.21.0</b> with <b>73 machine-checked theorems</b> (4 zero-dependency modules, <code>0 sorry</code>, <code>0 custom axioms</code>, verified by CI <code>#print axioms</code> audit).</p><p><b>Epistemological &amp; Historical Context:</b> While drawing strictly on the radial root-emission motif of the historical 1935 <i>Sun-Language Theory</i> (<i>Güneş-Dil Teorisi</i>), Sun Language v2.0 makes zero historical monogenesis claims. It formalizes canonical consonant-final roots and fixed <code>CV</code> suffixes, proving exact-1 consonant-cluster boundary uniqueness (<code>suffixed_word_exact_one_cc</code>) and constructive round-trip parse inversion (<code>decode_encode_roundtrip</code>).</p><p><b>53-TET Finite Field &amp; WERR Ecosystem Bridge:</b> Proves primality of 53 (F_53), generator surjectivity for both the pure fifth (31/53, &lt;0.1 cent) and Golden Ratio lock (37/53, ~4.5 cents), classical Turkish Makam scale invariants, Constant-Storage (O(1) / 24-Byte) Complex Quadratic Boundary Dynamics coordinates (1,272 bytes total for all 53 suffixes), Z/9Z CRT coprimality, and a direct formal bridge to Turkish statutory indexing (<code>pCwOrM/lean-tr-law</code>).</p><p><b>Open Science &amp; Live Portals:</b><br>Repository: <a href=\"https://github.com/pCwOrM/gunes-dili\">https://github.com/pCwOrM/gunes-dili</a><br>Live Web Portal: <a href=\"https://pcworm.github.io/gunes-dili/\">https://pcworm.github.io/gunes-dili/</a><br>Scholarly Literature Library: <a href=\"https://pcworm.github.io/gunes-dili/library/\">https://pcworm.github.io/gunes-dili/library/</a><br>Contact: <code>ask@answerr.me</code></p>",
   "keywords": [
-    "Güneş Dili",
-    "Deterministic Tokenization",
-    "Formal Morphology",
-    "Phonosemantics",
+    "Sun Language",
+    "Sun-Language Theory",
+    "Deterministic Morphology",
+    "Formal Languages",
     "Lean 4 Theorem Prover",
-    "Interactive Theorem Prover",
-    "WERR",
-    "Neuromorphic Computing",
-    "Drosophila Melanogaster Connectome",
-    "Bio-Synthetic BCI",
-    "Zero VRAM",
-    "Agglutinative Languages",
-    "Turkish NLP"
+    "53-TET",
+    "Holderian Comma",
+    "Turkish Makam",
+    "Constant-Storage Procedural Synthesis",
+    "Complex Quadratic Boundary Dynamics",
+    "WERR"
   ],
   "license": "CC-BY-4.0",
   "access_right": "open",
@@ -60,49 +59,25 @@
       "resource_type": "software"
     },
     {
-      "identifier": "https://github.com/Lexovian/WerrSoma",
-      "relation": "isSupplementTo",
-      "scheme": "url",
-      "resource_type": "software"
-    },
-    {
-      "identifier": "10.5281/zenodo.22939253",
+      "identifier": "10.5281/zenodo.22774934",
       "relation": "isSupplementTo",
       "scheme": "doi",
       "resource_type": "publication-preprint"
     },
     {
-      "identifier": "10.5281/zenodo.22983889",
+      "identifier": "10.5281/zenodo.24856848",
       "relation": "isSupplementTo",
       "scheme": "doi",
       "resource_type": "publication-preprint"
     },
     {
-      "identifier": "10.5281/zenodo.22867037",
+      "identifier": "10.5281/zenodo.24808068",
       "relation": "isSupplementTo",
       "scheme": "doi",
       "resource_type": "publication-preprint"
     },
     {
-      "identifier": "10.5281/zenodo.22900465",
-      "relation": "isSupplementTo",
-      "scheme": "doi",
-      "resource_type": "publication-preprint"
-    },
-    {
-      "identifier": "10.5281/zenodo.22942599",
-      "relation": "isSupplementTo",
-      "scheme": "doi",
-      "resource_type": "publication-preprint"
-    },
-    {
-      "identifier": "10.5281/zenodo.23045504",
-      "relation": "isSupplementTo",
-      "scheme": "doi",
-      "resource_type": "publication-preprint"
-    },
-    {
-      "identifier": "10.5281/zenodo.23072929",
+      "identifier": "10.5281/zenodo.25019442",
       "relation": "isSupplementTo",
       "scheme": "doi",
       "resource_type": "publication-preprint"

@@ -64,6 +64,25 @@ When citing this literature in future peer-reviewed submissions (Q1 journals, ar
 | `korkmaz1992` | Zeynep Korkmaz | 1992 | *Atatürk ve Türk Dili: Belgeler* (Ankara: Türk Dil Kurumu Yayınları) | Archival documentation of Atatürk's linguistic reform period and the balancing role of the 1935–1936 phase against radical purism. |
 | `aksan1998` | Doğan Aksan | 1998 | *Her Yönüyle Dil: Ana Çizgileriyle Dilbilim* (Ankara: Türk Dil Kurumu Yayınları) | Standard Turkish linguistics reference contextualizing Turkish agglutinative morphology, semantics, and historical origin debates. |
 
+### E. 53-TET (53-Holder Comma) Acoustics & Turkish Makam Musicology
+
+| Citation Key | Author(s) | Year | Title & Publication Details | Core Contribution |
+| :--- | :--- | :---: | :--- | :--- |
+| `holder1694` | William Holder | 1694 | *A Treatise of the Natural Grounds, and Principles of Harmony* (London: J. Heptinstall for J. Carr) | Classic mathematical exposition of the 53-part division of the octave (Holderian comma) closing the circle of pure fifths (`3^53 ≈ 2^84`). |
+| `yekta1922` | Rauf Yekta | 1922 | "La musique turque", in *Encyclopédie de la musique et dictionnaire du Conservatoire*, Vol. I/5, pp. 2945–3064 (Paris: Delagrave) | Foundational formalization of Turkish makam microtonal ratios and comma intervals in Western musicological literature. |
+| `arel1968` | Hüseyin Sadeddin Arel | 1968 | *Türk Musikisi Nazariyatı Dersleri* (Istanbul: Hüsnütabiat Matbaası) | Canonical formulation of the Arel-Ezgi-Uzdilek 53-comma octave framework (9 commas per whole tone, 4/5 comma subdivisions). |
+| `yarman2008` | Ozan Yarman | 2008 | "79-Tone Tuning & Theory for Turkish Maqam Music" (PhD Dissertation, Istanbul Technical University; see also *Journal of Interdisciplinary Music Studies*, 2007) | Modern psychoacoustic & mathematical evaluation of 53-TET and high-resolution microtonal temperaments for Turkish makam intervals. |
+
+### F. Formal Languages, Turkish Computational Morphology & Proof Assistants
+
+| Citation Key | Author(s) | Year | Title, Venue & Identifier | Core Contribution |
+| :--- | :--- | :---: | :--- | :--- |
+| `chomsky1956` | Noam Chomsky | 1956 | "Three models for the description of language", *IRE Transactions on Information Theory*, Vol. 2, No. 3, pp. 113–124 · DOI: [`10.1109/TIT.1956.1056813`](https://doi.org/10.1109/TIT.1956.1056813) | Formal hierarchy establishing finite-state (Type-3) regular languages and deterministic automata. |
+| `koskenniemi1983` | Kimmo Koskenniemi | 1983 | *Two-Level Morphology: A General Computational Model for Word-Form Recognition and Production* (University of Helsinki, Publication No. 11) | Foundational finite-state transducer architecture for agglutinative morphology. |
+| `oflazer1994twolevel` | Kemal Oflazer | 1994 | "Two-level description of Turkish morphology", *Literary and Linguistic Computing*, Vol. 9, No. 2, pp. 137–148 · DOI: [`10.1093/llc/9.2.137`](https://doi.org/10.1093/llc/9.2.137) | Landmark finite-state computational description of Turkish agglutinative morphotactics and morphophonemics. |
+| `sak2008turkish` | Haşim Sak, Tunga Güngör & Murat Saraçlar | 2008 | "Turkish Language Resources: Morphological Parser, Morphological Disambiguator and Web Corpus", *GoTAL 2008*, LNCS 5221, pp. 417–427 · DOI: [`10.1007/978-3-540-85287-2_40`](https://doi.org/10.1007/978-3-540-85287-2_40) | Standard benchmark illustrating natural Turkish morphological ambiguity and the need for disambiguation. |
+| `moura2021lean4` | Leonardo de Moura & Sebastian Ullrich | 2021 | "The Lean 4 Theorem Prover and Programming Language", *CADE 28*, LNCS 12699, pp. 625–635 · DOI: [`10.1007/978-3-030-79876-5_37`](https://doi.org/10.1007/978-3-030-79876-5_37) | Dependent type-theoretic proof assistant powering our 73 zero-sorry Sun Language theorems (`0 custom axioms`). |
+
 ---
 
 ## 4. Ready-to-Use BibTeX (`zenodo_package/references.bib`)

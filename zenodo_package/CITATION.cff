@@ -1,37 +1,36 @@
 cff-version: 1.2.0
-message: "If you use Güneş Dili in your research or applications, please cite it as below."
-title: "Güneş Dili: Deterministic Morpho-Semantic Tokenization, Machine-Checked Lean 4 Verification, and Bio-Synthetic Neural Resonance in the WERR Corpus"
-authors:
-  - family-names: "Dağlı"
-    given-names: "Volkan"
-    affiliation: "Anadolu University & ITouch Systems, Çukurova Teknokent, Türkiye"
-    orcid: "https://orcid.org/0009-0000-1587-8703"
-  - family-names: "Dağlı"
-    given-names: "Bekirhan"
-    affiliation: "ITouch Systems, Çukurova Teknokent, Türkiye"
-  - family-names: "Dağlı"
-    given-names: "Dağhan"
-    affiliation: "Toros University, Türkiye"
-    orcid: "https://orcid.org/0009-0003-2492-8313"
-  - family-names: "Salar"
-    given-names: "Semih"
-    affiliation: "ITouch Systems, Çukurova Teknokent, Türkiye"
-  - family-names: "Dağlı"
-    given-names: "Zerrin"
-    affiliation: "Mersin University, Türkiye"
-    orcid: "https://orcid.org/0000-0001-9490-6425"
-version: "1.0.0"
-date-released: "2026-10-10"
-license: "CC-BY-4.0"
-doi: "10.5281/zenodo.23273006"
-repository-code: "https://github.com/pCwOrM/gunes-dili"
+message: "If you use Sun Language (Gunes Dili) v2.0, its 73-theorem Lean 4 proof suite, or its 53-TET acoustic tools, please cite this work."
+title: "Sun Language (v2.0): Deterministic Agglutinative Morphology, Machine-Checked Lean 4 Parse Uniqueness, and 53-TET Finite-Field Acoustic Structure"
+version: 2.0.0
+date-released: 2026-12-13
+doi: 10.5281/zenodo.23273005
 url: "https://pcworm.github.io/gunes-dili/"
+repository-code: "https://github.com/pCwOrM/gunes-dili"
+license: BSL-1.1
+authors:
+  - family-names: Dagli
+    given-names: Volkan
+    orcid: "https://orcid.org/0009-0000-1587-8703"
+    affiliation: "Anadolu University; ITouch Systems (Cukurova University Technopark)"
+  - family-names: Dagli
+    given-names: Bekirhan
+    affiliation: "ITouch Systems (Cukurova University Technopark)"
+  - family-names: Dagli
+    given-names: Daghan
+    orcid: "https://orcid.org/0009-0003-2492-8313"
+    affiliation: "Toros University"
+  - family-names: Salar
+    given-names: Semih
+    affiliation: "ITouch Systems (Cukurova University Technopark)"
+  - family-names: Dagli
+    given-names: Zerrin
+    orcid: "https://orcid.org/0000-0001-9490-6425"
+    affiliation: "Mersin University"
 keywords:
-  - "Güneş Dili"
-  - "Deterministic Tokenization"
-  - "Formal Morphology"
-  - "Phonosemantics"
-  - "Lean 4 Verification"
-  - "WERR"
-  - "Neuromorphic Computing"
-  - "Brain-Computer Interface"
+  - Sun Language
+  - Sun-Language Theory
+  - Deterministic Morphology
+  - Lean 4
+  - 53-TET
+  - Constant-Storage Procedural Synthesis
+  - WERR

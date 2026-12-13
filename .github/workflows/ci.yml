@@ -1,0 +1,93 @@
+name: Sun Language (Gunes Dili) CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lean4-proofs-and-axioms:
+    name: Lean 4 Kernel & Strict Axiom Gate (v4.21.0)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan & Lean v4.21.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.21.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build Lean 4 Proof Suite & Run Strict Axiom Audit (0 sorry)
+        run: |
+          lean --version
+          python3 scripts/audit_lean_axioms.py
+
+  python-tests:
+    name: Python Morphology, 53-TET & Sun-Lang Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip pytest numpy
+
+      - name: Run full pytest suite
+        run: pytest -v
+
+  terminology-and-portal-gate:
+    name: WERR-STD-2026-REV4.2 & Portal Integrity Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check deprecated terms & required portal assets
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          root = pathlib.Path(".")
+          required = [
+              "README.md",
+              "README_EN.md",
+              "docs/index.html",
+              "docs/library/index.html",
+              "docs/SUN_LANGUAGE_THEORY_LITERATURE_LIBRARY.md",
+              "proofs/SunLanguage.lean",
+              "zenodo_package/references.bib",
+          ]
+          missing = [p for p in required if not (root / p).is_file()]
+          if missing:
+              print("MISSING REQUIRED FILES:", missing)
+              sys.exit(1)
+
+          banned = re.compile(r"\b(zero[- ]storage|zero[- ]memory|sıfır[- ]?(depolama|depolamalı|bellekli|vram)|bellesizlik|tesla\s*3[- ]?6[- ]?9|mandelbrot\s+(escape|kaçış|neural|geometric))\b", re.I)
+          check_files = [
+              root / "README.md",
+              root / "README_EN.md",
+              root / "docs/index.html",
+              root / "docs/lab/index.html",
+              root / "docs/library/index.html",
+              root / "docs/SUN_LANGUAGE_THEORY_LITERATURE_LIBRARY.md",
+          ]
+          errs = []
+          for fp in check_files:
+              txt = fp.read_text(encoding="utf-8", errors="ignore")
+              for i, ln in enumerate(txt.splitlines(), 1):
+                  if "TR 2026/016285" in ln or "TR 2026/016633" in ln or "Sıfır Bellekli" in ln or "Sıfır-Bellekli" in ln:
+                      continue
+                  m = banned.search(ln)
+                  if m:
+                      errs.append(f"{fp}:{i}: banned term '{m.group(0)}'")
+          if errs:
+              print("\n".join(errs))
+              sys.exit(1)
+          print(f"[PASS] Verified {len(required)} required assets and 0 terminology violations across {len(check_files)} portal/doc files.")
+          PY
