@@ -95,7 +95,7 @@ All 4 modules compile with zero external dependencies under `leanprover/lean4:v4
 ## 7. Authors & Affiliations (Tier-4 Web & Repository Standard)
 
 - **Volkan Dagli** (`@pCwOrM`, ORCID: `0009-0000-1587-8703`, `dblp: 117/8590`) | Anadolu University & ITouch Systems (Cukurova University Technopark)
-- **Bekirhan Dagli** (`@bdagli_web`) | ITouch Systems (Cukurova University Technopark)
+- **Bekirhan Dagli** (`@bdagli_web`, ORCID: `0009-0002-8316-6593`) | ITouch Systems (Cukurova University Technopark)
 - **Daghan Dagli** (`@lexovian`, ORCID: `0009-0003-2492-8313`) | Toros University
 - **Semih Salar** | ITouch Systems (Cukurova University Technopark)
 - **Zerrin Dagli** (`@jesmaat`, ORCID: `0000-0001-9490-6425`) | Mersin University

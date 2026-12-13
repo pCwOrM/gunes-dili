@@ -19,7 +19,7 @@
 - **Publication Date:** `2026-12-13`
 - **Creators (Exact Order, ASCII, Tier-3):**
   1. `Dagli, Volkan` | Affiliation: `Anadolu University`, `ITouch Systems` | ORCID: `0009-0000-1587-8703`
-  2. `Dagli, Bekirhan` | Affiliation: `ITouch Systems`
+  2. `Dagli, Bekirhan` | Affiliation: `ITouch Systems` | ORCID: `0009-0002-8316-6593`
   3. `Dagli, Daghan` | Affiliation: `Toros University` | ORCID: `0009-0003-2492-8313`
   4. `Salar, Semih` | Affiliation: `ITouch Systems`
   5. `Dagli, Zerrin` | Affiliation: `Mersin University` | ORCID: `0000-0001-9490-6425`

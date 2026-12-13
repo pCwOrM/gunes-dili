@@ -319,6 +319,7 @@ Güneş Dili'ni modern deterministik durum otomatları (DFA), Lean 4 biçimsel i
   WERR Kurucu Mimarı & Baş Araştırmacı; sistem ontolojisi, WERR fraktal sentezi, MFNS teorem modelleri, 53 Hölder koması ses-foton fiziği ve disiplinlerarası kuramsal mimarinin kurucusu.
 * **⚙️ Bekirhan Dagli ([@bdagli_web](https://github.com/bdagli_web))** — *2. Yazar & Sistem Geliştirme Lideri*  
   ITouch Systems, Cukurova University Technopark  
+  *ORCID:* [0009-0002-8316-6593](https://orcid.org/0009-0002-8316-6593)  
   Güneş Dili Gramer ve Deterministik Çeviri Motorunun (`engine/gunes_dili.py`), kök sözlüğünün ve O(N) DFA durum makinesinin kurucu geliştiricisi.
 * **🔬 Daghan Dagli ([@lexovian](https://github.com/lexovian))** — *3. Yazar & Mimari Lideri*  
   Toros University, Mersin  

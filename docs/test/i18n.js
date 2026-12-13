@@ -406,7 +406,7 @@
     'Anadolu Üniversitesi & ITouch Systems (Çukurova Üniv. Teknokent) • WERR Kurucu Mimarı · ORCID: 0009-0000-1587-8703 · ask@answerr.me': 'Anadolu University & ITouch Systems (Cukurova University Technopark) • Lead Architect · ORCID: 0009-0000-1587-8703 · ask@answerr.me',
     'Sistem ontolojisi, WERR fraktal sentezi, FNS (∂ℳ) teorem modelleri, 53 Hölder koması ses-foton fiziği ve çok disiplinli kuramsal mimarinin birleştirici omurgası.':
       'Lead researcher for Constant-Storage procedural synthesis (FNS / &part;&Mscr;), Lean 4 formal verification, 53-TET acoustic modeling, and cross-disciplinary WERR architecture.',
-    'ITouch Systems (Cukurova University Technopark) • Gramer ve Deterministik Çeviri Motoru Lideri': 'ITouch Systems (Cukurova University Technopark) • Grammar & Deterministic Engine Lead',
+    'ITouch Systems (Cukurova University Technopark) • Gramer ve Deterministik Çeviri Motoru Lideri · ORCID: 0009-0002-8316-6593': 'ITouch Systems (Cukurova University Technopark) • Grammar & Deterministic Engine Lead · ORCID: 0009-0002-8316-6593',
     'Güneş Dili Gramer ve Deterministik Çeviri Motorunun ( engine/gunes_dili.py ), kök sözlüğünün ve O(N) DFA durum makinesinin kurucu geliştiricisi.':
       'Lead developer of the Sun Language deterministic grammar engine (<code>engine/gunes_dili.py</code>), canonical root lexicon, and O(N) DFA parser.',
     'Toros Üniversitesi • Morfolojik Tokenizer Mimarı · ORCID: 0009-0003-2492-8313': 'Toros University • Morphological Tokenizer Architect · ORCID: 0009-0003-2492-8313',
