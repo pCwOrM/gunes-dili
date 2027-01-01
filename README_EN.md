@@ -94,10 +94,10 @@ All 4 modules compile with zero external dependencies under `leanprover/lean4:v4
 
 ## 7. Authors & Affiliations (Tier-4 Web & Repository Standard)
 
-- **Volkan Dagli** (`@pCwOrM`, ORCID: `0009-0000-1587-8703`, `dblp: 117/8590`) | Anadolu University & ITouch Systems (Cukurova University Technopark)
+- **Volkan Dagli** (`@pCwOrM`, ORCID: `0009-0000-1587-8703`, `dblp: 117/8590`) | Middle East Technical University & ITouch Systems (Cukurova University Technopark)
 - **Bekirhan Dagli** (`@bdagli_web`, ORCID: `0009-0002-8316-6593`) | ITouch Systems (Cukurova University Technopark)
 - **Daghan Dagli** (`@lexovian`, ORCID: `0009-0003-2492-8313`) | Toros University
 - **Semih Salar** | ITouch Systems (Cukurova University Technopark)
-- **Zerrin Dagli** (`@jesmaat`, ORCID: `0000-0001-9490-6425`) | Mersin University
+- **Zerrin Dagli** (`@jesmaat`, ORCID: `0000-0001-9490-6425`) | Toros University
 
 *Contact:* `ask@answerr.me` · *Master Ecosystem:* [`pCwOrM/fractal-neural-synthesis`](https://github.com/pCwOrM/fractal-neural-synthesis) · [`pCwOrM/lean-tr-law`](https://github.com/pCwOrM/lean-tr-law)
